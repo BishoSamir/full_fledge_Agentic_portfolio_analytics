@@ -1,0 +1,358 @@
+{
+    "initial_date": "2026-01-04T00:00:00",
+    "last_date": "2026-01-28T00:00:00",
+    "initial_portfolio_value": 4258498.76,
+    "current_portfolio_value": 3269586.06,
+    "total_return": -23.222096699635994,
+    "time_weighted_return": -22.87184657772906,
+    "gain_loss_money_ratio": 0.844026327195834,
+    "quality_of_strategy": -0.08458321364714533,
+    "growth_last_5_days": -15.033513140936838,
+    "growth_last_10_days": 3.9988206885504862,
+    "growth_last_15_days": -8.926440464246344,
+    "growth_last_20_days": -22.87184657772906,
+    "growth_last_25_days": -22.87184657772906,
+    "growth_last_30_days": -22.87184657772906,
+    "exposure": 1.0,
+    "cash": 0.0,
+    "EGX_total_return": 16.84129966758887,
+    "portfolio_volatility": 441.0318789655618,
+    "benchmark_volatility": 16.44189568200558,
+    "max_drawdown_last_5_days": 14.558473684917688,
+    "max_drawdown_last_10_days": 30.887639767294022,
+    "max_drawdown_last_15_days": 30.887639767294022,
+    "max_drawdown_last_20_days": 46.43296409432783,
+    "max_drawdown_from_begining": 46.43296409432783,
+    "max_drawdown_last_5_days_egx": 0.10164201398362191,
+    "max_drawdown_last_10_days_egx": 0.10164201398362191,
+    "max_drawdown_last_15_days_egx": 1.4327370386835445,
+    "max_drawdown_last_21_days_egx": 1.4327370386835445,
+    "max_drawdown_last_63_days_egx": 1.4327370386835445,
+    "max_drawdown_last_126_days_egx": 1.4327370386835445,
+    "max_drawdown_last_252_days_egx": 1.4327370386835445,
+    "max_drawdown_from_begining_egx": 1.4327370386835445,
+    "Daily_return_portfolio": 1.9549492723475455,
+    "Week(5d)_return_portfolio": -15.033513140936849,
+    "MTD_return_portfolio": -22.87184657772908,
+    "QTD_return_portfolio": -22.87184657772908,
+    "YTD_return_portfolio": -22.87184657772908,
+    "annualized_return_portfolio": -98.07382074702916,
+    "annualized_return_based_on_daily_time_difference_portfolio": 24,
+    "Daily_return_egx": -0.10164201398362191,
+    "Week(5d)_return_egx": 3.772615464196697,
+    "MTD_return_egx": 16.84129966758887,
+    "QTD_return_egx": 16.84129966758887,
+    "YTD_return_egx": 16.84129966758887,
+    "annualized_return_egx": 966.6655430236656,
+    "annualized_return_based_on_daily_time_difference_egx": 24,
+    "tracking_error": 424.57323049295155,
+    "information_ratio": 287.36158849057705,
+    "downside_deviation": 15.706636185713963,
+    "avg_daily_return": 1.95396122240352,
+    "avg_neg_return": 16.698035531166823,
+    "sharpe_ratio": -0.22237354128926198,
+    "sortino_ratio": -6.244100874777542,
+    "calmar_ratio": -2.1121593820242395,
+    "avg_pos_return": 28.599670870361155,
+    "gain_over_pain": 1.1989296328832204,
+    "longest_drawdown_period": 3,
+    "correlation": 0.22413770633713778,
+    "beta": 6.0122,
+    "alpha": 7501.900000000001,
+    "egx_available_years": [
+        2026
+    ],
+    "egx_2026_monthly_return": [
+        [
+            "2026-01",
+            16.84129966758887
+        ]
+    ],
+    "available_years": [
+        2026
+    ],
+    "2026_monthly_return": [
+        [
+            "2026-01",
+            -22.87184657772908
+        ]
+    ],
+    "1Y_added_stocks": [],
+    "1Y_removed_stocks": [],
+    "1Y_common_stocks": [
+        "EGS37091C013",
+        "EGS65591C017",
+        "EGS38201C017",
+        "EGS60121C018",
+        "EGS3G0Z1C014",
+        "EGS65571C019",
+        "EGS48031C016",
+        "EGS69101C011",
+        "EGS673T1C012",
+        "EGS380S1C017"
+    ],
+    "worst_5_by_percentage_change": [
+        [
+            "EGS48031C016",
+            -0.07201309328968909
+        ],
+        [
+            "EGS380S1C017",
+            -0.06457480673033189
+        ],
+        [
+            "EGS69101C011",
+            -0.02690582959641258
+        ],
+        [
+            "EGS37091C013",
+            -0.010309278350515427
+        ],
+        [
+            "EGS65571C019",
+            0.04128238910847612
+        ]
+    ],
+    "top_5_by_percentage_change": [
+        [
+            "EGS65591C017",
+            0.10654761904761899
+        ],
+        [
+            "EGS60121C018",
+            0.10319076714188727
+        ],
+        [
+            "EGS38201C017",
+            0.08315193730953419
+        ],
+        [
+            "EGS3G0Z1C014",
+            0.07303141574867397
+        ],
+        [
+            "EGS673T1C012",
+            0.0578791719476129
+        ]
+    ],
+    "worst_5_by_value_change": [
+        [
+            "EGS48031C016",
+            -19345.920000000042
+        ],
+        [
+            "EGS380S1C017",
+            -16822.73999999996
+        ],
+        [
+            "EGS69101C011",
+            -6894.239999999991
+        ],
+        [
+            "EGS37091C013",
+            -5576.79999999993
+        ],
+        [
+            "EGS65571C019",
+            8457.179999999993
+        ]
+    ],
+    "top_5_by_value_change": [
+        [
+            "EGS65591C017",
+            35352.5
+        ],
+        [
+            "EGS3G0Z1C014",
+            34645.44999999995
+        ],
+        [
+            "EGS673T1C012",
+            25151.829999999958
+        ],
+        [
+            "EGS60121C018",
+            20228.160000000003
+        ],
+        [
+            "EGS38201C017",
+            17381.0
+        ]
+    ],
+    "sector_asset_allocation": {
+        "Consumer Staples": 0.41059999999999997,
+        "Financials": 0.0745,
+        "Industrials": 0.0661,
+        "Materials": 0.232,
+        "Real Estate": 0.0762,
+        "Technology": 0.1406
+    },
+    "top_10_holding": {
+        "EGS37091C013": 0.1639,
+        "EGS3G0Z1C014": 0.1557,
+        "EGS673T1C012": 0.1406,
+        "EGS65591C017": 0.1123,
+        "EGS69101C011": 0.0763,
+        "EGS48031C016": 0.0762,
+        "EGS380S1C017": 0.0745,
+        "EGS38201C017": 0.0692,
+        "EGS60121C018": 0.0661,
+        "EGS65571C019": 0.0652
+    },
+    "time_series_analysis": [
+        {
+            "date": "2026-01-06T00:00:00",
+            "portfolio_return": 0.5809677363214143,
+            "rolling_mean": 0.05831904768906801,
+            "rolling_std": 0.7391368638203769,
+            "rolling_sharpe": 1.252523350702912,
+            "rolling_downside_std": 0.41080622600347017,
+            "rolling_sortino": 2.25358361849722
+        },
+        {
+            "date": "2026-01-08T00:00:00",
+            "portfolio_return": -0.1954398146759923,
+            "rolling_mean": -0.026267239765952095,
+            "rolling_std": 0.5427947787197119,
+            "rolling_sharpe": -0.7682083922701363,
+            "rolling_downside_std": 0.33542187895565606,
+            "rolling_sortino": -1.2431493902244142
+        },
+        {
+            "date": "2026-01-11T00:00:00",
+            "portfolio_return": 0.22367438241286874,
+            "rolling_mean": 0.036218165778753114,
+            "rolling_std": 0.4604727478305303,
+            "rolling_sharpe": 1.2485984464221627,
+            "rolling_downside_std": 0.311269071702525,
+            "rolling_sortino": 1.8471014624561348
+        },
+        {
+            "date": "2026-01-12T00:00:00",
+            "portfolio_return": -0.23685768325024764,
+            "rolling_mean": -0.018397004027047036,
+            "rolling_std": 0.4170616830704198,
+            "rolling_sharpe": -0.7002402690059896,
+            "rolling_downside_std": 0.2784075214480408,
+            "rolling_sortino": -1.0489780722349364
+        },
+        {
+            "date": "2026-01-13T00:00:00",
+            "portfolio_return": 0.2634810129057787,
+            "rolling_mean": 0.02858266546175725,
+            "rolling_std": 0.39037788623344016,
+            "rolling_sharpe": 1.1622987974366503,
+            "rolling_downside_std": 0.27597583956935484,
+            "rolling_sortino": 1.6441140225223145
+        },
+        {
+            "date": "2026-01-14T00:00:00",
+            "portfolio_return": -0.07750242116601792,
+            "rolling_mean": 0.013427653086360796,
+            "rolling_std": 0.35861325386935006,
+            "rolling_sharpe": 0.5943934928412181,
+            "rolling_downside_std": 0.25550397932491375,
+            "rolling_sortino": 0.8342624843218581
+        },
+        {
+            "date": "2026-01-15T00:00:00",
+            "portfolio_return": 0.1497019277270005,
+            "rolling_mean": 0.03046193741644076,
+            "rolling_std": 0.3354890115918863,
+            "rolling_sharpe": 1.4413833193766183,
+            "rolling_downside_std": 0.24479242515885827,
+            "rolling_sortino": 1.9754216856461404
+        },
+        {
+            "date": "2026-01-18T00:00:00",
+            "portfolio_return": -0.16655880608111817,
+            "rolling_mean": 0.00857074369448977,
+            "rolling_std": 0.32061937956038483,
+            "rolling_sharpe": 0.4243546924253988,
+            "rolling_downside_std": 0.23079251175057214,
+            "rolling_sortino": 0.5895179924443215
+        },
+        {
+            "date": "2026-01-19T00:00:00",
+            "portfolio_return": -0.12985481148783845,
+            "rolling_mean": -0.0052718118237430524,
+            "rolling_std": 0.30543589312694136,
+            "rolling_sharpe": -0.2739933981214934,
+            "rolling_downside_std": 0.21894900121289473,
+            "rolling_sortino": -0.38222333877818604
+        },
+        {
+            "date": "2026-01-20T00:00:00",
+            "portfolio_return": -0.047008473025479884,
+            "rolling_mean": -0.009066053751173675,
+            "rolling_std": 0.29003505877577923,
+            "rolling_sharpe": -0.4962129136993747,
+            "rolling_downside_std": 0.20875968160918296,
+            "rolling_sortino": -0.689401039894471
+        },
+        {
+            "date": "2026-01-21T00:00:00",
+            "portfolio_return": 0.5404221992200586,
+            "rolling_mean": 0.03672463399642902,
+            "rolling_std": 0.3188016265972095,
+            "rolling_sharpe": 1.8286779069765853,
+            "rolling_downside_std": 0.2535486154453564,
+            "rolling_sortino": 2.299304574155164
+        },
+        {
+            "date": "2026-01-22T00:00:00",
+            "portfolio_return": -0.20324463490908354,
+            "rolling_mean": 0.018265459465235747,
+            "rolling_std": 0.3124012995776278,
+            "rolling_sharpe": 0.9281497239483073,
+            "rolling_downside_std": 0.24360163014660552,
+            "rolling_sortino": 1.1902842349140899
+        },
+        {
+            "date": "2026-01-25T00:00:00",
+            "portfolio_return": 0.2241802096146845,
+            "rolling_mean": 0.032973655904482084,
+            "rolling_std": 0.30514903212234645,
+            "rolling_sharpe": 1.7153603811182618,
+            "rolling_downside_std": 0.24226602425462126,
+            "rolling_sortino": 2.1606024272184405
+        },
+        {
+            "date": "2026-01-26T00:00:00",
+            "portfolio_return": -0.12063670998462223,
+            "rolling_mean": 0.022732964845208467,
+            "rolling_std": 0.29671176269182703,
+            "rolling_sharpe": 1.2162464540928484,
+            "rolling_downside_std": 0.23405121535167903,
+            "rolling_sortino": 1.541861804553294
+        },
+        {
+            "date": "2026-01-27T00:00:00",
+            "portfolio_return": -0.028370557593003883,
+            "rolling_mean": 0.019538994692820194,
+            "rolling_std": 0.28693536189136376,
+            "rolling_sharpe": 1.0809818730878924,
+            "rolling_downside_std": 0.22661911480416463,
+            "rolling_sortino": 1.368692686047902
+        },
+        {
+            "date": "2026-01-28T00:00:00",
+            "portfolio_return": 0.019549492723475455,
+            "rolling_mean": 0.01953961222403521,
+            "rolling_std": 0.27782396952247973,
+            "rolling_sharpe": 1.1164685627728432,
+            "rolling_downside_std": 0.21990395681373315,
+            "rolling_sortino": 1.4105327273302959
+        }
+    ],
+    "portfolio_historical_VaR_95": -28.23520747888538,
+    "portfolio_historical_CVaR_95": -46.43296409432783,
+    "portfolio_historical_VaR_99": -42.79341277123934,
+    "portfolio_historical_CVaR_99": -46.43296409432783,
+    "benchmark_historical_VaR_95": -0.7191733333592554,
+    "benchmark_historical_CVaR_95": -1.4327370386835403,
+    "benchmark_historical_VaR_99": -1.2900242976186833,
+    "benchmark_historical_CVaR_99": -1.4327370386835403,
+    "portfolio_ewma_volatility": 499.37151475941636,
+    "benchmark_ewma_volatility": 16.726249313588163
+}

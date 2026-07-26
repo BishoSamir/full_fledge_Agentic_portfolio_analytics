@@ -1,0 +1,33 @@
+{
+  "holdings": {
+    "COMI.CA": {
+      "shares": 30000.0,
+      "cost_basis": 75.0,
+      "nav" : 0.25,
+      "name": "Commercial International Bank",
+      "sector": "Banking & Financial Services"
+    },
+    "TMGH.CA": {
+      "shares": 20000.0,
+      "cost_basis": 50.0,
+      "nav" : 0.2,
+      "name": "Talaat Moustafa Group",
+      "sector": "Real Estate"
+    },
+    "HRHO.CA": {
+      "shares": 40000.0,
+      "cost_basis": 20.0,
+      "nav" : 0.15,
+      "name": "EFG Hermes Holding",
+      "sector": "Banking & Financial Services"
+    },
+    "EAST.CA": {
+      "shares": 10000.0,
+      "cost_basis": 30.0,
+      "nav" : 0.4,
+      "name": "Eastern Company",
+      "sector": "Tobacco"
+    }
+  },
+  "cash": 5650000.0
+}

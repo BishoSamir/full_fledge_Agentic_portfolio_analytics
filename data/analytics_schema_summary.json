@@ -1,0 +1,1443 @@
+{
+  "entries": [
+    {
+      "key": "initial_date",
+      "type": "text",
+      "description": "Start date of the portfolio period (ISO string).",
+      "columns": []
+    },
+    {
+      "key": "last_date",
+      "type": "text",
+      "description": "End date of the portfolio period (ISO string).",
+      "columns": []
+    },
+    {
+      "key": "initial_portfolio_value",
+      "type": "number",
+      "description": "Portfolio value at the initial_date.",
+      "columns": []
+    },
+    {
+      "key": "current_portfolio_value",
+      "type": "number",
+      "description": "Portfolio value at the last_date.",
+      "columns": []
+    },
+    {
+      "key": "total_return",
+      "type": "number",
+      "description": "Overall percentage return from initial to current value.",
+      "columns": []
+    },
+    {
+      "key": "dates",
+      "type": "list",
+      "description": "Chronological list of dates for time‑series metrics.",
+      "columns": []
+    },
+    {
+      "key": "portfolio_growth_return_daily",
+      "type": "list",
+      "description": "Daily cumulative return series matching the dates list.",
+      "columns": []
+    },
+    {
+      "key": "portfolio_daily_net_profit",
+      "type": "list",
+      "description": "Daily net profit (or loss) amounts aligned with dates.",
+      "columns": []
+    },
+    {
+      "key": "portfolio_time_weighted_return",
+      "type": "number",
+      "description": "Time‑weighted rate of return for the period.",
+      "columns": []
+    },
+    {
+      "key": "portfolio_gain_loss_money_ratio",
+      "type": "number",
+      "description": "Ratio of total gains to total losses (gain/loss).",
+      "columns": []
+    },
+    {
+      "key": "portfolio_quality_of_strategy",
+      "type": "number",
+      "description": "Score (0‑100) indicating how well the portfolio aligns with its stated investment strategy.",
+      "columns": []
+    },
+    {
+      "key": "benchmark_egx_daily_return",
+      "type": "list",
+      "description": "Series of daily return percentages for the EGX benchmark over the analysis period.",
+      "columns": []
+    },
+    {
+      "key": "benchmark_egx_total_return",
+      "type": "number",
+      "description": "Cumulative return of the EGX benchmark for the same period as the portfolio.",
+      "columns": []
+    },
+    {
+      "key": "backward_3_months_return_portfolio",
+      "type": "number",
+      "description": "Portfolio total return (percentage) over the last three calendar months.",
+      "columns": []
+    },
+    {
+      "key": "backward_3_months_return_egx",
+      "type": "number",
+      "description": "EGX benchmark total return (percentage) over the last three calendar months.",
+      "columns": []
+    },
+    {
+      "key": "growth_last_5_days",
+      "type": "number",
+      "description": "Portfolio price appreciation (percentage) over the most recent 5‑day window.",
+      "columns": []
+    },
+    {
+      "key": "growth_last_10_days",
+      "type": "number",
+      "description": "Portfolio price appreciation (percentage) over the most recent 10‑day window.",
+      "columns": []
+    },
+    {
+      "key": "growth_last_15_days",
+      "type": "number",
+      "description": "Portfolio price appreciation (percentage) over the most recent 15‑day window.",
+      "columns": []
+    },
+    {
+      "key": "growth_last_20_days",
+      "type": "number",
+      "description": "Portfolio price appreciation (percentage) over the most recent 20‑day window.",
+      "columns": []
+    },
+    {
+      "key": "growth_last_25_days",
+      "type": "number",
+      "description": "Portfolio price appreciation (percentage) over the most recent 25‑day window.",
+      "columns": []
+    },
+    {
+      "key": "growth_last_30_days",
+      "type": "number",
+      "description": "Portfolio return (percentage) over the past 30 days.",
+      "columns": []
+    },
+    {
+      "key": "exposure",
+      "type": "number",
+      "description": "Total market exposure value (e.g., dollar amount or % of portfolio).",
+      "columns": []
+    },
+    {
+      "key": "cash",
+      "type": "number",
+      "description": "Cash holdings amount.",
+      "columns": []
+    },
+    {
+      "key": "quarterly_portfolio_volatility",
+      "type": "number",
+      "description": "Portfolio volatility measured over the most recent quarter.",
+      "columns": []
+    },
+    {
+      "key": "quarterly_benchmark_volatility",
+      "type": "number",
+      "description": "Benchmark volatility measured over the most recent quarter.",
+      "columns": []
+    },
+    {
+      "key": "annualized_portfolio_volatility",
+      "type": "number",
+      "description": "Annualized volatility of the portfolio.",
+      "columns": []
+    },
+    {
+      "key": "annualized_benchmark_volatility",
+      "type": "number",
+      "description": "Annualized volatility of the benchmark.",
+      "columns": []
+    },
+    {
+      "key": "portfolio_daily_DrawDown",
+      "type": "list",
+      "description": "Series of daily drawdown values (negative percentages).",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_5_days",
+      "type": "number",
+      "description": "Maximum peak‑to‑trough loss over the last 5 days.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_10_days",
+      "type": "number",
+      "description": "Maximum peak‑to‑trough loss over the last 10 days.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_15_days",
+      "type": "number",
+      "description": "Maximum portfolio drawdown observed over the most recent 15‑day window.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_21_days",
+      "type": "number",
+      "description": "Maximum portfolio drawdown observed over the most recent 21‑day window.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_63_days",
+      "type": "number",
+      "description": "Maximum portfolio drawdown observed over the most recent 63‑day window.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_126_days",
+      "type": "number",
+      "description": "Maximum portfolio drawdown observed over the most recent 126‑day window.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_252_days",
+      "type": "number",
+      "description": "Maximum portfolio drawdown observed over the most recent 252‑day window.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_from_beginning",
+      "type": "number",
+      "description": "Maximum drawdown measured from the portfolio inception date to present.",
+      "columns": []
+    },
+    {
+      "key": "benchmark_egx_daily_DrawDown",
+      "type": "list",
+      "description": "Daily drawdown series for the EGX benchmark index.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_5_days_egx",
+      "type": "number",
+      "description": "Maximum drawdown of the EGX benchmark over the most recent 5‑day window.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_10_days_egx",
+      "type": "number",
+      "description": "Maximum drawdown of the EGX benchmark over the most recent 10‑day window.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_15_days_egx",
+      "type": "number",
+      "description": "Maximum drawdown of the EGX benchmark over the most recent 15‑day window.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_21_days_egx",
+      "type": "number",
+      "description": "Maximum drawdown (peak‑to‑trough loss) over the most recent 21 trading days, expressed as a percentage.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_63_days_egx",
+      "type": "number",
+      "description": "Maximum drawdown over the most recent 63 trading days, expressed as a percentage.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_126_days_egx",
+      "type": "number",
+      "description": "Maximum drawdown over the most recent 126 trading days, expressed as a percentage.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_252_days_egx",
+      "type": "number",
+      "description": "Maximum drawdown over the most recent 252 trading days (≈1 year), expressed as a percentage.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_from_begining_egx",
+      "type": "number",
+      "description": "Maximum drawdown from the inception of the portfolio to the present, expressed as a percentage.",
+      "columns": []
+    },
+    {
+      "key": "Daily_return_portfolio",
+      "type": "number",
+      "description": "Portfolio's total return for the most recent trading day, expressed as a percentage.",
+      "columns": []
+    },
+    {
+      "key": "Week(5d)_return_portfolio",
+      "type": "number",
+      "description": "Cumulative portfolio return for the last 5‑day trading week, expressed as a percentage.",
+      "columns": []
+    },
+    {
+      "key": "MTD_return_portfolio",
+      "type": "number",
+      "description": "Month‑to‑date portfolio return (since the first calendar day of the current month), percentage.",
+      "columns": []
+    },
+    {
+      "key": "QTD_return_portfolio",
+      "type": "number",
+      "description": "Quarter‑to‑date portfolio return (since the start of the current calendar quarter), percentage.",
+      "columns": []
+    },
+    {
+      "key": "YTD_return_portfolio",
+      "type": "number",
+      "description": "Year‑to‑date portfolio return (since Jan 1 of the current year), percentage.",
+      "columns": []
+    },
+    {
+      "key": "Daily_return_egx",
+      "type": "number",
+      "description": "Daily return of the EGX benchmark.",
+      "columns": []
+    },
+    {
+      "key": "Week(5d)_return_egx",
+      "type": "number",
+      "description": "5‑day (weekly) return of the EGX benchmark.",
+      "columns": []
+    },
+    {
+      "key": "MTD_return_egx",
+      "type": "number",
+      "description": "Month‑to‑date return of the EGX benchmark.",
+      "columns": []
+    },
+    {
+      "key": "QTD_return_egx",
+      "type": "number",
+      "description": "Quarter‑to‑date return of the EGX benchmark.",
+      "columns": []
+    },
+    {
+      "key": "YTD_return_egx",
+      "type": "number",
+      "description": "Year‑to‑date return of the EGX benchmark.",
+      "columns": []
+    },
+    {
+      "key": "tracking_error",
+      "type": "number",
+      "description": "Standard deviation of portfolio‑benchmark return differences.",
+      "columns": []
+    },
+    {
+      "key": "information_ratio",
+      "type": "number",
+      "description": "Excess return divided by tracking error.",
+      "columns": []
+    },
+    {
+      "key": "quarterly_downside_deviation",
+      "type": "number",
+      "description": "Quarterly downside (semi‑)deviation of returns.",
+      "columns": []
+    },
+    {
+      "key": "annualized_downside_deviation",
+      "type": "number",
+      "description": "Annualized downside deviation of returns.",
+      "columns": []
+    },
+    {
+      "key": "avg_daily_return",
+      "type": "number",
+      "description": "Average daily return over the period.",
+      "columns": []
+    },
+    {
+      "key": "avg_neg_return",
+      "type": "number",
+      "description": "Average return on days with negative performance",
+      "columns": []
+    },
+    {
+      "key": "sharpe_ratio",
+      "type": "number",
+      "description": "Risk‑adjusted return: excess return per unit of total volatility",
+      "columns": []
+    },
+    {
+      "key": "sortino_ratio",
+      "type": "number",
+      "description": "Risk‑adjusted return using downside volatility only",
+      "columns": []
+    },
+    {
+      "key": "calmar_ratio",
+      "type": "number",
+      "description": "Annual return divided by maximum drawdown",
+      "columns": []
+    },
+    {
+      "key": "avg_pos_return",
+      "type": "number",
+      "description": "Average return on days with positive performance",
+      "columns": []
+    },
+    {
+      "key": "gain_over_pain",
+      "type": "number",
+      "description": "Ratio of total gains to total losses (gain‑to‑pain)",
+      "columns": []
+    },
+    {
+      "key": "longest_drawdown_period",
+      "type": "number",
+      "description": "Length (in periods) of the longest continuous drawdown",
+      "columns": []
+    },
+    {
+      "key": "correlation",
+      "type": "number",
+      "description": "Linear correlation between portfolio returns and benchmark",
+      "columns": []
+    },
+    {
+      "key": "beta",
+      "type": "number",
+      "description": "Sensitivity of portfolio returns to benchmark movements",
+      "columns": []
+    },
+    {
+      "key": "quarterly_Jensen_Alpha",
+      "type": "number",
+      "description": "Excess portfolio return over CAPM expectation, measured quarterly",
+      "columns": []
+    },
+    {
+      "key": "benchmark_egx_available_years",
+      "type": "list",
+      "description": "Years for which benchmark EGX data is available.",
+      "columns": []
+    },
+    {
+      "key": "benchmark_egx_2026_monthly_return",
+      "type": "list",
+      "description": "Monthly return figures for the benchmark EGX in 2026.",
+      "columns": []
+    },
+    {
+      "key": "available_years",
+      "type": "list",
+      "description": "Years for which portfolio analytics are available.",
+      "columns": []
+    },
+    {
+      "key": "2026_monthly_return",
+      "type": "list",
+      "description": "Portfolio's monthly return values for 2026.",
+      "columns": []
+    },
+    {
+      "key": "1W_added_stocks",
+      "type": "list",
+      "description": "Stock symbols added to the portfolio in the last week.",
+      "columns": []
+    },
+    {
+      "key": "1W_removed_stocks",
+      "type": "list",
+      "description": "Stock symbols removed from the portfolio in the last week.",
+      "columns": []
+    },
+    {
+      "key": "1W_common_stocks",
+      "type": "list",
+      "description": "Stocks unchanged (present both before and after) over the last week.",
+      "columns": []
+    },
+    {
+      "key": "1W_number_of_winners_closed_analytics",
+      "type": "number",
+      "description": "Count of stocks that closed with positive return in the past week.",
+      "columns": []
+    },
+    {
+      "key": "1W_number_of_losers_closed_analytics",
+      "type": "number",
+      "description": "Count of stocks that closed with negative return in the past week.",
+      "columns": []
+    },
+    {
+      "key": "1W_number_of_win_loss_ratio_closed_analytics",
+      "type": "number",
+      "description": "Ratio of winning to losing stocks for the past week.",
+      "columns": []
+    },
+    {
+      "key": "1W_win_rate_closed_analytics",
+      "type": "number",
+      "description": "Percentage of closed trades that were winners in the past week.",
+      "columns": []
+    },
+    {
+      "key": "1W_loss_rate_closed_analytics",
+      "type": "number",
+      "description": "Percentage of closed trades that were losers in the past week.",
+      "columns": []
+    },
+    {
+      "key": "1W_avg_win_return_closed_analytics",
+      "type": "number",
+      "description": "Average return (as a decimal or %) of winning closed trades over the last week.",
+      "columns": []
+    },
+    {
+      "key": "1W_avg_loss_return_closed_analytics",
+      "type": "number",
+      "description": "Average return of losing closed trades over the last week.",
+      "columns": []
+    },
+    {
+      "key": "1W_win_over_loss_ratio_closed_analytics",
+      "type": "number",
+      "description": "Ratio of average win return to average loss return for closed trades in the past week.",
+      "columns": []
+    },
+    {
+      "key": "1W_number_of_winners_opened_analytics",
+      "type": "number",
+      "description": "Count of currently open trades that are in profit (winners) as of the last week.",
+      "columns": []
+    },
+    {
+      "key": "1W_number_of_losers_opened_analytics",
+      "type": "number",
+      "description": "Count of currently open trades that are at a loss as of the last week.",
+      "columns": []
+    },
+    {
+      "key": "1W_number_of_win_loss_ratio_opened_analytics",
+      "type": "number",
+      "description": "Ratio of open winning trades to open losing trades in the past week.",
+      "columns": []
+    },
+    {
+      "key": "1W_win_rate_opened_analytics",
+      "type": "number",
+      "description": "Proportion of open trades that are currently profitable over the last week.",
+      "columns": []
+    },
+    {
+      "key": "1W_loss_rate_opened_analytics",
+      "type": "number",
+      "description": "Proportion of open trades that are currently at a loss over the last week.",
+      "columns": []
+    },
+    {
+      "key": "1W_avg_win_return_opened_analytics",
+      "type": "number",
+      "description": "Average return of winning positions opened in the last week.",
+      "columns": []
+    },
+    {
+      "key": "1W_avg_loss_return_opened_analytics",
+      "type": "number",
+      "description": "Average return of losing positions opened in the last week.",
+      "columns": []
+    },
+    {
+      "key": "1W_win_over_loss_ratio_opened_analytics",
+      "type": "number",
+      "description": "Ratio of winning to losing trades opened in the last week.",
+      "columns": []
+    },
+    {
+      "key": "1W_common_stocks_analytics",
+      "type": "object",
+      "description": "Mapping of stock symbols to weekly analytics (e.g., counts, returns) common across win/loss groups.",
+      "columns": []
+    },
+    {
+      "key": "2W_added_stocks",
+      "type": "list",
+      "description": "List of stock symbols added to the portfolio in the past two weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_removed_stocks",
+      "type": "list",
+      "description": "List of stock symbols removed from the portfolio in the past two weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_common_stocks",
+      "type": "list",
+      "description": "List of stock symbols that remained in the portfolio throughout the past two weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_number_of_winners_closed_analytics",
+      "type": "number",
+      "description": "Count of winning trades closed in the past two weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_number_of_losers_closed_analytics",
+      "type": "number",
+      "description": "Count of losing trades closed in the past two weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_number_of_win_loss_ratio_closed_analytics",
+      "type": "number",
+      "description": "Ratio of winning to losing trades closed in the past two weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_win_rate_closed_analytics",
+      "type": "number",
+      "description": "Proportion of closed trades that were winners over the past 2 weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_loss_rate_closed_analytics",
+      "type": "number",
+      "description": "Proportion of closed trades that were losers over the past 2 weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_avg_win_return_closed_analytics",
+      "type": "number",
+      "description": "Average return of winning closed trades in the last 2 weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_avg_loss_return_closed_analytics",
+      "type": "number",
+      "description": "Average return of losing closed trades in the last 2 weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_win_over_loss_ratio_closed_analytics",
+      "type": "number",
+      "description": "Ratio of total winning return to total losing return for closed trades over 2 weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_number_of_winners_opened_analytics",
+      "type": "number",
+      "description": "Count of currently open positions that are in profit in the past 2 weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_number_of_losers_opened_analytics",
+      "type": "number",
+      "description": "Count of currently open positions that are at a loss in the past 2 weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_number_of_win_loss_ratio_opened_analytics",
+      "type": "number",
+      "description": "Ratio of winning to losing open positions over the last 2 weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_win_rate_opened_analytics",
+      "type": "number",
+      "description": "Proportion of open positions that are currently profitable over the past 2 weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_loss_rate_opened_analytics",
+      "type": "number",
+      "description": "Proportion of open positions that are currently at a loss over the past 2 weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_avg_win_return_opened_analytics",
+      "type": "number",
+      "description": "Average return of winning positions opened in the last 2 weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_avg_loss_return_opened_analytics",
+      "type": "number",
+      "description": "Average return of losing positions opened in the last 2 weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_win_over_loss_ratio_opened_analytics",
+      "type": "number",
+      "description": "Ratio of winning to losing returns for positions opened in the last 2 weeks.",
+      "columns": []
+    },
+    {
+      "key": "2W_common_stocks_analytics",
+      "type": "object",
+      "description": "Set of stocks that appeared in both win and loss lists over the past 2 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_added_stocks",
+      "type": "list",
+      "description": "Stocks added to the portfolio in the last 3 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_removed_stocks",
+      "type": "list",
+      "description": "Stocks removed from the portfolio in the last 3 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_common_stocks",
+      "type": "list",
+      "description": "Stocks present throughout the entire 3‑week period.",
+      "columns": []
+    },
+    {
+      "key": "3W_number_of_winners_closed_analytics",
+      "type": "number",
+      "description": "Count of closed positions that were winners in the last 3 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_number_of_losers_closed_analytics",
+      "type": "number",
+      "description": "Count of closed positions that were losers in the last 3 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_number_of_win_loss_ratio_closed_analytics",
+      "type": "number",
+      "description": "Ratio of winning to losing closed positions over the past 3 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_win_rate_closed_analytics",
+      "type": "number",
+      "description": "Percentage of closed trades that were winners over the past 3 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_loss_rate_closed_analytics",
+      "type": "number",
+      "description": "Percentage of closed trades that were losers over the past 3 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_avg_win_return_closed_analytics",
+      "type": "number",
+      "description": "Average return (as a decimal) of winning closed trades in the last 3 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_avg_loss_return_closed_analytics",
+      "type": "number",
+      "description": "Average return (as a decimal) of losing closed trades in the last 3 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_win_over_loss_ratio_closed_analytics",
+      "type": "number",
+      "description": "Ratio of average win return to average loss return for closed trades over 3 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_number_of_winners_opened_analytics",
+      "type": "number",
+      "description": "Count of currently open trades that are in profit over the past 3 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_number_of_losers_opened_analytics",
+      "type": "number",
+      "description": "Count of currently open trades that are at a loss over the past 3 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_number_of_win_loss_ratio_opened_analytics",
+      "type": "number",
+      "description": "Ratio of open winning trades to open losing trades over the last 3 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_win_rate_opened_analytics",
+      "type": "number",
+      "description": "Proportion of open trades that are winners (in profit) in the past 3 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_loss_rate_opened_analytics",
+      "type": "number",
+      "description": "Proportion of open trades that are losers (in loss) in the past 3 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_avg_win_return_opened_analytics",
+      "type": "number",
+      "description": "Average return (percentage) of positions opened in the past 3 weeks that ended up as winners.",
+      "columns": []
+    },
+    {
+      "key": "3W_avg_loss_return_opened_analytics",
+      "type": "number",
+      "description": "Average return (percentage) of positions opened in the past 3 weeks that ended up as losers.",
+      "columns": []
+    },
+    {
+      "key": "3W_win_over_loss_ratio_opened_analytics",
+      "type": "number",
+      "description": "Ratio of winning to losing opened positions over the last 3 weeks.",
+      "columns": []
+    },
+    {
+      "key": "3W_common_stocks_analytics",
+      "type": "object",
+      "description": "Dictionary of stock tickers that appear in both winning and losing sets during the 3‑week window, typically with occurrence counts.",
+      "columns": [
+        "ticker",
+        "count"
+      ]
+    },
+    {
+      "key": "1M_added_stocks",
+      "type": "number",
+      "description": "Number of distinct stocks added to the portfolio in the past month.",
+      "columns": []
+    },
+    {
+      "key": "1M_removed_stocks",
+      "type": "number",
+      "description": "Number of distinct stocks removed from the portfolio in the past month.",
+      "columns": []
+    },
+    {
+      "key": "1M_common_stocks",
+      "type": "number",
+      "description": "Number of stocks that remained in the portfolio throughout the past month.",
+      "columns": []
+    },
+    {
+      "key": "1M_number_of_winners_closed_analytics",
+      "type": "number",
+      "description": "Count of positions closed with a positive return in the last month.",
+      "columns": []
+    },
+    {
+      "key": "1M_number_of_losers_closed_analytics",
+      "type": "number",
+      "description": "Count of positions closed with a negative return in the last month.",
+      "columns": []
+    },
+    {
+      "key": "1M_number_of_win_loss_ratio_closed_analytics",
+      "type": "number",
+      "description": "Ratio of winning to losing closed positions for the past month.",
+      "columns": []
+    },
+    {
+      "key": "1M_win_rate_closed_analytics",
+      "type": "number",
+      "description": "Percentage of closed trades that were winners in the past 1 month.",
+      "columns": []
+    },
+    {
+      "key": "1M_loss_rate_closed_analytics",
+      "type": "number",
+      "description": "Percentage of closed trades that were losers in the past 1 month.",
+      "columns": []
+    },
+    {
+      "key": "1M_avg_win_return_closed_analytics",
+      "type": "number",
+      "description": "Average return (as a decimal or %) of winning closed trades over the last month.",
+      "columns": []
+    },
+    {
+      "key": "1M_avg_loss_return_closed_analytics",
+      "type": "number",
+      "description": "Average return of losing closed trades over the last month.",
+      "columns": []
+    },
+    {
+      "key": "1M_win_over_loss_ratio_closed_analytics",
+      "type": "number",
+      "description": "Ratio of average win return to average loss return for closed trades in the past month.",
+      "columns": []
+    },
+    {
+      "key": "1M_number_of_winners_opened_analytics",
+      "type": "number",
+      "description": "Count of currently open positions that are in profit (winners) in the last month.",
+      "columns": []
+    },
+    {
+      "key": "1M_number_of_losers_opened_analytics",
+      "type": "number",
+      "description": "Count of currently open positions that are at a loss in the last month.",
+      "columns": []
+    },
+    {
+      "key": "1M_number_of_win_loss_ratio_opened_analytics",
+      "type": "number",
+      "description": "Ratio of open winning positions to open losing positions in the past month.",
+      "columns": []
+    },
+    {
+      "key": "1M_win_rate_opened_analytics",
+      "type": "number",
+      "description": "Proportion of opened trades that are currently winning within the last month.",
+      "columns": []
+    },
+    {
+      "key": "1M_loss_rate_opened_analytics",
+      "type": "number",
+      "description": "Proportion of opened trades that are currently losing within the last month.",
+      "columns": []
+    },
+    {
+      "key": "1M_avg_win_return_opened_analytics",
+      "type": "number",
+      "description": "Average return of winning positions opened in the last 1 month.",
+      "columns": []
+    },
+    {
+      "key": "1M_avg_loss_return_opened_analytics",
+      "type": "number",
+      "description": "Average return of losing positions opened in the last 1 month.",
+      "columns": []
+    },
+    {
+      "key": "1M_win_over_loss_ratio_opened_analytics",
+      "type": "number",
+      "description": "Ratio of total winning return to total losing return for positions opened in the last 1 month.",
+      "columns": []
+    },
+    {
+      "key": "1M_common_stocks_analytics",
+      "type": "object",
+      "description": "Set of stock symbols most frequently appearing in the portfolio over the past 1 month.",
+      "columns": [
+        "stock_symbol",
+        "frequency"
+      ]
+    },
+    {
+      "key": "3M_added_stocks",
+      "type": "number",
+      "description": "Count of distinct stocks added to the portfolio in the last 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_removed_stocks",
+      "type": "number",
+      "description": "Count of distinct stocks removed from the portfolio in the last 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_common_stocks",
+      "type": "number",
+      "description": "Number of stocks that remained in the portfolio throughout the last 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_number_of_winners_closed_analytics",
+      "type": "number",
+      "description": "Number of closed positions that were profitable in the last 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_number_of_losers_closed_analytics",
+      "type": "number",
+      "description": "Number of closed positions that incurred a loss in the last 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_number_of_win_loss_ratio_closed_analytics",
+      "type": "number",
+      "description": "Ratio of winning to losing closed positions over the last 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_win_rate_closed_analytics",
+      "type": "number",
+      "description": "Proportion of closed trades that were winners over the past 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_loss_rate_closed_analytics",
+      "type": "number",
+      "description": "Proportion of closed trades that were losers over the past 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_avg_win_return_closed_analytics",
+      "type": "number",
+      "description": "Average percentage return of winning closed trades in the last 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_avg_loss_return_closed_analytics",
+      "type": "number",
+      "description": "Average percentage loss of losing closed trades in the last 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_win_over_loss_ratio_closed_analytics",
+      "type": "number",
+      "description": "Ratio of average win return to average loss return for closed trades over 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_number_of_winners_opened_analytics",
+      "type": "number",
+      "description": "Count of currently open positions that are in profit (winners) over the past 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_number_of_losers_opened_analytics",
+      "type": "number",
+      "description": "Count of currently open positions that are at a loss over the past 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_number_of_win_loss_ratio_opened_analytics",
+      "type": "number",
+      "description": "Ratio of winning to losing open positions over the last 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_win_rate_opened_analytics",
+      "type": "number",
+      "description": "Proportion of open positions that are currently profitable over the past 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_loss_rate_opened_analytics",
+      "type": "number",
+      "description": "Proportion of open positions that are currently at a loss over the past 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_avg_win_return_opened_analytics",
+      "type": "number",
+      "description": "Average percentage return of opened positions that ended in a win over the past 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_avg_loss_return_opened_analytics",
+      "type": "number",
+      "description": "Average percentage return of opened positions that ended in a loss over the past 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_win_over_loss_ratio_opened_analytics",
+      "type": "number",
+      "description": "Ratio of winning to losing opened positions (wins/loses) for the last 3 months.",
+      "columns": []
+    },
+    {
+      "key": "3M_common_stocks_analytics",
+      "type": "object",
+      "description": "List of stocks most frequently traded in opened positions during the past 3 months.",
+      "columns": [
+        "ticker",
+        "trade_count"
+      ]
+    },
+    {
+      "key": "6M_added_stocks",
+      "type": "number",
+      "description": "Count of distinct stocks that appeared in the portfolio in the last 6 months but were not present 6 months earlier.",
+      "columns": []
+    },
+    {
+      "key": "6M_removed_stocks",
+      "type": "number",
+      "description": "Count of distinct stocks that were in the portfolio 6 months ago but are no longer held.",
+      "columns": []
+    },
+    {
+      "key": "6M_common_stocks",
+      "type": "number",
+      "description": "Number of stocks that were present both 6 months ago and currently.",
+      "columns": []
+    },
+    {
+      "key": "6M_number_of_winners_closed_analytics",
+      "type": "number",
+      "description": "Number of closed positions that generated a profit in the past 6 months.",
+      "columns": []
+    },
+    {
+      "key": "6M_number_of_losers_closed_analytics",
+      "type": "number",
+      "description": "Number of closed positions that generated a loss in the past 6 months.",
+      "columns": []
+    },
+    {
+      "key": "6M_number_of_win_loss_ratio_closed_analytics",
+      "type": "number",
+      "description": "Ratio of winning to losing closed positions (wins/loses) over the last 6 months.",
+      "columns": []
+    },
+    {
+      "key": "6M_win_rate_closed_analytics",
+      "type": "number",
+      "description": "Closed‑trade win rate (fraction of winning trades) over the past 6 months.",
+      "columns": []
+    },
+    {
+      "key": "6M_loss_rate_closed_analytics",
+      "type": "number",
+      "description": "Closed‑trade loss rate (fraction of losing trades) over the past 6 months.",
+      "columns": []
+    },
+    {
+      "key": "6M_avg_win_return_closed_analytics",
+      "type": "number",
+      "description": "Average profit return of winning closed trades in the last 6 months.",
+      "columns": []
+    },
+    {
+      "key": "6M_avg_loss_return_closed_analytics",
+      "type": "number",
+      "description": "Average loss (negative return) of losing closed trades in the last 6 months.",
+      "columns": []
+    },
+    {
+      "key": "6M_win_over_loss_ratio_closed_analytics",
+      "type": "number",
+      "description": "Ratio of average win to average loss for closed trades over the past 6 months.",
+      "columns": []
+    },
+    {
+      "key": "6M_number_of_winners_opened_analytics",
+      "type": "number",
+      "description": "Count of currently open positions that are in profit (winners) over the past 6 months.",
+      "columns": []
+    },
+    {
+      "key": "6M_number_of_losers_opened_analytics",
+      "type": "number",
+      "description": "Count of currently open positions that are at a loss (losers) over the past 6 months.",
+      "columns": []
+    },
+    {
+      "key": "6M_number_of_win_loss_ratio_opened_analytics",
+      "type": "number",
+      "description": "Ratio of winning to losing open positions in the last 6 months.",
+      "columns": []
+    },
+    {
+      "key": "6M_win_rate_opened_analytics",
+      "type": "number",
+      "description": "Proportion of open positions that are winners over the past 6 months.",
+      "columns": []
+    },
+    {
+      "key": "6M_loss_rate_opened_analytics",
+      "type": "number",
+      "description": "Proportion of open positions that are losers over the past 6 months.",
+      "columns": []
+    },
+    {
+      "key": "6M_avg_win_return_opened_analytics",
+      "type": "number",
+      "description": "Average return of winning positions opened in the past 6 months.",
+      "columns": []
+    },
+    {
+      "key": "6M_avg_loss_return_opened_analytics",
+      "type": "number",
+      "description": "Average return of losing positions opened in the past 6 months.",
+      "columns": []
+    },
+    {
+      "key": "6M_win_over_loss_ratio_opened_analytics",
+      "type": "number",
+      "description": "Ratio of winning to losing returns for positions opened in the past 6 months.",
+      "columns": []
+    },
+    {
+      "key": "6M_common_stocks_analytics",
+      "type": "object",
+      "description": "List or map of stocks most frequently held in the portfolio over the past 6 months.",
+      "columns": [
+        "ticker",
+        "frequency",
+        "average_position_size"
+      ]
+    },
+    {
+      "key": "1Y_added_stocks",
+      "type": "number",
+      "description": "Count of new stocks added to the portfolio in the last year.",
+      "columns": []
+    },
+    {
+      "key": "1Y_removed_stocks",
+      "type": "number",
+      "description": "Count of stocks removed from the portfolio in the last year.",
+      "columns": []
+    },
+    {
+      "key": "1Y_common_stocks",
+      "type": "number",
+      "description": "Number of stocks that remained in the portfolio throughout the past year.",
+      "columns": []
+    },
+    {
+      "key": "1Y_number_of_winners_closed_analytics",
+      "type": "number",
+      "description": "Number of closed positions that were winners in the last year.",
+      "columns": []
+    },
+    {
+      "key": "1Y_number_of_losers_closed_analytics",
+      "type": "number",
+      "description": "Number of closed positions that were losers in the last year.",
+      "columns": []
+    },
+    {
+      "key": "1Y_number_of_win_loss_ratio_closed_analytics",
+      "type": "number",
+      "description": "Ratio of winning to losing closed positions over the past year.",
+      "columns": []
+    },
+    {
+      "key": "1Y_win_rate_closed_analytics",
+      "type": "number",
+      "description": "Proportion of closed trades that were winners in the past 1 year.",
+      "columns": []
+    },
+    {
+      "key": "1Y_loss_rate_closed_analytics",
+      "type": "number",
+      "description": "Proportion of closed trades that were losers in the past 1 year.",
+      "columns": []
+    },
+    {
+      "key": "1Y_avg_win_return_closed_analytics",
+      "type": "number",
+      "description": "Average return (e.g., % or multiple) of winning closed trades over the last year.",
+      "columns": []
+    },
+    {
+      "key": "1Y_avg_loss_return_closed_analytics",
+      "type": "number",
+      "description": "Average return of losing closed trades over the last year (typically negative).",
+      "columns": []
+    },
+    {
+      "key": "1Y_win_over_loss_ratio_closed_analytics",
+      "type": "number",
+      "description": "Ratio of average win return to average loss return for closed trades in the past year.",
+      "columns": []
+    },
+    {
+      "key": "1Y_number_of_winners_opened_analytics",
+      "type": "number",
+      "description": "Count of currently open positions that are in profit (winners) based on 1‑year data.",
+      "columns": []
+    },
+    {
+      "key": "1Y_number_of_losers_opened_analytics",
+      "type": "number",
+      "description": "Count of currently open positions that are at a loss (losers) based on 1‑year data.",
+      "columns": []
+    },
+    {
+      "key": "1Y_number_of_win_loss_ratio_opened_analytics",
+      "type": "number",
+      "description": "Ratio of winning open positions to losing open positions over the past year.",
+      "columns": []
+    },
+    {
+      "key": "1Y_win_rate_opened_analytics",
+      "type": "number",
+      "description": "Proportion of open trades that are currently winners (in profit) for the last year.",
+      "columns": []
+    },
+    {
+      "key": "1Y_loss_rate_opened_analytics",
+      "type": "number",
+      "description": "Proportion of open trades that are currently losers (in loss) for the last year.",
+      "columns": []
+    },
+    {
+      "key": "1Y_avg_win_return_opened_analytics",
+      "type": "number",
+      "description": "Average return of winning trades opened in the past 1 year.",
+      "columns": []
+    },
+    {
+      "key": "1Y_avg_loss_return_opened_analytics",
+      "type": "number",
+      "description": "Average return of losing trades opened in the past 1 year.",
+      "columns": []
+    },
+    {
+      "key": "1Y_win_over_loss_ratio_opened_analytics",
+      "type": "number",
+      "description": "Ratio of total win return to total loss return for trades opened in the past 1 year.",
+      "columns": []
+    },
+    {
+      "key": "1Y_common_stocks_analytics",
+      "type": "object",
+      "description": "Mapping of stocks that appear most frequently in the portfolio over the past year.",
+      "columns": []
+    },
+    {
+      "key": "worst_5_by_percentage_change",
+      "type": "list",
+      "description": "Five holdings with the largest negative percentage change.",
+      "columns": []
+    },
+    {
+      "key": "top_5_by_percentage_change",
+      "type": "list",
+      "description": "Five holdings with the largest positive percentage change.",
+      "columns": []
+    },
+    {
+      "key": "worst_5_by_value_change",
+      "type": "list",
+      "description": "Five holdings with the greatest negative absolute value change.",
+      "columns": []
+    },
+    {
+      "key": "top_5_by_value_change",
+      "type": "list",
+      "description": "Five holdings with the greatest positive absolute value change.",
+      "columns": []
+    },
+    {
+      "key": "sector_asset_allocation",
+      "type": "object",
+      "description": "Allocation percentages broken down by sector.",
+      "columns": []
+    },
+    {
+      "key": "top_20_holding",
+      "type": "object",
+      "description": "Details of the top 20 holdings, such as ticker and portfolio weight.",
+      "columns": []
+    },
+    {
+      "key": "portfolio_time_series_analysis",
+      "type": "table",
+      "description": "Daily portfolio performance metrics and rolling statistics.",
+      "columns": [
+        "date",
+        "portfolio_return",
+        "portfolio_rolling_mean",
+        "portfolio_rolling_std",
+        "portfolio_rolling_sharpe",
+        "portfolio_rolling_downside_std",
+        "portfolio_rolling_sortino"
+      ]
+    },
+    {
+      "key": "benchmark_egx_time_series_analysis",
+      "type": "table",
+      "description": "Daily EGX benchmark performance and rolling risk‑adjusted metrics.",
+      "columns": [
+        "date",
+        "benchmark_egx_return",
+        "benchmark_egx_rolling_mean",
+        "benchmark_egx_rolling_std",
+        "benchmark_egx_rolling_sharpe",
+        "benchmark_egx_rolling_downside_std",
+        "benchmark_egx_rolling_sortino"
+      ]
+    },
+    {
+      "key": "portfolio_historical_VaR_95",
+      "type": "number",
+      "description": "95% historical Value‑at‑Risk for the portfolio.",
+      "columns": []
+    },
+    {
+      "key": "portfolio_historical_CVaR_95",
+      "type": "number",
+      "description": "95% historical Conditional VaR (expected shortfall) for the portfolio.",
+      "columns": []
+    },
+    {
+      "key": "portfolio_historical_VaR_99",
+      "type": "number",
+      "description": "99% historical Value‑at‑Risk for the portfolio.",
+      "columns": []
+    },
+    {
+      "key": "portfolio_historical_CVaR_99",
+      "type": "number",
+      "description": "99% historical Conditional VaR for the portfolio.",
+      "columns": []
+    },
+    {
+      "key": "benchmark_historical_VaR_95",
+      "type": "number",
+      "description": "95% historical Value‑at‑Risk for the benchmark.",
+      "columns": []
+    },
+    {
+      "key": "benchmark_historical_CVaR_95",
+      "type": "number",
+      "description": "95% historical Conditional VaR for the benchmark.",
+      "columns": []
+    },
+    {
+      "key": "benchmark_historical_VaR_99",
+      "type": "number",
+      "description": "99% historical Value‑at‑Risk for the benchmark.",
+      "columns": []
+    },
+    {
+      "key": "benchmark_historical_CVaR_99",
+      "type": "number",
+      "description": "99% historical Conditional VaR for the benchmark.",
+      "columns": []
+    },
+    {
+      "key": "portfolio_ewma_volatility",
+      "type": "number",
+      "description": "Exponential weighted moving average volatility of the portfolio.",
+      "columns": []
+    },
+    {
+      "key": "benchmark_ewma_volatility",
+      "type": "number",
+      "description": "EWMA volatility of the benchmark index.",
+      "columns": []
+    },
+    {
+      "key": "top_10_by_weight_diff",
+      "type": "table",
+      "description": "Top 10 securities with the largest absolute weight difference between portfolio and benchmark.",
+      "columns": [
+        "ISIN",
+        "stock_name",
+        "portfolio_weight",
+        "benchmark_egx_weight",
+        "weight_diff"
+      ]
+    },
+    {
+      "key": "active_shares",
+      "type": "number",
+      "description": "Number of shares actively managed (non‑cash) in the portfolio.",
+      "columns": []
+    }
+  ]
+}

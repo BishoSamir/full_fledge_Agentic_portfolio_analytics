@@ -1,0 +1,2502 @@
+{
+    "initial_date": "2026-01-04T00:00:00",
+    "last_date": "2026-01-28T00:00:00",
+    "initial_portfolio_value": 4239160.3,
+    "current_portfolio_value": 3269586.06,
+    "total_return": -22.87184657772908,
+    "dates": [
+        "2026-01-04T00:00:00",
+        "2026-01-05T00:00:00",
+        "2026-01-06T00:00:00",
+        "2026-01-08T00:00:00",
+        "2026-01-11T00:00:00",
+        "2026-01-12T00:00:00",
+        "2026-01-13T00:00:00",
+        "2026-01-14T00:00:00",
+        "2026-01-15T00:00:00",
+        "2026-01-18T00:00:00",
+        "2026-01-19T00:00:00",
+        "2026-01-20T00:00:00",
+        "2026-01-21T00:00:00",
+        "2026-01-22T00:00:00",
+        "2026-01-25T00:00:00",
+        "2026-01-26T00:00:00",
+        "2026-01-27T00:00:00",
+        "2026-01-28T00:00:00"
+    ],
+    "growth_return_daily": [
+        [
+            "2026-01-05T00:00:00",
+            -0.4643296409432783
+        ],
+        [
+            "2026-01-06T00:00:00",
+            0.5809677363214143
+        ],
+        [
+            "2026-01-08T00:00:00",
+            -0.1954398146759923
+        ],
+        [
+            "2026-01-11T00:00:00",
+            0.2236743824128689
+        ],
+        [
+            "2026-01-12T00:00:00",
+            -0.23685768325024786
+        ],
+        [
+            "2026-01-13T00:00:00",
+            0.2634810129057791
+        ],
+        [
+            "2026-01-14T00:00:00",
+            -0.07750242116601791
+        ],
+        [
+            "2026-01-15T00:00:00",
+            0.14970192772700033
+        ],
+        [
+            "2026-01-18T00:00:00",
+            -0.16655880608111817
+        ],
+        [
+            "2026-01-19T00:00:00",
+            -0.12985481148783845
+        ],
+        [
+            "2026-01-20T00:00:00",
+            -0.047008473025480065
+        ],
+        [
+            "2026-01-21T00:00:00",
+            0.5404221992200592
+        ],
+        [
+            "2026-01-22T00:00:00",
+            -0.20324463490908362
+        ],
+        [
+            "2026-01-25T00:00:00",
+            0.2241802096146845
+        ],
+        [
+            "2026-01-26T00:00:00",
+            -0.12063670998462223
+        ],
+        [
+            "2026-01-27T00:00:00",
+            -0.028370557593004022
+        ],
+        [
+            "2026-01-28T00:00:00",
+            0.019549492723475604
+        ]
+    ],
+    "daily_net_profit": [
+        [
+            "2026-01-05T00:00:00",
+            -1968367.7799999998
+        ],
+        [
+            "2026-01-06T00:00:00",
+            1319257.19
+        ],
+        [
+            "2026-01-08T00:00:00",
+            -701638.6499999999
+        ],
+        [
+            "2026-01-11T00:00:00",
+            646063.56
+        ],
+        [
+            "2026-01-12T00:00:00",
+            -837167.4700000002
+        ],
+        [
+            "2026-01-13T00:00:00",
+            710689.2200000002
+        ],
+        [
+            "2026-01-14T00:00:00",
+            -264127.9700000002
+        ],
+        [
+            "2026-01-15T00:00:00",
+            470643.16000000015
+        ],
+        [
+            "2026-01-18T00:00:00",
+            -602028.73
+        ],
+        [
+            "2026-01-19T00:00:00",
+            -391185.39000000013
+        ],
+        [
+            "2026-01-20T00:00:00",
+            -123223.18999999994
+        ],
+        [
+            "2026-01-21T00:00:00",
+            1350014.7799999998
+        ],
+        [
+            "2026-01-22T00:00:00",
+            -782103.4499999997
+        ],
+        [
+            "2026-01-25T00:00:00",
+            687333.29
+        ],
+        [
+            "2026-01-26T00:00:00",
+            -452788.04000000004
+        ],
+        [
+            "2026-01-27T00:00:00",
+            -93637.90000000037
+        ],
+        [
+            "2026-01-28T00:00:00",
+            62693.130000000354
+        ]
+    ],
+    "time_weighted_return": -22.87184657772905,
+    "gain_loss_money_ratio": 0.8440263271958343,
+    "quality_of_strategy": -0.08458321364714523,
+    "EGX_daily_return": [
+        -0.005407824070281841,
+        0.021301483050118142,
+        0.007541499913584548,
+        0.024814390793745256,
+        0.011862341448653835,
+        0.006450290006162929,
+        -0.014327370386835403,
+        0.006700908581241283,
+        0.01397217376940918,
+        0.02493417897312833,
+        0.01901775067016742,
+        0.0031266637563185373,
+        0.00898244879496013,
+        0.008510336978437616,
+        0.013865375040574834,
+        0.006885659779954478,
+        -0.0010164201398362716
+    ],
+    "EGX_total_return": 16.84129966758887,
+    "backward_3_months_return_portfolio": -22.87184657772908,
+    "backward_3_months_return_egx": 16.84129966758887,
+    "growth_last_5_days": -15.033513140936838,
+    "growth_last_10_days": 3.998820688550464,
+    "growth_last_15_days": -8.926440464246344,
+    "growth_last_20_days": -22.87184657772905,
+    "growth_last_25_days": -22.87184657772905,
+    "growth_last_30_days": -22.87184657772905,
+    "exposure": 1.0,
+    "cash": 0.0,
+    "quarterly_portfolio_volatility": 220.51593948278096,
+    "quarterly_benchmark_volatility": 8.22094784100279,
+    "annualized_portfolio_volatility": 441.03187896556193,
+    "annualized_benchmark_volatility": 16.44189568200558,
+    "portfolio_daily_DrawDown": [
+        [
+            "2026-01-22T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-25T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-26T00:00:00",
+            0.12063670998462223
+        ],
+        [
+            "2026-01-27T00:00:00",
+            0.145584736849177
+        ],
+        [
+            "2026-01-28T00:00:00",
+            0.1288813518793835
+        ],
+        [
+            "2026-01-15T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-18T00:00:00",
+            0.16655880608111817
+        ],
+        [
+            "2026-01-19T00:00:00",
+            0.2747851552036536
+        ],
+        [
+            "2026-01-20T00:00:00",
+            0.30887639767294034
+        ],
+        [
+            "2026-01-21T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-22T00:00:00",
+            0.20324463490908362
+        ],
+        [
+            "2026-01-25T00:00:00",
+            0.024627850151377525
+        ],
+        [
+            "2026-01-26T00:00:00",
+            0.14229353731974329
+        ],
+        [
+            "2026-01-27T00:00:00",
+            0.16662714791710526
+        ],
+        [
+            "2026-01-28T00:00:00",
+            0.1503351314093686
+        ],
+        [
+            "2026-01-08T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-11T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-12T00:00:00",
+            0.23685768325024786
+        ],
+        [
+            "2026-01-13T00:00:00",
+            0.03578417264176026
+        ],
+        [
+            "2026-01-14T00:00:00",
+            0.11051323378861896
+        ],
+        [
+            "2026-01-15T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-18T00:00:00",
+            0.16655880608111817
+        ],
+        [
+            "2026-01-19T00:00:00",
+            0.2747851552036536
+        ],
+        [
+            "2026-01-20T00:00:00",
+            0.30887639767294034
+        ],
+        [
+            "2026-01-21T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-22T00:00:00",
+            0.20324463490908362
+        ],
+        [
+            "2026-01-25T00:00:00",
+            0.024627850151377525
+        ],
+        [
+            "2026-01-26T00:00:00",
+            0.14229353731974329
+        ],
+        [
+            "2026-01-27T00:00:00",
+            0.16662714791710526
+        ],
+        [
+            "2026-01-28T00:00:00",
+            0.1503351314093686
+        ],
+        [
+            "2026-01-04T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-05T00:00:00",
+            0.4643296409432783
+        ],
+        [
+            "2026-01-06T00:00:00",
+            0.15312244502761546
+        ],
+        [
+            "2026-01-08T00:00:00",
+            0.3186360374246758
+        ],
+        [
+            "2026-01-11T00:00:00",
+            0.166232373897255
+        ],
+        [
+            "2026-01-12T00:00:00",
+            0.3637166421850101
+        ],
+        [
+            "2026-01-13T00:00:00",
+            0.19606805857282625
+        ],
+        [
+            "2026-01-14T00:00:00",
+            0.2583747304861295
+        ],
+        [
+            "2026-01-15T00:00:00",
+            0.14735199798884693
+        ],
+        [
+            "2026-01-18T00:00:00",
+            0.28936803121127547
+        ],
+        [
+            "2026-01-19T00:00:00",
+            0.3816470115555668
+        ],
+        [
+            "2026-01-20T00:00:00",
+            0.4107148413330819
+        ],
+        [
+            "2026-01-21T00:00:00",
+            0.09225205991856454
+        ],
+        [
+            "2026-01-22T00:00:00",
+            0.2767469585898886
+        ],
+        [
+            "2026-01-25T00:00:00",
+            0.11460794016211176
+        ],
+        [
+            "2026-01-26T00:00:00",
+            0.22141872530746237
+        ],
+        [
+            "2026-01-27T00:00:00",
+            0.24350751020196149
+        ],
+        [
+            "2026-01-28T00:00:00",
+            0.2287184657772908
+        ]
+    ],
+    "max_drawdown_last_5_days": 14.5584736849177,
+    "max_drawdown_last_10_days": 30.887639767294033,
+    "max_drawdown_last_15_days": 30.887639767294033,
+    "max_drawdown_last_21_days": NaN,
+    "max_drawdown_last_63_days": NaN,
+    "max_drawdown_last_126_days": NaN,
+    "max_drawdown_last_252_days": NaN,
+    "max_drawdown_from_beginning": 46.43296409432783,
+    "EGX_daily_DrawDown": [
+        [
+            "2026-01-22T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-25T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-26T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-27T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-28T00:00:00",
+            0.001016420139836219
+        ],
+        [
+            "2026-01-15T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-18T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-19T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-20T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-21T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-22T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-25T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-26T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-27T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-28T00:00:00",
+            0.001016420139836219
+        ],
+        [
+            "2026-01-08T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-11T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-12T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-13T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-14T00:00:00",
+            0.014327370386835445
+        ],
+        [
+            "2026-01-15T00:00:00",
+            0.007722468204765898
+        ],
+        [
+            "2026-01-18T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-19T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-20T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-21T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-22T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-25T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-26T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-27T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-28T00:00:00",
+            0.001016420139836219
+        ],
+        [
+            "2026-01-04T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-05T00:00:00",
+            0.005407824070281865
+        ],
+        [
+            "2026-01-06T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-08T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-11T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-12T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-13T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-14T00:00:00",
+            0.014327370386835445
+        ],
+        [
+            "2026-01-15T00:00:00",
+            0.007722468204765898
+        ],
+        [
+            "2026-01-18T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-19T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-20T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-21T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-22T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-25T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-26T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-27T00:00:00",
+            0.0
+        ],
+        [
+            "2026-01-28T00:00:00",
+            0.001016420139836219
+        ]
+    ],
+    "max_drawdown_last_5_days_egx": 0.10164201398362191,
+    "max_drawdown_last_10_days_egx": 0.10164201398362191,
+    "max_drawdown_last_15_days_egx": 1.4327370386835445,
+    "max_drawdown_last_21_days_egx": NaN,
+    "max_drawdown_last_63_days_egx": NaN,
+    "max_drawdown_last_126_days_egx": NaN,
+    "max_drawdown_last_252_days_egx": NaN,
+    "max_drawdown_from_begining_egx": 1.4327370386835445,
+    "Daily_return_portfolio": 1.9549492723475603,
+    "Week(5d)_return_portfolio": -15.033513140936861,
+    "MTD_return_portfolio": -22.87184657772908,
+    "QTD_return_portfolio": -22.87184657772908,
+    "YTD_return_portfolio": -22.87184657772908,
+    "Daily_return_egx": -0.10164201398362191,
+    "Week(5d)_return_egx": 3.772615464196697,
+    "MTD_return_egx": 16.84129966758887,
+    "QTD_return_egx": 16.84129966758887,
+    "YTD_return_egx": 16.84129966758887,
+    "tracking_error": 424.5732304929517,
+    "information_ratio": -18.70732462299091,
+    "quarterly_downside_deviation": 128.8749551250714,
+    "annualized_downside_deviation": 257.7499102501428,
+    "avg_daily_return": 1.9539612224035232,
+    "avg_neg_return": 16.698035531166827,
+    "sharpe_ratio": -0.12486789200600959,
+    "sortino_ratio": -0.21365951584787707,
+    "calmar_ratio": NaN,
+    "avg_pos_return": 28.599670870361173,
+    "gain_over_pain": 1.1989296328832206,
+    "longest_drawdown_period": 3,
+    "correlation": 0.22413770633713762,
+    "beta": 6.0122,
+    "quarterly_Jensen_Alpha": -10075.060000000001,
+    "egx_available_years": [
+        2026
+    ],
+    "egx_2026_monthly_return": [
+        [
+            "2026-01",
+            16.84129966758887
+        ]
+    ],
+    "available_years": [
+        2026
+    ],
+    "2026_monthly_return": [
+        [
+            "2026-01",
+            -22.87184657772908
+        ]
+    ],
+    "1W_added_stocks": [],
+    "1W_removed_stocks": [],
+    "1W_common_stocks": [
+        "EGS380S1C017",
+        "EGS673T1C012",
+        "EGS38201C017",
+        "EGS60121C018",
+        "EGS65591C017",
+        "EGS69101C011",
+        "EGS37091C013",
+        "EGS48031C016",
+        "EGS3G0Z1C014",
+        "EGS65571C019"
+    ],
+    "1W_number_of_winners_closed_analytics": NaN,
+    "1W_number_of_losers_closed_analytics": NaN,
+    "1W_number_of_win_loss_ratio_closed_analytics": NaN,
+    "1W_win_rate_closed_analytics": NaN,
+    "1W_loss_rate_closed_analytics": NaN,
+    "1W_avg_win_return_closed_analytics": NaN,
+    "1W_avg_loss_return_closed_analytics": NaN,
+    "1W_win_over_loss_ratio_closed_analytics": NaN,
+    "1W_number_of_winners_opened_analytics": NaN,
+    "1W_number_of_losers_opened_analytics": NaN,
+    "1W_number_of_win_loss_ratio_opened_analytics": NaN,
+    "1W_win_rate_opened_analytics": NaN,
+    "1W_loss_rate_opened_analytics": NaN,
+    "1W_avg_win_return_opened_analytics": NaN,
+    "1W_avg_loss_return_opened_analytics": NaN,
+    "1W_win_over_loss_ratio_opened_analytics": NaN,
+    "1W_common_stocks_analytics": {
+        "EGS380S1C017": [
+            [
+                "prev_quantity",
+                5844
+            ],
+            [
+                "curr_quantity",
+                11847
+            ],
+            [
+                "diff_quantity",
+                6003
+            ],
+            [
+                "prev_nav",
+                0.0689
+            ],
+            [
+                "curr_nav",
+                0.0745
+            ],
+            [
+                "diff_nav",
+                0.005599999999999994
+            ],
+            [
+                "prev_price",
+                29.47
+            ],
+            [
+                "curr_price",
+                20.57
+            ],
+            [
+                "price_change_perc",
+                -30.20020359687818
+            ],
+            [
+                "market_value_change_perc",
+                41.49866324226288
+            ]
+        ],
+        "EGS673T1C012": [
+            [
+                "prev_quantity",
+                9288
+            ],
+            [
+                "curr_quantity",
+                18359
+            ],
+            [
+                "diff_quantity",
+                9071
+            ],
+            [
+                "prev_nav",
+                0.1117
+            ],
+            [
+                "curr_nav",
+                0.1406
+            ],
+            [
+                "diff_nav",
+                0.02890000000000001
+            ],
+            [
+                "prev_price",
+                30.05
+            ],
+            [
+                "curr_price",
+                25.04
+            ],
+            [
+                "price_change_perc",
+                -16.672212978369387
+            ],
+            [
+                "market_value_change_perc",
+                64.70874697783337
+            ]
+        ],
+        "EGS38201C017": [
+            [
+                "prev_quantity",
+                5891
+            ],
+            [
+                "curr_quantity",
+                9100
+            ],
+            [
+                "diff_quantity",
+                3209
+            ],
+            [
+                "prev_nav",
+                0.0356
+            ],
+            [
+                "curr_nav",
+                0.0692
+            ],
+            [
+                "diff_nav",
+                0.0336
+            ],
+            [
+                "prev_price",
+                15.09
+            ],
+            [
+                "curr_price",
+                24.88
+            ],
+            [
+                "price_change_perc",
+                64.87740225314778
+            ],
+            [
+                "market_value_change_perc",
+                154.6909455955941
+            ]
+        ],
+        "EGS60121C018": [
+            [
+                "prev_quantity",
+                9908
+            ],
+            [
+                "curr_quantity",
+                13308
+            ],
+            [
+                "diff_quantity",
+                3400
+            ],
+            [
+                "prev_nav",
+                0.0696
+            ],
+            [
+                "curr_nav",
+                0.0661
+            ],
+            [
+                "diff_nav",
+                -0.0034999999999999892
+            ],
+            [
+                "prev_price",
+                17.55
+            ],
+            [
+                "curr_price",
+                16.25
+            ],
+            [
+                "price_change_perc",
+                -7.407407407407411
+            ],
+            [
+                "market_value_change_perc",
+                24.366393038173424
+            ]
+        ],
+        "EGS65591C017": [
+            [
+                "prev_quantity",
+                8956
+            ],
+            [
+                "curr_quantity",
+                19750
+            ],
+            [
+                "diff_quantity",
+                10794
+            ],
+            [
+                "prev_nav",
+                0.1377
+            ],
+            [
+                "curr_nav",
+                0.1123
+            ],
+            [
+                "diff_nav",
+                -0.025399999999999992
+            ],
+            [
+                "prev_price",
+                38.41
+            ],
+            [
+                "curr_price",
+                18.59
+            ],
+            [
+                "price_change_perc",
+                -51.601145535016926
+            ],
+            [
+                "market_value_change_perc",
+                6.730390317487258
+            ]
+        ],
+        "EGS69101C011": [
+            [
+                "prev_quantity",
+                9518
+            ],
+            [
+                "curr_quantity",
+                14363
+            ],
+            [
+                "diff_quantity",
+                4845
+            ],
+            [
+                "prev_nav",
+                0.0841
+            ],
+            [
+                "curr_nav",
+                0.0763
+            ],
+            [
+                "diff_nav",
+                -0.0077999999999999875
+            ],
+            [
+                "prev_price",
+                22.07
+            ],
+            [
+                "curr_price",
+                17.36
+            ],
+            [
+                "price_change_perc",
+                -21.341187131853196
+            ],
+            [
+                "market_value_change_perc",
+                18.698941923218374
+            ]
+        ],
+        "EGS37091C013": [
+            [
+                "prev_quantity",
+                8926
+            ],
+            [
+                "curr_quantity",
+                13942
+            ],
+            [
+                "diff_quantity",
+                5016
+            ],
+            [
+                "prev_nav",
+                0.0966
+            ],
+            [
+                "curr_nav",
+                0.1639
+            ],
+            [
+                "diff_nav",
+                0.06729999999999998
+            ],
+            [
+                "prev_price",
+                27.04
+            ],
+            [
+                "curr_price",
+                38.4
+            ],
+            [
+                "price_change_perc",
+                42.01183431952663
+            ],
+            [
+                "market_value_change_perc",
+                121.81593032521177
+            ]
+        ],
+        "EGS48031C016": [
+            [
+                "prev_quantity",
+                12496
+            ],
+            [
+                "curr_quantity",
+                10992
+            ],
+            [
+                "diff_quantity",
+                -1504
+            ],
+            [
+                "prev_nav",
+                0.1266
+            ],
+            [
+                "curr_nav",
+                0.0762
+            ],
+            [
+                "diff_nav",
+                -0.050399999999999986
+            ],
+            [
+                "prev_price",
+                25.31
+            ],
+            [
+                "curr_price",
+                22.68
+            ],
+            [
+                "price_change_perc",
+                -10.39114974318451
+            ],
+            [
+                "market_value_change_perc",
+                -21.176337866283944
+            ]
+        ],
+        "EGS3G0Z1C014": [
+            [
+                "prev_quantity",
+                5361
+            ],
+            [
+                "curr_quantity",
+                19355
+            ],
+            [
+                "diff_quantity",
+                13994
+            ],
+            [
+                "prev_nav",
+                0.0758
+            ],
+            [
+                "curr_nav",
+                0.1557
+            ],
+            [
+                "diff_nav",
+                0.0799
+            ],
+            [
+                "prev_price",
+                35.32
+            ],
+            [
+                "curr_price",
+                26.3
+            ],
+            [
+                "price_change_perc",
+                -25.537938844847112
+            ],
+            [
+                "market_value_change_perc",
+                168.8329031259064
+            ]
+        ],
+        "EGS65571C019": [
+            [
+                "prev_quantity",
+                16909
+            ],
+            [
+                "curr_quantity",
+                8997
+            ],
+            [
+                "diff_quantity",
+                -7912
+            ],
+            [
+                "prev_nav",
+                0.1934
+            ],
+            [
+                "curr_nav",
+                0.0652
+            ],
+            [
+                "diff_nav",
+                -0.12819999999999998
+            ],
+            [
+                "prev_price",
+                28.56
+            ],
+            [
+                "curr_price",
+                23.71
+            ],
+            [
+                "price_change_perc",
+                -16.981792717086826
+            ],
+            [
+                "market_value_change_perc",
+                -55.8273812215761
+            ]
+        ]
+    },
+    "2W_added_stocks": [],
+    "2W_removed_stocks": [],
+    "2W_common_stocks": [
+        "EGS380S1C017",
+        "EGS673T1C012",
+        "EGS38201C017",
+        "EGS60121C018",
+        "EGS65591C017",
+        "EGS69101C011",
+        "EGS37091C013",
+        "EGS48031C016",
+        "EGS3G0Z1C014",
+        "EGS65571C019"
+    ],
+    "2W_number_of_winners_closed_analytics": NaN,
+    "2W_number_of_losers_closed_analytics": NaN,
+    "2W_number_of_win_loss_ratio_closed_analytics": NaN,
+    "2W_win_rate_closed_analytics": NaN,
+    "2W_loss_rate_closed_analytics": NaN,
+    "2W_avg_win_return_closed_analytics": NaN,
+    "2W_avg_loss_return_closed_analytics": NaN,
+    "2W_win_over_loss_ratio_closed_analytics": NaN,
+    "2W_number_of_winners_opened_analytics": NaN,
+    "2W_number_of_losers_opened_analytics": NaN,
+    "2W_number_of_win_loss_ratio_opened_analytics": NaN,
+    "2W_win_rate_opened_analytics": NaN,
+    "2W_loss_rate_opened_analytics": NaN,
+    "2W_avg_win_return_opened_analytics": NaN,
+    "2W_avg_loss_return_opened_analytics": NaN,
+    "2W_win_over_loss_ratio_opened_analytics": NaN,
+    "2W_common_stocks_analytics": {
+        "EGS380S1C017": [
+            [
+                "prev_quantity",
+                13359
+            ],
+            [
+                "curr_quantity",
+                11847
+            ],
+            [
+                "diff_quantity",
+                -1512
+            ],
+            [
+                "prev_nav",
+                0.0806
+            ],
+            [
+                "curr_nav",
+                0.0745
+            ],
+            [
+                "diff_nav",
+                -0.006100000000000008
+            ],
+            [
+                "prev_price",
+                20.57
+            ],
+            [
+                "curr_price",
+                20.57
+            ],
+            [
+                "price_change_perc",
+                0.0
+            ],
+            [
+                "market_value_change_perc",
+                -11.318212441050976
+            ]
+        ],
+        "EGS673T1C012": [
+            [
+                "prev_quantity",
+                12511
+            ],
+            [
+                "curr_quantity",
+                18359
+            ],
+            [
+                "diff_quantity",
+                5848
+            ],
+            [
+                "prev_nav",
+                0.1463
+            ],
+            [
+                "curr_nav",
+                0.1406
+            ],
+            [
+                "diff_nav",
+                -0.005700000000000011
+            ],
+            [
+                "prev_price",
+                39.85
+            ],
+            [
+                "curr_price",
+                25.04
+            ],
+            [
+                "price_change_perc",
+                -37.16436637390213
+            ],
+            [
+                "market_value_change_perc",
+                -7.793190173325024
+            ]
+        ],
+        "EGS38201C017": [
+            [
+                "prev_quantity",
+                15003
+            ],
+            [
+                "curr_quantity",
+                9100
+            ],
+            [
+                "diff_quantity",
+                -5903
+            ],
+            [
+                "prev_nav",
+                0.0635
+            ],
+            [
+                "curr_nav",
+                0.0692
+            ],
+            [
+                "diff_nav",
+                0.005699999999999997
+            ],
+            [
+                "prev_price",
+                14.43
+            ],
+            [
+                "curr_price",
+                24.88
+            ],
+            [
+                "price_change_perc",
+                72.41857241857241
+            ],
+            [
+                "market_value_change_perc",
+                4.579684663667863
+            ]
+        ],
+        "EGS60121C018": [
+            [
+                "prev_quantity",
+                9894
+            ],
+            [
+                "curr_quantity",
+                13308
+            ],
+            [
+                "diff_quantity",
+                3414
+            ],
+            [
+                "prev_nav",
+                0.0756
+            ],
+            [
+                "curr_nav",
+                0.0661
+            ],
+            [
+                "diff_nav",
+                -0.009499999999999995
+            ],
+            [
+                "prev_price",
+                26.04
+            ],
+            [
+                "curr_price",
+                16.25
+            ],
+            [
+                "price_change_perc",
+                -37.59600614439324
+            ],
+            [
+                "market_value_change_perc",
+                -16.063033128116555
+            ]
+        ],
+        "EGS65591C017": [
+            [
+                "prev_quantity",
+                18182
+            ],
+            [
+                "curr_quantity",
+                19750
+            ],
+            [
+                "diff_quantity",
+                1568
+            ],
+            [
+                "prev_nav",
+                0.1559
+            ],
+            [
+                "curr_nav",
+                0.1123
+            ],
+            [
+                "diff_nav",
+                -0.043600000000000014
+            ],
+            [
+                "prev_price",
+                29.22
+            ],
+            [
+                "curr_price",
+                18.59
+            ],
+            [
+                "price_change_perc",
+                -36.379192334017795
+            ],
+            [
+                "market_value_change_perc",
+                -30.892588746939364
+            ]
+        ],
+        "EGS69101C011": [
+            [
+                "prev_quantity",
+                7190
+            ],
+            [
+                "curr_quantity",
+                14363
+            ],
+            [
+                "diff_quantity",
+                7173
+            ],
+            [
+                "prev_nav",
+                0.0392
+            ],
+            [
+                "curr_nav",
+                0.0763
+            ],
+            [
+                "diff_nav",
+                0.03710000000000001
+            ],
+            [
+                "prev_price",
+                18.57
+            ],
+            [
+                "curr_price",
+                17.36
+            ],
+            [
+                "price_change_perc",
+                -6.515885837372109
+            ],
+            [
+                "market_value_change_perc",
+                86.74719495380036
+            ]
+        ],
+        "EGS37091C013": [
+            [
+                "prev_quantity",
+                17974
+            ],
+            [
+                "curr_quantity",
+                13942
+            ],
+            [
+                "diff_quantity",
+                -4032
+            ],
+            [
+                "prev_nav",
+                0.1329
+            ],
+            [
+                "curr_nav",
+                0.1639
+            ],
+            [
+                "diff_nav",
+                0.031
+            ],
+            [
+                "prev_price",
+                25.2
+            ],
+            [
+                "curr_price",
+                38.4
+            ],
+            [
+                "price_change_perc",
+                52.38095238095239
+            ],
+            [
+                "market_value_change_perc",
+                18.1982440244374
+            ]
+        ],
+        "EGS48031C016": [
+            [
+                "prev_quantity",
+                19547
+            ],
+            [
+                "curr_quantity",
+                10992
+            ],
+            [
+                "diff_quantity",
+                -8555
+            ],
+            [
+                "prev_nav",
+                0.1824
+            ],
+            [
+                "curr_nav",
+                0.0762
+            ],
+            [
+                "diff_nav",
+                -0.1062
+            ],
+            [
+                "prev_price",
+                31.8
+            ],
+            [
+                "curr_price",
+                22.68
+            ],
+            [
+                "price_change_perc",
+                -28.679245283018872
+            ],
+            [
+                "market_value_change_perc",
+                -59.89370564029996
+            ]
+        ],
+        "EGS3G0Z1C014": [
+            [
+                "prev_quantity",
+                7208
+            ],
+            [
+                "curr_quantity",
+                19355
+            ],
+            [
+                "diff_quantity",
+                12147
+            ],
+            [
+                "prev_nav",
+                0.0474
+            ],
+            [
+                "curr_nav",
+                0.1557
+            ],
+            [
+                "diff_nav",
+                0.10830000000000001
+            ],
+            [
+                "prev_price",
+                22.39
+            ],
+            [
+                "curr_price",
+                26.3
+            ],
+            [
+                "price_change_perc",
+                17.463153193389907
+            ],
+            [
+                "market_value_change_perc",
+                215.4133365785324
+            ]
+        ],
+        "EGS65571C019": [
+            [
+                "prev_quantity",
+                11639
+            ],
+            [
+                "curr_quantity",
+                8997
+            ],
+            [
+                "diff_quantity",
+                -2642
+            ],
+            [
+                "prev_nav",
+                0.0762
+            ],
+            [
+                "curr_nav",
+                0.0652
+            ],
+            [
+                "diff_nav",
+                -0.01100000000000001
+            ],
+            [
+                "prev_price",
+                22.32
+            ],
+            [
+                "curr_price",
+                23.71
+            ],
+            [
+                "price_change_perc",
+                6.227598566308246
+            ],
+            [
+                "market_value_change_perc",
+                -17.885582584322087
+            ]
+        ]
+    },
+    "3W_added_stocks": [],
+    "3W_removed_stocks": [],
+    "3W_common_stocks": [
+        "EGS380S1C017",
+        "EGS673T1C012",
+        "EGS38201C017",
+        "EGS60121C018",
+        "EGS65591C017",
+        "EGS69101C011",
+        "EGS37091C013",
+        "EGS48031C016",
+        "EGS3G0Z1C014",
+        "EGS65571C019"
+    ],
+    "3W_number_of_winners_closed_analytics": NaN,
+    "3W_number_of_losers_closed_analytics": NaN,
+    "3W_number_of_win_loss_ratio_closed_analytics": NaN,
+    "3W_win_rate_closed_analytics": NaN,
+    "3W_loss_rate_closed_analytics": NaN,
+    "3W_avg_win_return_closed_analytics": NaN,
+    "3W_avg_loss_return_closed_analytics": NaN,
+    "3W_win_over_loss_ratio_closed_analytics": NaN,
+    "3W_number_of_winners_opened_analytics": NaN,
+    "3W_number_of_losers_opened_analytics": NaN,
+    "3W_number_of_win_loss_ratio_opened_analytics": NaN,
+    "3W_win_rate_opened_analytics": NaN,
+    "3W_loss_rate_opened_analytics": NaN,
+    "3W_avg_win_return_opened_analytics": NaN,
+    "3W_avg_loss_return_opened_analytics": NaN,
+    "3W_win_over_loss_ratio_opened_analytics": NaN,
+    "3W_common_stocks_analytics": {
+        "EGS380S1C017": [
+            [
+                "prev_quantity",
+                16436
+            ],
+            [
+                "curr_quantity",
+                11847
+            ],
+            [
+                "diff_quantity",
+                -4589
+            ],
+            [
+                "prev_nav",
+                0.0796
+            ],
+            [
+                "curr_nav",
+                0.0745
+            ],
+            [
+                "diff_nav",
+                -0.005100000000000007
+            ],
+            [
+                "prev_price",
+                17.39
+            ],
+            [
+                "curr_price",
+                20.57
+            ],
+            [
+                "price_change_perc",
+                18.28637147786084
+            ],
+            [
+                "market_value_change_perc",
+                -14.739678577621243
+            ]
+        ],
+        "EGS673T1C012": [
+            [
+                "prev_quantity",
+                6205
+            ],
+            [
+                "curr_quantity",
+                18359
+            ],
+            [
+                "diff_quantity",
+                12154
+            ],
+            [
+                "prev_nav",
+                0.064
+            ],
+            [
+                "curr_nav",
+                0.1406
+            ],
+            [
+                "diff_nav",
+                0.0766
+            ],
+            [
+                "prev_price",
+                37.02
+            ],
+            [
+                "curr_price",
+                25.04
+            ],
+            [
+                "price_change_perc",
+                -32.36088600756349
+            ],
+            [
+                "market_value_change_perc",
+                100.12675161758938
+            ]
+        ],
+        "EGS38201C017": [
+            [
+                "prev_quantity",
+                17490
+            ],
+            [
+                "curr_quantity",
+                9100
+            ],
+            [
+                "diff_quantity",
+                -8390
+            ],
+            [
+                "prev_nav",
+                0.1549
+            ],
+            [
+                "curr_nav",
+                0.0692
+            ],
+            [
+                "diff_nav",
+                -0.08570000000000001
+            ],
+            [
+                "prev_price",
+                31.8
+            ],
+            [
+                "curr_price",
+                24.88
+            ],
+            [
+                "price_change_perc",
+                -21.76100628930818
+            ],
+            [
+                "market_value_change_perc",
+                -59.29246182005171
+            ]
+        ],
+        "EGS60121C018": [
+            [
+                "prev_quantity",
+                11570
+            ],
+            [
+                "curr_quantity",
+                13308
+            ],
+            [
+                "diff_quantity",
+                1738
+            ],
+            [
+                "prev_nav",
+                0.0755
+            ],
+            [
+                "curr_nav",
+                0.0661
+            ],
+            [
+                "diff_nav",
+                -0.009399999999999992
+            ],
+            [
+                "prev_price",
+                23.44
+            ],
+            [
+                "curr_price",
+                16.25
+            ],
+            [
+                "price_change_perc",
+                -30.674061433447104
+            ],
+            [
+                "market_value_change_perc",
+                -20.260190972887983
+            ]
+        ],
+        "EGS65591C017": [
+            [
+                "prev_quantity",
+                16848
+            ],
+            [
+                "curr_quantity",
+                19750
+            ],
+            [
+                "diff_quantity",
+                2902
+            ],
+            [
+                "prev_nav",
+                0.1683
+            ],
+            [
+                "curr_nav",
+                0.1123
+            ],
+            [
+                "diff_nav",
+                -0.05600000000000001
+            ],
+            [
+                "prev_price",
+                35.85
+            ],
+            [
+                "curr_price",
+                18.59
+            ],
+            [
+                "price_change_perc",
+                -48.14504881450488
+            ],
+            [
+                "market_value_change_perc",
+                -39.213242763916874
+            ]
+        ],
+        "EGS69101C011": [
+            [
+                "prev_quantity",
+                19627
+            ],
+            [
+                "curr_quantity",
+                14363
+            ],
+            [
+                "diff_quantity",
+                -5264
+            ],
+            [
+                "prev_nav",
+                0.154
+            ],
+            [
+                "curr_nav",
+                0.0763
+            ],
+            [
+                "diff_nav",
+                -0.07769999999999999
+            ],
+            [
+                "prev_price",
+                28.17
+            ],
+            [
+                "curr_price",
+                17.36
+            ],
+            [
+                "price_change_perc",
+                -38.37415690450835
+            ],
+            [
+                "market_value_change_perc",
+                -54.90232922094327
+            ]
+        ],
+        "EGS37091C013": [
+            [
+                "prev_quantity",
+                14659
+            ],
+            [
+                "curr_quantity",
+                13942
+            ],
+            [
+                "diff_quantity",
+                -717
+            ],
+            [
+                "prev_nav",
+                0.0923
+            ],
+            [
+                "curr_nav",
+                0.1639
+            ],
+            [
+                "diff_nav",
+                0.0716
+            ],
+            [
+                "prev_price",
+                22.6
+            ],
+            [
+                "curr_price",
+                38.4
+            ],
+            [
+                "price_change_perc",
+                69.91150442477874
+            ],
+            [
+                "market_value_change_perc",
+                61.60080460401562
+            ]
+        ],
+        "EGS48031C016": [
+            [
+                "prev_quantity",
+                15865
+            ],
+            [
+                "curr_quantity",
+                10992
+            ],
+            [
+                "diff_quantity",
+                -4873
+            ],
+            [
+                "prev_nav",
+                0.1462
+            ],
+            [
+                "curr_nav",
+                0.0762
+            ],
+            [
+                "diff_nav",
+                -0.06999999999999999
+            ],
+            [
+                "prev_price",
+                33.08
+            ],
+            [
+                "curr_price",
+                22.68
+            ],
+            [
+                "price_change_perc",
+                -31.438935912938327
+            ],
+            [
+                "market_value_change_perc",
+                -52.497748727073315
+            ]
+        ],
+        "EGS3G0Z1C014": [
+            [
+                "prev_quantity",
+                8600
+            ],
+            [
+                "curr_quantity",
+                19355
+            ],
+            [
+                "diff_quantity",
+                10755
+            ],
+            [
+                "prev_nav",
+                0.0297
+            ],
+            [
+                "curr_nav",
+                0.1557
+            ],
+            [
+                "diff_nav",
+                0.126
+            ],
+            [
+                "prev_price",
+                12.4
+            ],
+            [
+                "curr_price",
+                26.3
+            ],
+            [
+                "price_change_perc",
+                112.09677419354837
+            ],
+            [
+                "market_value_change_perc",
+                377.34105401350337
+            ]
+        ],
+        "EGS65571C019": [
+            [
+                "prev_quantity",
+                5674
+            ],
+            [
+                "curr_quantity",
+                8997
+            ],
+            [
+                "diff_quantity",
+                3323
+            ],
+            [
+                "prev_nav",
+                0.0355
+            ],
+            [
+                "curr_nav",
+                0.0652
+            ],
+            [
+                "diff_nav",
+                0.029699999999999997
+            ],
+            [
+                "prev_price",
+                22.47
+            ],
+            [
+                "curr_price",
+                23.71
+            ],
+            [
+                "price_change_perc",
+                5.518469069870948
+            ],
+            [
+                "market_value_change_perc",
+                67.31576775143265
+            ]
+        ]
+    },
+    "1M_added_stocks": NaN,
+    "1M_removed_stocks": NaN,
+    "1M_common_stocks": NaN,
+    "1M_number_of_winners_closed_analytics": NaN,
+    "1M_number_of_losers_closed_analytics": NaN,
+    "1M_number_of_win_loss_ratio_closed_analytics": NaN,
+    "1M_win_rate_closed_analytics": NaN,
+    "1M_loss_rate_closed_analytics": NaN,
+    "1M_avg_win_return_closed_analytics": NaN,
+    "1M_avg_loss_return_closed_analytics": NaN,
+    "1M_win_over_loss_ratio_closed_analytics": NaN,
+    "1M_number_of_winners_opened_analytics": NaN,
+    "1M_number_of_losers_opened_analytics": NaN,
+    "1M_number_of_win_loss_ratio_opened_analytics": NaN,
+    "1M_win_rate_opened_analytics": NaN,
+    "1M_loss_rate_opened_analytics": NaN,
+    "1M_avg_win_return_opened_analytics": NaN,
+    "1M_avg_loss_return_opened_analytics": NaN,
+    "1M_win_over_loss_ratio_opened_analytics": NaN,
+    "1M_common_stocks_analytics": {},
+    "3M_added_stocks": NaN,
+    "3M_removed_stocks": NaN,
+    "3M_common_stocks": NaN,
+    "3M_number_of_winners_closed_analytics": NaN,
+    "3M_number_of_losers_closed_analytics": NaN,
+    "3M_number_of_win_loss_ratio_closed_analytics": NaN,
+    "3M_win_rate_closed_analytics": NaN,
+    "3M_loss_rate_closed_analytics": NaN,
+    "3M_avg_win_return_closed_analytics": NaN,
+    "3M_avg_loss_return_closed_analytics": NaN,
+    "3M_win_over_loss_ratio_closed_analytics": NaN,
+    "3M_number_of_winners_opened_analytics": NaN,
+    "3M_number_of_losers_opened_analytics": NaN,
+    "3M_number_of_win_loss_ratio_opened_analytics": NaN,
+    "3M_win_rate_opened_analytics": NaN,
+    "3M_loss_rate_opened_analytics": NaN,
+    "3M_avg_win_return_opened_analytics": NaN,
+    "3M_avg_loss_return_opened_analytics": NaN,
+    "3M_win_over_loss_ratio_opened_analytics": NaN,
+    "3M_common_stocks_analytics": {},
+    "6M_added_stocks": NaN,
+    "6M_removed_stocks": NaN,
+    "6M_common_stocks": NaN,
+    "6M_number_of_winners_closed_analytics": NaN,
+    "6M_number_of_losers_closed_analytics": NaN,
+    "6M_number_of_win_loss_ratio_closed_analytics": NaN,
+    "6M_win_rate_closed_analytics": NaN,
+    "6M_loss_rate_closed_analytics": NaN,
+    "6M_avg_win_return_closed_analytics": NaN,
+    "6M_avg_loss_return_closed_analytics": NaN,
+    "6M_win_over_loss_ratio_closed_analytics": NaN,
+    "6M_number_of_winners_opened_analytics": NaN,
+    "6M_number_of_losers_opened_analytics": NaN,
+    "6M_number_of_win_loss_ratio_opened_analytics": NaN,
+    "6M_win_rate_opened_analytics": NaN,
+    "6M_loss_rate_opened_analytics": NaN,
+    "6M_avg_win_return_opened_analytics": NaN,
+    "6M_avg_loss_return_opened_analytics": NaN,
+    "6M_win_over_loss_ratio_opened_analytics": NaN,
+    "6M_common_stocks_analytics": {},
+    "1Y_added_stocks": NaN,
+    "1Y_removed_stocks": NaN,
+    "1Y_common_stocks": NaN,
+    "1Y_number_of_winners_closed_analytics": NaN,
+    "1Y_number_of_losers_closed_analytics": NaN,
+    "1Y_number_of_win_loss_ratio_closed_analytics": NaN,
+    "1Y_win_rate_closed_analytics": NaN,
+    "1Y_loss_rate_closed_analytics": NaN,
+    "1Y_avg_win_return_closed_analytics": NaN,
+    "1Y_avg_loss_return_closed_analytics": NaN,
+    "1Y_win_over_loss_ratio_closed_analytics": NaN,
+    "1Y_number_of_winners_opened_analytics": NaN,
+    "1Y_number_of_losers_opened_analytics": NaN,
+    "1Y_number_of_win_loss_ratio_opened_analytics": NaN,
+    "1Y_win_rate_opened_analytics": NaN,
+    "1Y_loss_rate_opened_analytics": NaN,
+    "1Y_avg_win_return_opened_analytics": NaN,
+    "1Y_avg_loss_return_opened_analytics": NaN,
+    "1Y_win_over_loss_ratio_opened_analytics": NaN,
+    "1Y_common_stocks_analytics": {},
+    "worst_5_by_percentage_change": [
+        [
+            "EGS48031C016",
+            -0.07201309328968909
+        ],
+        [
+            "EGS380S1C017",
+            -0.06457480673033189
+        ],
+        [
+            "EGS69101C011",
+            -0.02690582959641258
+        ],
+        [
+            "EGS37091C013",
+            -0.010309278350515427
+        ],
+        [
+            "EGS65571C019",
+            0.04128238910847612
+        ]
+    ],
+    "top_5_by_percentage_change": [
+        [
+            "EGS65591C017",
+            0.10654761904761899
+        ],
+        [
+            "EGS60121C018",
+            0.10319076714188727
+        ],
+        [
+            "EGS38201C017",
+            0.08315193730953419
+        ],
+        [
+            "EGS3G0Z1C014",
+            0.07303141574867397
+        ],
+        [
+            "EGS673T1C012",
+            0.0578791719476129
+        ]
+    ],
+    "worst_5_by_value_change": [
+        [
+            "EGS48031C016",
+            -19345.920000000042
+        ],
+        [
+            "EGS380S1C017",
+            -16822.73999999996
+        ],
+        [
+            "EGS69101C011",
+            -6894.239999999991
+        ],
+        [
+            "EGS37091C013",
+            -5576.79999999993
+        ],
+        [
+            "EGS65571C019",
+            8457.179999999993
+        ]
+    ],
+    "top_5_by_value_change": [
+        [
+            "EGS65591C017",
+            35352.5
+        ],
+        [
+            "EGS3G0Z1C014",
+            34645.44999999995
+        ],
+        [
+            "EGS673T1C012",
+            25151.829999999958
+        ],
+        [
+            "EGS60121C018",
+            20228.160000000003
+        ],
+        [
+            "EGS38201C017",
+            17381.0
+        ]
+    ],
+    "sector_asset_allocation": {
+        "Utilities": [
+            0.1557,
+            0.07303141574867397,
+            0.011370991432068538
+        ],
+        "Consumer Staples": [
+            0.1406,
+            0.0578791719476129,
+            0.008137811575834373
+        ],
+        "Industrials": [
+            0.1885,
+            0.034534525757929896,
+            0.006477899910373302
+        ],
+        "Consumer Discretionary": [
+            0.0692,
+            0.08315193730953419,
+            0.005754114061819766
+        ],
+        "Energy": [
+            0.14240000000000003,
+            0.07628493754547469,
+            0.004767994909872469
+        ],
+        "Real Estate": [
+            0.1639,
+            -0.010309278350515427,
+            -0.0016896907216494784
+        ],
+        "Healthcare": [
+            0.1397,
+            -0.02329241762185577,
+            -0.002119211331537083
+        ]
+    },
+    "top_20_holding": {
+        "EGS65591C017": [
+            0.1123,
+            0.10654761904761899,
+            0.011965297619047612
+        ],
+        "EGS3G0Z1C014": [
+            0.1557,
+            0.07303141574867397,
+            0.011370991432068538
+        ],
+        "EGS673T1C012": [
+            0.1406,
+            0.0578791719476129,
+            0.008137811575834373
+        ],
+        "EGS60121C018": [
+            0.0661,
+            0.10319076714188727,
+            0.006820909708078749
+        ],
+        "EGS38201C017": [
+            0.0692,
+            0.08315193730953419,
+            0.005754114061819766
+        ],
+        "EGS65571C019": [
+            0.0652,
+            0.04128238910847612,
+            0.0026916117698726426
+        ],
+        "EGS37091C013": [
+            0.1639,
+            -0.010309278350515427,
+            -0.0016896907216494784
+        ],
+        "EGS69101C011": [
+            0.0763,
+            -0.02690582959641258,
+            -0.00205291479820628
+        ],
+        "EGS380S1C017": [
+            0.0745,
+            -0.06457480673033189,
+            -0.004810823101409726
+        ],
+        "EGS48031C016": [
+            0.0762,
+            -0.07201309328968909,
+            -0.005487397708674309
+        ]
+    },
+    "time_series_analysis": [
+        {
+            "date": "2026-01-05T00:00:00",
+            "portfolio_return": -0.4643296409432783,
+            "rolling_mean": -0.4643296409432783,
+            "rolling_std": NaN,
+            "rolling_sharpe": NaN,
+            "rolling_downside_std": 0.4650534009725072,
+            "rolling_sortino": -15.87450786635341
+        },
+        {
+            "date": "2026-01-06T00:00:00",
+            "portfolio_return": 0.5809677363214143,
+            "rolling_mean": 0.05831904768906801,
+            "rolling_std": 0.7391368638203769,
+            "rolling_sharpe": 1.2369790924744881,
+            "rolling_downside_std": 0.32884241344152637,
+            "rolling_sortino": 2.7803495219839274
+        },
+        {
+            "date": "2026-01-08T00:00:00",
+            "portfolio_return": -0.1954398146759923,
+            "rolling_mean": -0.026267239765952095,
+            "rolling_std": 0.5427947787197119,
+            "rolling_sharpe": -0.7893753871046686,
+            "rolling_downside_std": 0.2914073974108107,
+            "rolling_sortino": -1.470343039935814
+        },
+        {
+            "date": "2026-01-11T00:00:00",
+            "portfolio_return": 0.2236743824128689,
+            "rolling_mean": 0.036218165778753156,
+            "rolling_std": 0.4604727478305303,
+            "rolling_sharpe": 1.2236472754104115,
+            "rolling_downside_std": 0.25236620900846973,
+            "rolling_sortino": 2.2326928216543878
+        },
+        {
+            "date": "2026-01-12T00:00:00",
+            "portfolio_return": -0.23685768325024786,
+            "rolling_mean": -0.018397004027047047,
+            "rolling_std": 0.41706168307041985,
+            "rolling_sharpe": -0.7277885544125668,
+            "rolling_downside_std": 0.2494793602637243,
+            "rolling_sortino": -1.2166646535433323
+        },
+        {
+            "date": "2026-01-13T00:00:00",
+            "portfolio_return": 0.2634810129057791,
+            "rolling_mean": 0.028582665461757306,
+            "rolling_std": 0.3903778862334403,
+            "rolling_sharpe": 1.1328674831062582,
+            "rolling_downside_std": 0.22774245541399965,
+            "rolling_sortino": 1.9418707532231658
+        },
+        {
+            "date": "2026-01-14T00:00:00",
+            "portfolio_return": -0.07750242116601791,
+            "rolling_mean": 0.013427653086360847,
+            "rolling_std": 0.3586132538693501,
+            "rolling_sharpe": 0.5623552618126563,
+            "rolling_downside_std": 0.21291148107417024,
+            "rolling_sortino": 0.9471919938314003
+        },
+        {
+            "date": "2026-01-15T00:00:00",
+            "portfolio_return": 0.14970192772700033,
+            "rolling_mean": 0.030461937416440783,
+            "rolling_std": 0.33548901159188643,
+            "rolling_sharpe": 1.4071367900406664,
+            "rolling_downside_std": 0.19916045397253734,
+            "rolling_sortino": 2.3703447217892393
+        },
+        {
+            "date": "2026-01-18T00:00:00",
+            "portfolio_return": -0.16655880608111817,
+            "rolling_mean": 0.008570743694489787,
+            "rolling_std": 0.3206193795603849,
+            "rolling_sharpe": 0.3885198832721762,
+            "rolling_downside_std": 0.19587483201066042,
+            "rolling_sortino": 0.6359520651136171
+        },
+        {
+            "date": "2026-01-19T00:00:00",
+            "portfolio_return": -0.12985481148783845,
+            "rolling_mean": -0.005271811823743036,
+            "rolling_std": 0.3054358931269414,
+            "rolling_sharpe": -0.3116095871022559,
+            "rolling_downside_std": 0.19035580150767084,
+            "rolling_sortino": -0.4999939680806609
+        },
+        {
+            "date": "2026-01-20T00:00:00",
+            "portfolio_return": -0.047008473025480065,
+            "rolling_mean": -0.009066053751173675,
+            "rolling_std": 0.2900350587757793,
+            "rolling_sharpe": -0.5358265187782472,
+            "rolling_downside_std": 0.18206684031088113,
+            "rolling_sortino": -0.8535792437615484
+        },
+        {
+            "date": "2026-01-21T00:00:00",
+            "portfolio_return": 0.5404221992200592,
+            "rolling_mean": 0.036724633996429064,
+            "rolling_std": 0.3188016265972096,
+            "rolling_sharpe": 1.7926387738014995,
+            "rolling_downside_std": 0.174315728337182,
+            "rolling_sortino": 3.2785117122673615
+        },
+        {
+            "date": "2026-01-22T00:00:00",
+            "portfolio_return": -0.20324463490908362,
+            "rolling_mean": 0.01826545946523578,
+            "rolling_std": 0.31240129957762797,
+            "rolling_sharpe": 0.8913722384099799,
+            "rolling_downside_std": 0.17677338467488174,
+            "rolling_sortino": 1.575270203697637
+        },
+        {
+            "date": "2026-01-25T00:00:00",
+            "portfolio_return": 0.2241802096146845,
+            "rolling_mean": 0.03297365590448212,
+            "rolling_std": 0.30514903212234656,
+            "rolling_sharpe": 1.6777088303417076,
+            "rolling_downside_std": 0.1703430957723639,
+            "rolling_sortino": 3.0054122442568563
+        },
+        {
+            "date": "2026-01-26T00:00:00",
+            "portfolio_return": -0.12063670998462223,
+            "rolling_mean": 0.022732964845208495,
+            "rolling_std": 0.29671176269182714,
+            "rolling_sharpe": 1.1775242471498626,
+            "rolling_downside_std": 0.16752375902427713,
+            "rolling_sortino": 2.0855865282457327
+        },
+        {
+            "date": "2026-01-27T00:00:00",
+            "portfolio_return": -0.028370557593004022,
+            "rolling_mean": 0.019538994692820215,
+            "rolling_std": 0.28693536189136387,
+            "rolling_sharpe": 1.0409403313216983,
+            "rolling_downside_std": 0.16236718165978473,
+            "rolling_sortino": 1.8395502565235826
+        },
+        {
+            "date": "2026-01-28T00:00:00",
+            "portfolio_return": 0.019549492723475604,
+            "rolling_mean": 0.019539612224035236,
+            "rolling_std": 0.27782396952247984,
+            "rolling_sharpe": 1.0751138362633967,
+            "rolling_downside_std": 0.15751930355697483,
+            "rolling_sortino": 1.8962272364879067
+        }
+    ],
+    "portfolio_historical_VaR_95": -28.235207478885393,
+    "portfolio_historical_CVaR_95": -46.43296409432783,
+    "portfolio_historical_VaR_99": -42.79341277123934,
+    "portfolio_historical_CVaR_99": -46.43296409432783,
+    "benchmark_historical_VaR_95": -0.7191733333592554,
+    "benchmark_historical_CVaR_95": -1.4327370386835403,
+    "benchmark_historical_VaR_99": -1.2900242976186833,
+    "benchmark_historical_CVaR_99": -1.4327370386835403,
+    "portfolio_ewma_volatility": 499.3715147594164,
+    "benchmark_ewma_volatility": 16.726249313588163,
+    "top_10_by_weight_diff": [
+        {
+            "ISIN": "EGS60121C018",
+            "stock_name": "Commercial International Bank",
+            "portfolio_weight": 0.0661,
+            "egx_weight": 0.3268,
+            "weight_diff": -0.2607
+        },
+        {
+            "ISIN": "EGS3G0Z1C014",
+            "stock_name": "Elsewedy Electric",
+            "portfolio_weight": 0.1557,
+            "egx_weight": 0.0,
+            "weight_diff": 0.1557
+        },
+        {
+            "ISIN": "EGS673T1C012",
+            "stock_name": "Talaat Moustafa Group",
+            "portfolio_weight": 0.1406,
+            "egx_weight": 0.013500000000000002,
+            "weight_diff": 0.1271
+        },
+        {
+            "ISIN": "EGS691S1C011",
+            "stock_name": "TMGH.CA",
+            "portfolio_weight": 0.0,
+            "egx_weight": 0.1107,
+            "weight_diff": -0.1107
+        },
+        {
+            "ISIN": "EGS65591C017",
+            "stock_name": "Madinet Nasr Housing",
+            "portfolio_weight": 0.1123,
+            "egx_weight": 0.008100000000000001,
+            "weight_diff": 0.1042
+        },
+        {
+            "ISIN": "EGS37091C013",
+            "stock_name": "Eastern Company",
+            "portfolio_weight": 0.1639,
+            "egx_weight": 0.0739,
+            "weight_diff": 0.09
+        },
+        {
+            "ISIN": "EGS380S1C017",
+            "stock_name": "Juhayna Food Industries",
+            "portfolio_weight": 0.0745,
+            "egx_weight": 0.0,
+            "weight_diff": 0.0745
+        },
+        {
+            "ISIN": "EGS38201C017",
+            "stock_name": "Egyptian Chemical Industries",
+            "portfolio_weight": 0.0692,
+            "egx_weight": 0.0028000000000000004,
+            "weight_diff": 0.0664
+        },
+        {
+            "ISIN": "EGS65571C019",
+            "stock_name": "Palm Hills Development",
+            "portfolio_weight": 0.0652,
+            "egx_weight": 0.0,
+            "weight_diff": 0.0652
+        },
+        {
+            "ISIN": "EGS745L1C014",
+            "stock_name": "FWRY.CA",
+            "portfolio_weight": 0.0,
+            "egx_weight": 0.0632,
+            "weight_diff": -0.0632
+        }
+    ],
+    "active_shares": 74.24
+}

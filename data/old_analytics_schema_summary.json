@@ -1,0 +1,517 @@
+{
+  "entries": [
+    {
+      "key": "initial_date",
+      "type": "text",
+      "description": "Start date of the analysis period (ISO 8601).",
+      "columns": []
+    },
+    {
+      "key": "last_date",
+      "type": "text",
+      "description": "End date of the analysis period (ISO 8601).",
+      "columns": []
+    },
+    {
+      "key": "initial_portfolio_value",
+      "type": "number",
+      "description": "Portfolio value at the beginning of the period.",
+      "columns": []
+    },
+    {
+      "key": "current_portfolio_value",
+      "type": "number",
+      "description": "Most recent portfolio value.",
+      "columns": []
+    },
+    {
+      "key": "total_return",
+      "type": "number",
+      "description": "Overall return (absolute or %) since the start date.",
+      "columns": []
+    },
+    {
+      "key": "time_weighted_return",
+      "type": "number",
+      "description": "Time‑weighted rate of return, removing cash‑flow effects.",
+      "columns": []
+    },
+    {
+      "key": "gain_loss_money_ratio",
+      "type": "number",
+      "description": "Ratio of total gains to total losses (money amount).",
+      "columns": []
+    },
+    {
+      "key": "quality_of_strategy",
+      "type": "number",
+      "description": "Score reflecting the effectiveness of the investment strategy.",
+      "columns": []
+    },
+    {
+      "key": "growth_last_5_days",
+      "type": "number",
+      "description": "Portfolio growth over the most recent 5‑day window.",
+      "columns": []
+    },
+    {
+      "key": "growth_last_10_days",
+      "type": "number",
+      "description": "Portfolio growth over the most recent 10‑day window.",
+      "columns": []
+    },
+    {
+      "key": "growth_last_15_days",
+      "type": "number",
+      "description": "Portfolio return over the most recent 15‑day period",
+      "columns": []
+    },
+    {
+      "key": "growth_last_20_days",
+      "type": "number",
+      "description": "Portfolio return over the most recent 20‑day period",
+      "columns": []
+    },
+    {
+      "key": "growth_last_25_days",
+      "type": "number",
+      "description": "Portfolio return over the most recent 25‑day period",
+      "columns": []
+    },
+    {
+      "key": "growth_last_30_days",
+      "type": "number",
+      "description": "Portfolio return over the most recent 30‑day period",
+      "columns": []
+    },
+    {
+      "key": "exposure",
+      "type": "number",
+      "description": "Total market exposure (value of invested assets)",
+      "columns": []
+    },
+    {
+      "key": "cash",
+      "type": "number",
+      "description": "Cash balance held in the portfolio",
+      "columns": []
+    },
+    {
+      "key": "EGX_total_return",
+      "type": "number",
+      "description": "Cumulative return of the EGX benchmark",
+      "columns": []
+    },
+    {
+      "key": "portfolio_volatility",
+      "type": "number",
+      "description": "Standard deviation of portfolio returns (risk measure)",
+      "columns": []
+    },
+    {
+      "key": "benchmark_volatility",
+      "type": "number",
+      "description": "Standard deviation of benchmark returns",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_5_days",
+      "type": "number",
+      "description": "Largest peak‑to‑trough loss in the past 5 days",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_10_days",
+      "type": "number",
+      "description": "Maximum peak‑to‑trough loss over the most recent 10‑day window.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_15_days",
+      "type": "number",
+      "description": "Maximum peak‑to‑trough loss over the most recent 15‑day window.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_20_days",
+      "type": "number",
+      "description": "Maximum peak‑to‑trough loss over the most recent 20‑day window.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_from_begining",
+      "type": "number",
+      "description": "Maximum drawdown observed since the portfolio inception.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_5_days_egx",
+      "type": "number",
+      "description": "Maximum drawdown in the last 5 days for the EGX (Egyptian Exchange) benchmark.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_10_days_egx",
+      "type": "number",
+      "description": "Maximum drawdown in the last 10 days for the EGX benchmark.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_15_days_egx",
+      "type": "number",
+      "description": "Maximum drawdown in the last 15 days for the EGX benchmark.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_21_days_egx",
+      "type": "number",
+      "description": "Maximum drawdown in the last 21 days for the EGX benchmark.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_63_days_egx",
+      "type": "number",
+      "description": "Maximum drawdown in the last 63 days for the EGX benchmark.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_126_days_egx",
+      "type": "number",
+      "description": "Maximum drawdown in the last 126 days for the EGX benchmark.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_last_252_days_egx",
+      "type": "number",
+      "description": "Maximum percentage loss from peak to trough over the most recent 252 trading days for the EGX benchmark.",
+      "columns": []
+    },
+    {
+      "key": "max_drawdown_from_begining_egx",
+      "type": "number",
+      "description": "Maximum percentage loss from the start date to the lowest point for the EGX benchmark.",
+      "columns": []
+    },
+    {
+      "key": "Daily_return_portfolio",
+      "type": "number",
+      "description": "Portfolio's percentage return for the most recent trading day.",
+      "columns": []
+    },
+    {
+      "key": "Week(5d)_return_portfolio",
+      "type": "number",
+      "description": "Portfolio's cumulative return over the last 5 trading days (one week).",
+      "columns": []
+    },
+    {
+      "key": "MTD_return_portfolio",
+      "type": "number",
+      "description": "Return of the portfolio from the first day of the current month to date.",
+      "columns": []
+    },
+    {
+      "key": "QTD_return_portfolio",
+      "type": "number",
+      "description": "Return of the portfolio from the start of the current quarter to date.",
+      "columns": []
+    },
+    {
+      "key": "YTD_return_portfolio",
+      "type": "number",
+      "description": "Return of the portfolio from the start of the current calendar year to date.",
+      "columns": []
+    },
+    {
+      "key": "annualized_return_portfolio",
+      "type": "number",
+      "description": "Projected yearly return based on the portfolio's performance over the measurement period.",
+      "columns": []
+    },
+    {
+      "key": "annualized_return_based_on_daily_time_difference_portfolio",
+      "type": "number",
+      "description": "Annualized return calculated using daily time differences to adjust for irregular periods.",
+      "columns": []
+    },
+    {
+      "key": "Daily_return_egx",
+      "type": "number",
+      "description": "Percentage change of the EGX index for the most recent trading day.",
+      "columns": []
+    },
+    {
+      "key": "Week(5d)_return_egx",
+      "type": "number",
+      "description": "Return over the most recent 5‑day (trading week) period, expressed in EGX terms.",
+      "columns": []
+    },
+    {
+      "key": "MTD_return_egx",
+      "type": "number",
+      "description": "Month‑to‑date return, measured from the start of the current month.",
+      "columns": []
+    },
+    {
+      "key": "QTD_return_egx",
+      "type": "number",
+      "description": "Quarter‑to‑date return, measured from the start of the current calendar quarter.",
+      "columns": []
+    },
+    {
+      "key": "YTD_return_egx",
+      "type": "number",
+      "description": "Year‑to‑date return, measured from the start of the current calendar year.",
+      "columns": []
+    },
+    {
+      "key": "annualized_return_egx",
+      "type": "number",
+      "description": "Return annualized based on the observed period, expressed in EGX terms.",
+      "columns": []
+    },
+    {
+      "key": "annualized_return_based_on_daily_time_difference_egx",
+      "type": "number",
+      "description": "Annualized return calculated using daily time‑difference scaling.",
+      "columns": []
+    },
+    {
+      "key": "tracking_error",
+      "type": "number",
+      "description": "Standard deviation of the portfolio’s excess return versus its benchmark.",
+      "columns": []
+    },
+    {
+      "key": "information_ratio",
+      "type": "number",
+      "description": "Excess return divided by tracking error; measures risk‑adjusted performance.",
+      "columns": []
+    },
+    {
+      "key": "downside_deviation",
+      "type": "number",
+      "description": "Standard deviation of returns that fall below a target (typically zero).",
+      "columns": []
+    },
+    {
+      "key": "avg_daily_return",
+      "type": "number",
+      "description": "Mean of daily returns over the reporting period.",
+      "columns": []
+    },
+    {
+      "key": "avg_neg_return",
+      "type": "number",
+      "description": "Average magnitude of negative (loss) returns per period.",
+      "columns": []
+    },
+    {
+      "key": "sharpe_ratio",
+      "type": "number",
+      "description": "Risk‑adjusted return: excess return divided by total volatility.",
+      "columns": []
+    },
+    {
+      "key": "sortino_ratio",
+      "type": "number",
+      "description": "Risk‑adjusted return using downside deviation instead of total volatility.",
+      "columns": []
+    },
+    {
+      "key": "calmar_ratio",
+      "type": "number",
+      "description": "Annualized return divided by maximum drawdown.",
+      "columns": []
+    },
+    {
+      "key": "avg_pos_return",
+      "type": "number",
+      "description": "Average magnitude of positive (gain) returns per period.",
+      "columns": []
+    },
+    {
+      "key": "gain_over_pain",
+      "type": "number",
+      "description": "Ratio of cumulative gains to cumulative losses (gain‑over‑pain).",
+      "columns": []
+    },
+    {
+      "key": "longest_drawdown_period",
+      "type": "number",
+      "description": "Length of the longest consecutive drawdown stretch (in periods).",
+      "columns": []
+    },
+    {
+      "key": "correlation",
+      "type": "number",
+      "description": "Pearson correlation between portfolio returns and a benchmark.",
+      "columns": []
+    },
+    {
+      "key": "beta",
+      "type": "number",
+      "description": "Sensitivity of portfolio returns to benchmark movements (regression slope).",
+      "columns": []
+    },
+    {
+      "key": "alpha",
+      "type": "number",
+      "description": "Risk‑adjusted excess return relative to the benchmark.",
+      "columns": []
+    },
+    {
+      "key": "egx_available_years",
+      "type": "list",
+      "description": "Years for which EGX (Egyptian Exchange) data is available.",
+      "columns": []
+    },
+    {
+      "key": "egx_2026_monthly_return",
+      "type": "list",
+      "description": "Monthly return figures for the EGX index in 2026.",
+      "columns": []
+    },
+    {
+      "key": "available_years",
+      "type": "list",
+      "description": "All years for which portfolio analytics are present.",
+      "columns": []
+    },
+    {
+      "key": "2026_monthly_return",
+      "type": "list",
+      "description": "Monthly return values for the portfolio (or benchmark) in 2026.",
+      "columns": []
+    },
+    {
+      "key": "1Y_added_stocks",
+      "type": "list",
+      "description": "Tickers added to the portfolio during the past 1‑year window.",
+      "columns": []
+    },
+    {
+      "key": "1Y_removed_stocks",
+      "type": "list",
+      "description": "Tickers removed from the portfolio during the past 1‑year window.",
+      "columns": []
+    },
+    {
+      "key": "1Y_common_stocks",
+      "type": "list",
+      "description": "Tickers present both at the start and end of the past 1‑year period.",
+      "columns": []
+    },
+    {
+      "key": "worst_5_by_percentage_change",
+      "type": "list",
+      "description": "Five securities with the largest negative percentage change.",
+      "columns": []
+    },
+    {
+      "key": "top_5_by_percentage_change",
+      "type": "list",
+      "description": "Five securities with the largest positive percentage change.",
+      "columns": []
+    },
+    {
+      "key": "worst_5_by_value_change",
+      "type": "list",
+      "description": "Five securities with the greatest negative absolute value change.",
+      "columns": []
+    },
+    {
+      "key": "top_5_by_value_change",
+      "type": "list",
+      "description": "List of the five holdings with the largest absolute change in value over the period.",
+      "columns": []
+    },
+    {
+      "key": "sector_asset_allocation",
+      "type": "object",
+      "description": "Mapping of sector names to their percentage weight in the portfolio.",
+      "columns": []
+    },
+    {
+      "key": "top_10_holding",
+      "type": "object",
+      "description": "Object containing the ten largest holdings, typically keyed by ticker with weight or market value.",
+      "columns": []
+    },
+    {
+      "key": "time_series_analysis",
+      "type": "table",
+      "description": "Daily time‑series of portfolio performance and rolling risk metrics.",
+      "columns": [
+        "date",
+        "portfolio_return",
+        "rolling_mean",
+        "rolling_std",
+        "rolling_sharpe",
+        "rolling_downside_std",
+        "rolling_sortino"
+      ]
+    },
+    {
+      "key": "portfolio_historical_VaR_95",
+      "type": "number",
+      "description": "95% historical Value‑at‑Risk for the portfolio.",
+      "columns": []
+    },
+    {
+      "key": "portfolio_historical_CVaR_95",
+      "type": "number",
+      "description": "95% historical Conditional VaR (expected shortfall) for the portfolio.",
+      "columns": []
+    },
+    {
+      "key": "portfolio_historical_VaR_99",
+      "type": "number",
+      "description": "99% historical Value‑at‑Risk for the portfolio.",
+      "columns": []
+    },
+    {
+      "key": "portfolio_historical_CVaR_99",
+      "type": "number",
+      "description": "99% historical Conditional VaR for the portfolio.",
+      "columns": []
+    },
+    {
+      "key": "benchmark_historical_VaR_95",
+      "type": "number",
+      "description": "95% historical VaR for the benchmark index.",
+      "columns": []
+    },
+    {
+      "key": "benchmark_historical_CVaR_95",
+      "type": "number",
+      "description": "95% historical CVaR for the benchmark index.",
+      "columns": []
+    },
+    {
+      "key": "benchmark_historical_VaR_99",
+      "type": "number",
+      "description": "99% one‑day Value‑at‑Risk of the benchmark, computed using historical simulation.",
+      "columns": []
+    },
+    {
+      "key": "benchmark_historical_CVaR_99",
+      "type": "number",
+      "description": "99% Conditional Value‑at‑Risk (expected shortfall) for the benchmark, historical method.",
+      "columns": []
+    },
+    {
+      "key": "portfolio_ewma_volatility",
+      "type": "number",
+      "description": "Exponentially weighted moving‑average volatility of the portfolio returns.",
+      "columns": []
+    },
+    {
+      "key": "benchmark_ewma_volatility",
+      "type": "number",
+      "description": "Exponentially weighted moving‑average volatility of the benchmark returns.",
+      "columns": []
+    }
+  ],
+  "summary_text": "[\n  {\n    \"key\": \"initial_date\",\n    \"type\": \"text\",\n    \"description\": \"Start date of the analysis period (ISO 8601).\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"last_date\",\n    \"type\": \"text\",\n    \"description\": \"End date of the analysis period (ISO 8601).\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"initial_portfolio_value\",\n    \"type\": \"number\",\n    \"description\": \"Portfolio value at the beginning of the period.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"current_portfolio_value\",\n    \"type\": \"number\",\n    \"description\": \"Most recent portfolio value.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"total_return\",\n    \"type\": \"number\",\n    \"description\": \"Overall return (absolute or %) since the start date.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"time_weighted_return\",\n    \"type\": \"number\",\n    \"description\": \"Time\\u2011weighted rate of return, removing cash\\u2011flow effects.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"gain_loss_money_ratio\",\n    \"type\": \"number\",\n    \"description\": \"Ratio of total gains to total losses (money amount).\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"quality_of_strategy\",\n    \"type\": \"number\",\n    \"description\": \"Score reflecting the effectiveness of the investment strategy.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"growth_last_5_days\",\n    \"type\": \"number\",\n    \"description\": \"Portfolio growth over the most recent 5\\u2011day window.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"growth_last_10_days\",\n    \"type\": \"number\",\n    \"description\": \"Portfolio growth over the most recent 10\\u2011day window.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"growth_last_15_days\",\n    \"type\": \"number\",\n    \"description\": \"Portfolio return over the most recent 15\\u2011day period\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"growth_last_20_days\",\n    \"type\": \"number\",\n    \"description\": \"Portfolio return over the most recent 20\\u2011day period\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"growth_last_25_days\",\n    \"type\": \"number\",\n    \"description\": \"Portfolio return over the most recent 25\\u2011day period\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"growth_last_30_days\",\n    \"type\": \"number\",\n    \"description\": \"Portfolio return over the most recent 30\\u2011day period\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"exposure\",\n    \"type\": \"number\",\n    \"description\": \"Total market exposure (value of invested assets)\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"cash\",\n    \"type\": \"number\",\n    \"description\": \"Cash balance held in the portfolio\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"EGX_total_return\",\n    \"type\": \"number\",\n    \"description\": \"Cumulative return of the EGX benchmark\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"portfolio_volatility\",\n    \"type\": \"number\",\n    \"description\": \"Standard deviation of portfolio returns (risk measure)\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"benchmark_volatility\",\n    \"type\": \"number\",\n    \"description\": \"Standard deviation of benchmark returns\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"max_drawdown_last_5_days\",\n    \"type\": \"number\",\n    \"description\": \"Largest peak\\u2011to\\u2011trough loss in the past 5 days\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"max_drawdown_last_10_days\",\n    \"type\": \"number\",\n    \"description\": \"Maximum peak\\u2011to\\u2011trough loss over the most recent 10\\u2011day window.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"max_drawdown_last_15_days\",\n    \"type\": \"number\",\n    \"description\": \"Maximum peak\\u2011to\\u2011trough loss over the most recent 15\\u2011day window.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"max_drawdown_last_20_days\",\n    \"type\": \"number\",\n    \"description\": \"Maximum peak\\u2011to\\u2011trough loss over the most recent 20\\u2011day window.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"max_drawdown_from_begining\",\n    \"type\": \"number\",\n    \"description\": \"Maximum drawdown observed since the portfolio inception.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"max_drawdown_last_5_days_egx\",\n    \"type\": \"number\",\n    \"description\": \"Maximum drawdown in the last 5 days for the EGX (Egyptian Exchange) benchmark.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"max_drawdown_last_10_days_egx\",\n    \"type\": \"number\",\n    \"description\": \"Maximum drawdown in the last 10 days for the EGX benchmark.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"max_drawdown_last_15_days_egx\",\n    \"type\": \"number\",\n    \"description\": \"Maximum drawdown in the last 15 days for the EGX benchmark.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"max_drawdown_last_21_days_egx\",\n    \"type\": \"number\",\n    \"description\": \"Maximum drawdown in the last 21 days for the EGX benchmark.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"max_drawdown_last_63_days_egx\",\n    \"type\": \"number\",\n    \"description\": \"Maximum drawdown in the last 63 days for the EGX benchmark.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"max_drawdown_last_126_days_egx\",\n    \"type\": \"number\",\n    \"description\": \"Maximum drawdown in the last 126 days for the EGX benchmark.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"max_drawdown_last_252_days_egx\",\n    \"type\": \"number\",\n    \"description\": \"Maximum percentage loss from peak to trough over the most recent 252 trading days for the EGX benchmark.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"max_drawdown_from_begining_egx\",\n    \"type\": \"number\",\n    \"description\": \"Maximum percentage loss from the start date to the lowest point for the EGX benchmark.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"Daily_return_portfolio\",\n    \"type\": \"number\",\n    \"description\": \"Portfolio's percentage return for the most recent trading day.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"Week(5d)_return_portfolio\",\n    \"type\": \"number\",\n    \"description\": \"Portfolio's cumulative return over the last 5 trading days (one week).\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"MTD_return_portfolio\",\n    \"type\": \"number\",\n    \"description\": \"Return of the portfolio from the first day of the current month to date.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"QTD_return_portfolio\",\n    \"type\": \"number\",\n    \"description\": \"Return of the portfolio from the start of the current quarter to date.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"YTD_return_portfolio\",\n    \"type\": \"number\",\n    \"description\": \"Return of the portfolio from the start of the current calendar year to date.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"annualized_return_portfolio\",\n    \"type\": \"number\",\n    \"description\": \"Projected yearly return based on the portfolio's performance over the measurement period.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"annualized_return_based_on_daily_time_difference_portfolio\",\n    \"type\": \"number\",\n    \"description\": \"Annualized return calculated using daily time differences to adjust for irregular periods.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"Daily_return_egx\",\n    \"type\": \"number\",\n    \"description\": \"Percentage change of the EGX index for the most recent trading day.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"Week(5d)_return_egx\",\n    \"type\": \"number\",\n    \"description\": \"Return over the most recent 5\\u2011day (trading week) period, expressed in EGX terms.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"MTD_return_egx\",\n    \"type\": \"number\",\n    \"description\": \"Month\\u2011to\\u2011date return, measured from the start of the current month.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"QTD_return_egx\",\n    \"type\": \"number\",\n    \"description\": \"Quarter\\u2011to\\u2011date return, measured from the start of the current calendar quarter.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"YTD_return_egx\",\n    \"type\": \"number\",\n    \"description\": \"Year\\u2011to\\u2011date return, measured from the start of the current calendar year.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"annualized_return_egx\",\n    \"type\": \"number\",\n    \"description\": \"Return annualized based on the observed period, expressed in EGX terms.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"annualized_return_based_on_daily_time_difference_egx\",\n    \"type\": \"number\",\n    \"description\": \"Annualized return calculated using daily time\\u2011difference scaling.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"tracking_error\",\n    \"type\": \"number\",\n    \"description\": \"Standard deviation of the portfolio\\u2019s excess return versus its benchmark.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"information_ratio\",\n    \"type\": \"number\",\n    \"description\": \"Excess return divided by tracking error; measures risk\\u2011adjusted performance.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"downside_deviation\",\n    \"type\": \"number\",\n    \"description\": \"Standard deviation of returns that fall below a target (typically zero).\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"avg_daily_return\",\n    \"type\": \"number\",\n    \"description\": \"Mean of daily returns over the reporting period.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"avg_neg_return\",\n    \"type\": \"number\",\n    \"description\": \"Average magnitude of negative (loss) returns per period.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"sharpe_ratio\",\n    \"type\": \"number\",\n    \"description\": \"Risk\\u2011adjusted return: excess return divided by total volatility.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"sortino_ratio\",\n    \"type\": \"number\",\n    \"description\": \"Risk\\u2011adjusted return using downside deviation instead of total volatility.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"calmar_ratio\",\n    \"type\": \"number\",\n    \"description\": \"Annualized return divided by maximum drawdown.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"avg_pos_return\",\n    \"type\": \"number\",\n    \"description\": \"Average magnitude of positive (gain) returns per period.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"gain_over_pain\",\n    \"type\": \"number\",\n    \"description\": \"Ratio of cumulative gains to cumulative losses (gain\\u2011over\\u2011pain).\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"longest_drawdown_period\",\n    \"type\": \"number\",\n    \"description\": \"Length of the longest consecutive drawdown stretch (in periods).\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"correlation\",\n    \"type\": \"number\",\n    \"description\": \"Pearson correlation between portfolio returns and a benchmark.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"beta\",\n    \"type\": \"number\",\n    \"description\": \"Sensitivity of portfolio returns to benchmark movements (regression slope).\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"alpha\",\n    \"type\": \"number\",\n    \"description\": \"Risk\\u2011adjusted excess return relative to the benchmark.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"egx_available_years\",\n    \"type\": \"list\",\n    \"description\": \"Years for which EGX (Egyptian Exchange) data is available.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"egx_2026_monthly_return\",\n    \"type\": \"list\",\n    \"description\": \"Monthly return figures for the EGX index in 2026.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"available_years\",\n    \"type\": \"list\",\n    \"description\": \"All years for which portfolio analytics are present.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"2026_monthly_return\",\n    \"type\": \"list\",\n    \"description\": \"Monthly return values for the portfolio (or benchmark) in 2026.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"1Y_added_stocks\",\n    \"type\": \"list\",\n    \"description\": \"Tickers added to the portfolio during the past 1\\u2011year window.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"1Y_removed_stocks\",\n    \"type\": \"list\",\n    \"description\": \"Tickers removed from the portfolio during the past 1\\u2011year window.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"1Y_common_stocks\",\n    \"type\": \"list\",\n    \"description\": \"Tickers present both at the start and end of the past 1\\u2011year period.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"worst_5_by_percentage_change\",\n    \"type\": \"list\",\n    \"description\": \"Five securities with the largest negative percentage change.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"top_5_by_percentage_change\",\n    \"type\": \"list\",\n    \"description\": \"Five securities with the largest positive percentage change.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"worst_5_by_value_change\",\n    \"type\": \"list\",\n    \"description\": \"Five securities with the greatest negative absolute value change.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"top_5_by_value_change\",\n    \"type\": \"list\",\n    \"description\": \"List of the five holdings with the largest absolute change in value over the period.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"sector_asset_allocation\",\n    \"type\": \"object\",\n    \"description\": \"Mapping of sector names to their percentage weight in the portfolio.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"top_10_holding\",\n    \"type\": \"object\",\n    \"description\": \"Object containing the ten largest holdings, typically keyed by ticker with weight or market value.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"time_series_analysis\",\n    \"type\": \"table\",\n    \"description\": \"Daily time\\u2011series of portfolio performance and rolling risk metrics.\",\n    \"columns\": [\n      \"date\",\n      \"portfolio_return\",\n      \"rolling_mean\",\n      \"rolling_std\",\n      \"rolling_sharpe\",\n      \"rolling_downside_std\",\n      \"rolling_sortino\"\n    ]\n  },\n  {\n    \"key\": \"portfolio_historical_VaR_95\",\n    \"type\": \"number\",\n    \"description\": \"95% historical Value\\u2011at\\u2011Risk for the portfolio.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"portfolio_historical_CVaR_95\",\n    \"type\": \"number\",\n    \"description\": \"95% historical Conditional VaR (expected shortfall) for the portfolio.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"portfolio_historical_VaR_99\",\n    \"type\": \"number\",\n    \"description\": \"99% historical Value\\u2011at\\u2011Risk for the portfolio.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"portfolio_historical_CVaR_99\",\n    \"type\": \"number\",\n    \"description\": \"99% historical Conditional VaR for the portfolio.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"benchmark_historical_VaR_95\",\n    \"type\": \"number\",\n    \"description\": \"95% historical VaR for the benchmark index.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"benchmark_historical_CVaR_95\",\n    \"type\": \"number\",\n    \"description\": \"95% historical CVaR for the benchmark index.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"benchmark_historical_VaR_99\",\n    \"type\": \"number\",\n    \"description\": \"99% one\\u2011day Value\\u2011at\\u2011Risk of the benchmark, computed using historical simulation.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"benchmark_historical_CVaR_99\",\n    \"type\": \"number\",\n    \"description\": \"99% Conditional Value\\u2011at\\u2011Risk (expected shortfall) for the benchmark, historical method.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"portfolio_ewma_volatility\",\n    \"type\": \"number\",\n    \"description\": \"Exponentially weighted moving\\u2011average volatility of the portfolio returns.\",\n    \"columns\": []\n  },\n  {\n    \"key\": \"benchmark_ewma_volatility\",\n    \"type\": \"number\",\n    \"description\": \"Exponentially weighted moving\\u2011average volatility of the benchmark returns.\",\n    \"columns\": []\n  }\n]"
+}

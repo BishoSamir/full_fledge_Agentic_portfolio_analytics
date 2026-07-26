@@ -1,0 +1,304 @@
+{"kind":"layout","layoutId":"/ppt/slideMasters/slideMaster1.xml","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout1.xml","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/2x4nap4r","slide":1,"title":"THE EXECUTIVE OPPORTUNITY","textShapes":19}
+{"kind":"textbox","id":"sh/nap4r65w","slide":1,"text":"THE EXECUTIVE OPPORTUNITY","textPreview":"THE EXECUTIVE OPPORTUNITY","textChars":25,"textLines":1,"bbox":[42,30,520,22]}
+{"kind":"textbox","id":"sh/cvixczed","slide":1,"text":"Turn portfolio intelligence into faster decisions and stronger risk control","textPreview":"Turn portfolio intelligence into faster decisions and stronger risk control","textChars":75,"textLines":1,"bbox":[42,57,1170,70]}
+{"kind":"textbox","id":"sh/5gbq1ory","slide":1,"text":"We already connect 234 analytics, EGX context and investment-policy controls in one PM conversation.","textPreview":"We already connect 234 analytics, EGX context and investment-policy controls in one PM conversation.","textChars":100,"textLines":1,"bbox":[42,126,1120,38]}
+{"kind":"textbox","id":"sh/udg7adsj","slide":1,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[1185,669,45,20]}
+{"kind":"shape","id":"sh/54zidony","slide":1,"bbox":[55,218,60,60]}
+{"kind":"textbox","id":"sh/u9knih4b","slide":1,"text":"RISK","textPreview":"RISK","textChars":4,"textLines":1,"bbox":[55,238,60,20]}
+{"kind":"textbox","id":"sh/judg7ads","slide":1,"text":"PROTECT CAPITAL","textPreview":"PROTECT CAPITAL","textChars":15,"textLines":1,"bbox":[130,218,285,20]}
+{"kind":"textbox","id":"sh/nyd0z610","slide":1,"text":"Act before risk becomes loss","textPreview":"Act before risk becomes loss","textChars":28,"textLines":1,"bbox":[130,253,285,58]}
+{"kind":"textbox","id":"sh/udg7adsj","slide":1,"text":"See concentration, drawdown, liquidity and policy breaches while action is still possible.","textPreview":"See concentration, drawdown, liquidity and policy breaches while action is still possible.","textChars":90,"textLines":1,"bbox":[130,324,285,108]}
+{"kind":"shape","id":"sh/54zidony","slide":1,"bbox":[130,450,285,2]}
+{"kind":"textbox","id":"sh/cj6tovah","slide":1,"text":"Business impact: fewer avoidable losses and surprises","textPreview":"Business impact: fewer avoidable losses and surprises","textChars":53,"textLines":1,"bbox":[130,468,285,68]}
+{"kind":"shape","id":"sh/nap4r65w","slide":1,"bbox":[455,218,60,60]}
+{"kind":"textbox","id":"sh/upwb2hwf","slide":1,"text":"TIME","textPreview":"TIME","textChars":4,"textLines":1,"bbox":[455,238,60,20]}
+{"kind":"textbox","id":"sh/5gbq1ory","slide":1,"text":"INCREASE PM CAPACITY","textPreview":"INCREASE PM CAPACITY","textChars":20,"textLines":1,"bbox":[530,218,285,20]}
+{"kind":"textbox","id":"sh/cvixczed","slide":1,"text":"Replace manual analysis loops","textPreview":"Replace manual analysis loops","textChars":29,"textLines":1,"bbox":[530,253,285,58]}
+{"kind":"textbox","id":"sh/jm1cfa9w","slide":1,"text":"Answer complex portfolio questions with exact metrics, benchmark context and charts in one conversation.","textPreview":"Answer complex portfolio questions with exact metrics, benchmark context and charts in one conversation.","textChars":104,"textLines":1,"bbox":[530,324,285,108]}
+{"kind":"shape","id":"sh/u18jqh0f","slide":1,"bbox":[530,450,285,2]}
+{"kind":"textbox","id":"sh/25kb6xkf","slide":1,"text":"Business impact: faster decisions and more time for judgment","textPreview":"Business impact: faster decisions and more time for judgment","textChars":60,"textLines":1,"bbox":[530,468,285,68]}
+{"kind":"shape","id":"sh/rqd4vmtw","slide":1,"bbox":[855,218,60,60]}
+{"kind":"textbox","id":"sh/kb6xkf6d","slide":1,"text":"EDGE","textPreview":"EDGE","textChars":4,"textLines":1,"bbox":[855,238,60,20]}
+{"kind":"textbox","id":"sh/9w3m94fu","slide":1,"text":"CREATE A MARKET EDGE","textPreview":"CREATE A MARKET EDGE","textChars":20,"textLines":1,"bbox":[930,218,285,20]}
+{"kind":"textbox","id":"sh/2t83itgf","slide":1,"text":"Reveal opportunities the market overlooks","textPreview":"Reveal opportunities the market overlooks","textChars":41,"textLines":1,"bbox":[930,253,285,58]}
+{"kind":"textbox","id":"sh/re1w7mp0","slide":1,"text":"Our market-edge model unifies fundamentals, macro, sentiment, technical signals, the fund’s complete current position and other market data.","textPreview":"Our market-edge model unifies fundamentals, macro, sentiment, technical signals, the fund’s complete current position and other market data.","textChars":140,"textLines":1,"bbox":[930,324,285,108]}
+{"kind":"shape","id":"sh/kzupwb2h","slide":1,"bbox":[930,450,285,2]}
+{"kind":"textbox","id":"sh/9knih4by","slide":1,"text":"Business impact: faster decisions and earlier discovery of hidden opportunities","textPreview":"Business impact: faster decisions and earlier discovery of hidden opportunities","textChars":79,"textLines":1,"bbox":[930,468,285,68]}
+{"kind":"notes","id":"nt/2x4nap4r","slide":1,"text":"Open on the three reasons this matters. RISK helps the team identify avoidable loss while action is still possible. TIME compresses analysis and gives portfolio managers more capacity for judgment. EDGE is the differentiated model: it combines fundamentals, macroeconomic signals, market sentiment, technical indicators, the fund’s complete current position and other market data to reveal overlooked opportunities and support faster decisions. Do not imply automated execution; the portfolio manager remains the decision authority."}
+{"kind":"slide","id":"sl/pg3ex0nu","slide":2,"title":"CURRENT USE CASES","textShapes":20}
+{"kind":"textbox","id":"sh/yxobm58z","slide":2,"text":"CURRENT USE CASES","textPreview":"CURRENT USE CASES","textChars":17,"textLines":1,"bbox":[42,30,520,22]}
+{"kind":"textbox","id":"sh/5o7qpg3e","slide":2,"text":"A portfolio manager can complete three high-value tasks in one conversation","textPreview":"A portfolio manager can complete three high-value tasks in one conversation","textChars":75,"textLines":1,"bbox":[42,57,1170,70]}
+{"kind":"textbox","id":"sh/g3ex0nux","slide":2,"text":"Each request is answered with portfolio data, EGX context and policy rules, not generic model knowledge.","textPreview":"Each request is answered with portfolio data, EGX context and policy rules, not generic model knowledge.","textChars":104,"textLines":1,"bbox":[42,126,1120,38]}
+{"kind":"textbox","id":"sh/r65wjudg","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1185,669,45,20]}
+{"kind":"textbox","id":"sh/ylc7u54z","slide":2,"text":"PM QUESTION","textPreview":"PM QUESTION","textChars":11,"textLines":1,"bbox":[55,208,100,20]}
+{"kind":"shape","id":"sh/9cvixcze","slide":2,"bbox":[155,220,1045,2]}
+{"kind":"shape","id":"sh/gr2p8nqx","slide":2,"bbox":[235,255,42,20]}
+{"kind":"shape","id":"sh/rytsvu9k","slide":2,"bbox":[55,238,180,76]}
+{"kind":"textbox","id":"sh/yd0z6103","slide":2,"text":"Why did we underperform EGX?","textPreview":"Why did we underperform EGX?","textChars":28,"textLines":1,"bbox":[67,262,156,28]}
+{"kind":"shape","id":"sh/wb2hwfyx","slide":2,"bbox":[475,255,42,20]}
+{"kind":"shape","id":"sh/lwval87e","slide":2,"bbox":[295,238,180,76]}
+{"kind":"textbox","id":"sh/e9cvixcz","slide":2,"text":"Where is the risk concentrated?","textPreview":"Where is the risk concentrated?","textChars":31,"textLines":1,"bbox":[307,262,156,28]}
+{"kind":"shape","id":"sh/3q5o7qpg","slide":2,"bbox":[715,255,42,20]}
+{"kind":"shape","id":"sh/w3m94fu1","slide":2,"bbox":[535,238,180,76]}
+{"kind":"textbox","id":"sh/loj2t83i","slide":2,"text":"Are we breaching any policy?","textPreview":"Are we breaching any policy?","textChars":28,"textLines":1,"bbox":[547,262,156,28]}
+{"kind":"shape","id":"sh/ex0nuxc3","slide":2,"bbox":[955,255,42,20]}
+{"kind":"shape","id":"sh/3itgfmlk","slide":2,"bbox":[775,238,180,76]}
+{"kind":"textbox","id":"sh/szqtcj6t","slide":2,"text":"Show the drawdown trend.","textPreview":"Show the drawdown trend.","textChars":24,"textLines":1,"bbox":[787,262,156,28]}
+{"kind":"shape","id":"sh/lkjm1cfa","slide":2,"bbox":[1015,238,180,76]}
+{"kind":"textbox","id":"sh/lc7u54zi","slide":2,"text":"What did we decide last time?","textPreview":"What did we decide last time?","textChars":29,"textLines":1,"bbox":[1027,262,156,28]}
+{"kind":"textbox","id":"sh/wra5gbq1","slide":2,"text":"SYSTEM RESPONSE","textPreview":"SYSTEM RESPONSE","textChars":15,"textLines":1,"bbox":[55,370,160,20]}
+{"kind":"shape","id":"sh/36hcrmhk","slide":2,"bbox":[220,382,980,2]}
+{"kind":"shape","id":"sh/eloj2t83","slide":2,"bbox":[235,418,42,20]}
+{"kind":"shape","id":"sh/l0rqd4vm","slide":2,"bbox":[55,400,180,84]}
+{"kind":"textbox","id":"sh/wfyxobm5","slide":2,"text":"Returns, alpha and tracking error","textPreview":"Returns, alpha and tracking error","textChars":33,"textLines":1,"bbox":[67,427,156,34]}
+{"kind":"shape","id":"sh/7u54zido","slide":2,"bbox":[475,418,42,20]}
+{"kind":"shape","id":"sh/ed8bat47","slide":2,"bbox":[295,400,180,84]}
+{"kind":"textbox","id":"sh/psfil0rq","slide":2,"text":"VaR, drawdown and sector exposure","textPreview":"VaR, drawdown and sector exposure","textChars":33,"textLines":1,"bbox":[307,427,156,34]}
+{"kind":"shape","id":"sh/w7mp0bi9","slide":2,"bbox":[715,418,42,20]}
+{"kind":"shape","id":"sh/65wjudg7","slide":2,"bbox":[535,400,180,84]}
+{"kind":"textbox","id":"sh/zqtcj6to","slide":2,"text":"Rule, limit and breach evidence","textPreview":"Rule, limit and breach evidence","textChars":31,"textLines":1,"bbox":[547,427,156,34]}
+{"kind":"shape","id":"sh/obm58z25","slide":2,"bbox":[955,418,42,20]}
+{"kind":"shape","id":"sh/hwfyxobm","slide":2,"bbox":[775,400,180,84]}
+{"kind":"textbox","id":"sh/6xkf6dcb","slide":2,"text":"Requested chart and date range","textPreview":"Requested chart and date range","textChars":30,"textLines":1,"bbox":[787,427,156,34]}
+{"kind":"shape","id":"sh/zed8v6ps","slide":2,"bbox":[1015,400,180,84]}
+{"kind":"textbox","id":"sh/oza1gvy9","slide":2,"text":"Prior session context","textPreview":"Prior session context","textChars":21,"textLines":1,"bbox":[1027,427,156,34]}
+{"kind":"shape","id":"sh/hk3q5o7q","slide":2,"bbox":[55,535,1170,76]}
+{"kind":"textbox","id":"sh/al87ed8b","slide":2,"text":"BUSINESS IMPACT","textPreview":"BUSINESS IMPACT","textChars":15,"textLines":1,"bbox":[75,555,165,18]}
+{"kind":"textbox","id":"sh/z61032ls","slide":2,"text":"Less manual analysis before decisions","textPreview":"Less manual analysis before decisions","textChars":37,"textLines":1,"bbox":[255,550,300,32]}
+{"kind":"textbox","id":"sh/fa9w3m94","slide":2,"text":"Consistent answers across PM and Risk","textPreview":"Consistent answers across PM and Risk","textChars":37,"textLines":1,"bbox":[585,550,300,32]}
+{"kind":"textbox","id":"sh/qpg3ex0n","slide":2,"text":"Faster preparation for review meetings","textPreview":"Faster preparation for review meetings","textChars":38,"textLines":1,"bbox":[915,550,280,40]}
+{"kind":"notes","id":"nt/pg3ex0nu","slide":2,"text":"Use the five example questions to make the current product tangible. Emphasize that the agent combines analytics, EGX context, policy checks, requested charts and prior session context in one workflow."}
+{"kind":"slide","id":"sl/s72x4nap","slide":3,"title":"ANALYTICS FOUNDATION","textShapes":17}
+{"kind":"textbox","id":"sh/vmtwra5g","slide":3,"text":"ANALYTICS FOUNDATION","textPreview":"ANALYTICS FOUNDATION","textChars":20,"textLines":1,"bbox":[42,30,520,22]}
+{"kind":"textbox","id":"sh/o7qpg3ex","slide":3,"text":"The platform exposes 234 analytics across the full portfolio decision cycle","textPreview":"The platform exposes 234 analytics across the full portfolio decision cycle","textChars":75,"textLines":1,"bbox":[42,57,1170,70]}
+{"kind":"textbox","id":"sh/dsji5sne","slide":3,"text":"The current data layer covers performance, benchmark comparison, downside risk, holdings, liquidity and trading behavior.","textPreview":"The current data layer covers performance, benchmark comparison, downside risk, holdings, liquidity and trading behavior.","textChars":121,"textLines":1,"bbox":[42,126,1120,38]}
+{"kind":"textbox","id":"sh/6dcbulwv","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1185,669,45,20]}
+{"kind":"shape","id":"sh/vy90je9c","slide":3,"bbox":[478,224,300,300]}
+{"kind":"shape","id":"sh/oj2t83it","slide":3,"bbox":[563,309,130,130]}
+{"kind":"textbox","id":"sh/d4vmtwra","slide":3,"text":"234\nANALYTICS","textPreview":"234 | ANALYTICS","textChars":13,"textLines":2,"bbox":[568,345,120,52]}
+{"kind":"shape","id":"sh/6hcrmhk3","slide":3,"bbox":[92,208,320,142]}
+{"kind":"textbox","id":"sh/z25kb6xk","slide":3,"text":"What is the portfolio earning?","textPreview":"What is the portfolio earning?","textChars":30,"textLines":1,"bbox":[112,228,280,30]}
+{"kind":"textbox","id":"sh/vy90je9c","slide":3,"text":"Total return, TWR, P&L, monthly and rolling performance","textPreview":"Total return, TWR, P&L, monthly and rolling performance","textChars":55,"textLines":1,"bbox":[112,270,280,58]}
+{"kind":"shape","id":"sh/6dcbulwv","slide":3,"bbox":[816,208,320,142]}
+{"kind":"textbox","id":"sh/d4vmtwra","slide":3,"text":"Is return better than EGX?","textPreview":"Is return better than EGX?","textChars":26,"textLines":1,"bbox":[836,228,280,30]}
+{"kind":"textbox","id":"sh/oj2t83it","slide":3,"text":"Alpha, beta, tracking error, Information Ratio and Active Share","textPreview":"Alpha, beta, tracking error, Information Ratio and Active Share","textChars":63,"textLines":1,"bbox":[836,270,280,58]}
+{"kind":"shape","id":"sh/vmtwra5g","slide":3,"bbox":[92,430,320,142]}
+{"kind":"textbox","id":"sh/61032lsz","slide":3,"text":"Where can losses come from?","textPreview":"Where can losses come from?","textChars":27,"textLines":1,"bbox":[112,450,280,30]}
+{"kind":"textbox","id":"sh/dsji5sne","slide":3,"text":"VaR/CVaR, drawdown, volatility, concentration and downside metrics","textPreview":"VaR/CVaR, drawdown, volatility, concentration and downside metrics","textChars":66,"textLines":1,"bbox":[112,492,280,58]}
+{"kind":"shape","id":"sh/o7qpg3ex","slide":3,"bbox":[816,430,320,142]}
+{"kind":"textbox","id":"sh/vahoza1g","slide":3,"text":"Can the position be acted on?","textPreview":"Can the position be acted on?","textChars":29,"textLines":1,"bbox":[836,450,280,30]}
+{"kind":"textbox","id":"sh/6tovahoz","slide":3,"text":"Holdings, sector allocation, turnover, winners/losers and time-series tables","textPreview":"Holdings, sector allocation, turnover, winners/losers and time-series tables","textChars":76,"textLines":1,"bbox":[836,492,280,58]}
+{"kind":"shape","id":"sh/epkzupwb","slide":3,"bbox":[425,281,50,28]}
+{"kind":"shape","id":"sh/7adsji5s","slide":3,"bbox":[780,281,50,28]}
+{"kind":"shape","id":"sh/wval87ed","slide":3,"bbox":[425,492,50,28]}
+{"kind":"shape","id":"sh/pg3ex0nu","slide":3,"bbox":[780,492,50,28]}
+{"kind":"shape","id":"sh/e1w7mp0b","slide":3,"bbox":[92,607,160,28]}
+{"kind":"textbox","id":"sh/7mp0bi9s","slide":3,"text":"CURRENT VALUE","textPreview":"CURRENT VALUE","textChars":13,"textLines":1,"bbox":[100,611,144,19]}
+{"kind":"textbox","id":"sh/w7mp0bi9","slide":3,"text":"One governed analytics source replaces repeated metric preparation across PM, Risk and investment committees.","textPreview":"One governed analytics source replaces repeated metric preparation across PM, Risk and investment committees.","textChars":109,"textLines":1,"bbox":[266,605,755,30]}
+{"kind":"shape","id":"sh/psfil0rq","slide":3,"bbox":[1014,607,164,28]}
+{"kind":"textbox","id":"sh/ed8bat47","slide":3,"text":"POWERS AGENTS","textPreview":"POWERS AGENTS","textChars":13,"textLines":1,"bbox":[1022,611,148,19]}
+{"kind":"textbox","id":"sh/7u54zido","slide":3,"text":"Exact values","textPreview":"Exact values","textChars":12,"textLines":1,"bbox":[1016,640,160,20]}
+{"kind":"notes","id":"nt/s72x4nap","slide":3,"text":"The repository contains 234 documented analytics grouped into 10 sections. The point is not the count alone; it is the breadth needed to answer performance, risk, benchmark, holdings and trading-behavior questions from one source."}
+{"kind":"slide","id":"sl/val87ed8","slide":4,"title":"AGENT WORKFLOW","textShapes":23}
+{"kind":"textbox","id":"sh/1gvy90je","slide":4,"text":"AGENT WORKFLOW","textPreview":"AGENT WORKFLOW","textChars":14,"textLines":1,"bbox":[42,30,520,22]}
+{"kind":"textbox","id":"sh/qtcj6tov","slide":4,"text":"The agent converts a PM question into an evidence-backed answer","textPreview":"The agent converts a PM question into an evidence-backed answer","textChars":63,"textLines":1,"bbox":[42,57,1170,70]}
+{"kind":"textbox","id":"sh/je9cvixc","slide":4,"text":"The harness routes the request only to approved analytics, policy, chart and memory tools, then returns a traceable response.","textPreview":"The harness routes the request only to approved analytics, policy, chart and memory tools, then returns a traceable response.","textChars":125,"textLines":1,"bbox":[42,126,1120,38]}
+{"kind":"textbox","id":"sh/87ed8bat","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1185,669,45,20]}
+{"kind":"shape","id":"sh/xs72x4na","slide":4,"bbox":[45,235,165,112]}
+{"kind":"textbox","id":"sh/q1orytsv","slide":4,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[57,247,20,18]}
+{"kind":"textbox","id":"sh/fmlkjm1c","slide":4,"text":"PM asks a portfolio question","textPreview":"PM asks a portfolio question","textChars":28,"textLines":1,"bbox":[60,277,135,52]}
+{"kind":"shape","id":"sh/8jqh0fep","slide":4,"bbox":[215,276,28,24]}
+{"kind":"shape","id":"sh/x4nap4r6","slide":4,"bbox":[250,235,165,112]}
+{"kind":"textbox","id":"sh/1w7mp0bi","slide":4,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[262,247,20,18]}
+{"kind":"textbox","id":"sh/8bat47y1","slide":4,"text":"Route to relevant analytics","textPreview":"Route to relevant analytics","textChars":27,"textLines":1,"bbox":[265,277,135,52]}
+{"kind":"shape","id":"sh/jqh0fepk","slide":4,"bbox":[420,276,28,24]}
+{"kind":"shape","id":"sh/q5o7qpg3","slide":4,"bbox":[455,235,165,112]}
+{"kind":"textbox","id":"sh/18jqh0fe","slide":4,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[467,247,20,18]}
+{"kind":"textbox","id":"sh/8nqxs72x","slide":4,"text":"Retrieve exact values or tables","textPreview":"Retrieve exact values or tables","textChars":31,"textLines":1,"bbox":[470,277,135,52]}
+{"kind":"shape","id":"sh/j2t83itg","slide":4,"bbox":[625,276,28,24]}
+{"kind":"shape","id":"sh/qh0fepkz","slide":4,"bbox":[660,235,165,112]}
+{"kind":"textbox","id":"sh/1cfa9w3m","slide":4,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[672,247,20,18]}
+{"kind":"textbox","id":"sh/crmhk3q5","slide":4,"text":"Check policy when required","textPreview":"Check policy when required","textChars":26,"textLines":1,"bbox":[675,277,135,52]}
+{"kind":"shape","id":"sh/sfil0rqd","slide":4,"bbox":[830,276,28,24]}
+{"kind":"shape","id":"sh/h0fepkzu","slide":4,"bbox":[865,235,165,112]}
+{"kind":"textbox","id":"sh/a9w3m94f","slide":4,"text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[877,247,20,18]}
+{"kind":"textbox","id":"sh/zupwb2hw","slide":4,"text":"Create a chart only when asked","textPreview":"Create a chart only when asked","textChars":30,"textLines":1,"bbox":[880,277,135,52]}
+{"kind":"shape","id":"sh/orytsvu9","slide":4,"bbox":[1035,276,28,24]}
+{"kind":"shape","id":"sh/hcrmhk3q","slide":4,"bbox":[1070,235,165,112]}
+{"kind":"textbox","id":"sh/al87ed8b","slide":4,"text":"6","textPreview":"6","textChars":1,"textLines":1,"bbox":[1082,247,20,18]}
+{"kind":"textbox","id":"sh/z61032ls","slide":4,"text":"Return answer and retain context","textPreview":"Return answer and retain context","textChars":32,"textLines":1,"bbox":[1085,277,135,52]}
+{"kind":"textbox","id":"sh/oza1gvy9","slide":4,"text":"CONTROL LANE","textPreview":"CONTROL LANE","textChars":12,"textLines":1,"bbox":[45,405,180,20]}
+{"kind":"shape","id":"sh/hk3q5o7q","slide":4,"bbox":[250,392,165,92]}
+{"kind":"textbox","id":"sh/7mp0bi9s","slide":4,"text":"Tool-bounded data access","textPreview":"Tool-bounded data access","textChars":24,"textLines":1,"bbox":[264,417,137,44]}
+{"kind":"shape","id":"sh/e1w7mp0b","slide":4,"bbox":[420,425,28,22]}
+{"kind":"shape","id":"sh/psfil0rq","slide":4,"bbox":[455,392,165,92]}
+{"kind":"textbox","id":"sh/w7mp0bi9","slide":4,"text":"Only relevant schema sections","textPreview":"Only relevant schema sections","textChars":29,"textLines":1,"bbox":[469,417,137,44]}
+{"kind":"shape","id":"sh/7adsji5s","slide":4,"bbox":[625,425,28,22]}
+{"kind":"shape","id":"sh/epkzupwb","slide":4,"bbox":[660,392,165,92]}
+{"kind":"textbox","id":"sh/pg3ex0nu","slide":4,"text":"Audited policy extraction","textPreview":"Audited policy extraction","textChars":25,"textLines":1,"bbox":[674,417,137,44]}
+{"kind":"shape","id":"sh/wval87ed","slide":4,"bbox":[830,425,28,22]}
+{"kind":"shape","id":"sh/36hcrmhk","slide":4,"bbox":[865,392,165,92]}
+{"kind":"textbox","id":"sh/eloj2t83","slide":4,"text":"Session state and memory","textPreview":"Session state and memory","textChars":24,"textLines":1,"bbox":[879,417,137,44]}
+{"kind":"shape","id":"sh/yhgn29gr","slide":4,"bbox":[1148,347,3,84]}
+{"kind":"shape","id":"sh/n29gr2p8","slide":4,"bbox":[1138,420,24,28]}
+{"kind":"shape","id":"sh/gn29gr2p","slide":4,"bbox":[45,522,1160,105]}
+{"kind":"textbox","id":"sh/58z25kb6","slide":4,"text":"BUSINESS IMPACT","textPreview":"BUSINESS IMPACT","textChars":15,"textLines":1,"bbox":[66,538,150,18]}
+{"kind":"textbox","id":"sh/y90je9cv","slide":4,"text":"Reduce analyst hand-offs and response time while keeping the data source, policy rule and decision rationale visible","textPreview":"Reduce analyst hand-offs and response time while keeping the data source, policy rule and decision rationale visible","textChars":116,"textLines":1,"bbox":[250,556,900,48]}
+{"kind":"notes","id":"nt/val87ed8","slide":4,"text":"The harness is the control layer. It routes the question, retrieves exact values or tables, invokes compliance and charts only when relevant, and retains the session context. PM judgment remains the decision authority."}
+{"kind":"slide","id":"sl/mlkjm1cf","slide":5,"title":"QUANT FUND RESEARCH","textShapes":22}
+{"kind":"textbox","id":"sh/vahoza1g","slide":5,"text":"QUANT FUND RESEARCH","textPreview":"QUANT FUND RESEARCH","textChars":19,"textLines":1,"bbox":[42,30,520,22]}
+{"kind":"textbox","id":"sh/ovahoza1","slide":5,"text":"Quant recommendations must survive strict investment tests","textPreview":"Quant recommendations must survive strict investment tests","textChars":58,"textLines":1,"bbox":[42,57,1170,70]}
+{"kind":"textbox","id":"sh/dg7adsji","slide":5,"text":"The target is a decision-support engine for buy, hold and sell ideas, not autonomous trading.","textPreview":"The target is a decision-support engine for buy, hold and sell ideas, not autonomous trading.","textChars":93,"textLines":1,"bbox":[42,126,1120,38]}
+{"kind":"textbox","id":"sh/6hcrmhk3","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1185,669,45,20]}
+{"kind":"shape","id":"sh/z25kb6xk","slide":5,"bbox":[286,330,54,24]}
+{"kind":"shape","id":"sh/onyd0z61","slide":5,"bbox":[581,330,54,24]}
+{"kind":"shape","id":"sh/d8v6psfi","slide":5,"bbox":[876,330,54,24]}
+{"kind":"shape","id":"sh/6dcbulwv","slide":5,"bbox":[55,220,42,42]}
+{"kind":"textbox","id":"sh/vy90je9c","slide":5,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[55,230,42,18]}
+{"kind":"textbox","id":"sh/nuxc3ylc","slide":5,"text":"Rank with a full market view","textPreview":"Rank with a full market view","textChars":28,"textLines":1,"bbox":[109,218,205,34]}
+{"kind":"textbox","id":"sh/y90je9cv","slide":5,"text":"Use fundamentals, macro, sentiment, technicals, current positions and other market data","textPreview":"Use fundamentals, macro, sentiment, technicals, current positions and other market data","textChars":87,"textLines":1,"bbox":[109,270,205,92]}
+{"kind":"shape","id":"sh/5wjudg7a","slide":5,"bbox":[109,380,205,2]}
+{"kind":"textbox","id":"sh/gbq1oryt","slide":5,"text":"Business use: reveal hidden opportunities faster","textPreview":"Business use: reveal hidden opportunities faster","textChars":48,"textLines":1,"bbox":[109,398,205,48]}
+{"kind":"shape","id":"sh/n29gr2p8","slide":5,"bbox":[350,220,42,42]}
+{"kind":"textbox","id":"sh/yhgn29gr","slide":5,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[350,230,42,18]}
+{"kind":"textbox","id":"sh/58z25kb6","slide":5,"text":"Challenge each thesis","textPreview":"Challenge each thesis","textChars":21,"textLines":1,"bbox":[404,218,205,34]}
+{"kind":"textbox","id":"sh/gn29gr2p","slide":5,"text":"Show upside, downside and conflicting evidence","textPreview":"Show upside, downside and conflicting evidence","textChars":46,"textLines":1,"bbox":[404,270,205,92]}
+{"kind":"shape","id":"sh/neloj2t8","slide":5,"bbox":[404,380,205,2]}
+{"kind":"textbox","id":"sh/ytsvu9kn","slide":5,"text":"Business use: reduce confirmation bias","textPreview":"Business use: reduce confirmation bias","textChars":38,"textLines":1,"bbox":[404,398,205,48]}
+{"kind":"shape","id":"sh/2x4nap4r","slide":5,"bbox":[645,220,42,42]}
+{"kind":"textbox","id":"sh/vixczed8","slide":5,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[645,230,42,18]}
+{"kind":"textbox","id":"sh/k3q5o7qp","slide":5,"text":"Test portfolio impact","textPreview":"Test portfolio impact","textChars":21,"textLines":1,"bbox":[699,218,205,34]}
+{"kind":"textbox","id":"sh/donyd0z6","slide":5,"text":"Estimate exposure, liquidity, concentration and policy impact before action","textPreview":"Estimate exposure, liquidity, concentration and policy impact before action","textChars":75,"textLines":1,"bbox":[699,270,205,92]}
+{"kind":"shape","id":"sh/6psfil0r","slide":5,"bbox":[699,380,205,2]}
+{"kind":"textbox","id":"sh/val87ed8","slide":5,"text":"Business use: avoid unintended risk","textPreview":"Business use: avoid unintended risk","textChars":35,"textLines":1,"bbox":[699,398,205,48]}
+{"kind":"shape","id":"sh/kre1w7mp","slide":5,"bbox":[940,220,42,42]}
+{"kind":"textbox","id":"sh/dcbulwva","slide":5,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[940,230,42,18]}
+{"kind":"textbox","id":"sh/2lszqtcj","slide":5,"text":"Learn from outcomes","textPreview":"Learn from outcomes","textChars":19,"textLines":1,"bbox":[994,218,205,34]}
+{"kind":"textbox","id":"sh/v6psfil0","slide":5,"text":"Compare each recommendation with after-cost realized performance","textPreview":"Compare each recommendation with after-cost realized performance","textChars":64,"textLines":1,"bbox":[994,270,205,92]}
+{"kind":"shape","id":"sh/h4byhgn2","slide":5,"bbox":[994,380,205,2]}
+{"kind":"textbox","id":"sh/sji5snel","slide":5,"text":"Business use: stop weak signals; scale proven ones","textPreview":"Business use: stop weak signals; scale proven ones","textChars":50,"textLines":1,"bbox":[994,398,205,48]}
+{"kind":"shape","id":"sh/3ylc7u54","slide":5,"bbox":[55,505,1170,95]}
+{"kind":"textbox","id":"sh/adsji5sn","slide":5,"text":"CLEAR BOUNDARY","textPreview":"CLEAR BOUNDARY","textChars":14,"textLines":1,"bbox":[78,525,195,18]}
+{"kind":"textbox","id":"sh/lszqtcj6","slide":5,"text":"No recommendation influences capital until it passes out-of-sample validation, shadow trading, transaction-cost tests and Risk approval","textPreview":"No recommendation influences capital until it passes out-of-sample validation, shadow trading, transaction-cost tests and Risk approval","textChars":135,"textLines":1,"bbox":[295,516,880,54]}
+{"kind":"notes","id":"nt/mlkjm1cf","slide":5,"text":"The first method is broader than price or company data. The market-edge model ranks opportunities using fundamentals, macroeconomic conditions, market sentiment, technical signals, the fund’s complete current positions and other market data. The business purpose is to reveal overlooked opportunities earlier and help the portfolio manager decide faster."}
+{"kind":"slide","id":"sl/58z25kb6","slide":6,"title":"DELIVERY ROADMAP","textShapes":21}
+{"kind":"textbox","id":"sh/9cvixcze","slide":6,"text":"DELIVERY ROADMAP","textPreview":"DELIVERY ROADMAP","textChars":16,"textLines":1,"bbox":[42,30,520,22]}
+{"kind":"textbox","id":"sh/ylc7u54z","slide":6,"text":"A trusted approach is ready to scale across the investment process","textPreview":"A trusted approach is ready to scale across the investment process","textChars":66,"textLines":1,"bbox":[42,57,1170,70]}
+{"kind":"textbox","id":"sh/r65wjudg","slide":6,"text":"The roadmap now focuses on adoption, institutionalization and a broader market edge.","textPreview":"The roadmap now focuses on adoption, institutionalization and a broader market edge.","textChars":84,"textLines":1,"bbox":[42,126,1120,38]}
+{"kind":"textbox","id":"sh/g3ex0nux","slide":6,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1185,669,45,20]}
+{"kind":"shape","id":"sh/nih4byhg","slide":6,"bbox":[55,220,46,46]}
+{"kind":"textbox","id":"sh/g7adsji5","slide":6,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[55,231,46,20]}
+{"kind":"textbox","id":"sh/9s36hcrm","slide":6,"text":"OPERATIONALIZE THE CORE","textPreview":"OPERATIONALIZE THE CORE","textChars":23,"textLines":1,"bbox":[117,220,300,20]}
+{"kind":"textbox","id":"sh/d8v6psfi","slide":6,"text":"Put the trusted analytics into daily PM work","textPreview":"Put the trusted analytics into daily PM work","textChars":44,"textLines":1,"bbox":[117,258,300,54]}
+{"kind":"textbox","id":"sh/onyd0z61","slide":6,"text":"Automate data refresh, standardize access and embed analytics, policy checks and charts in the PM workflow","textPreview":"Automate data refresh, standardize access and embed analytics, policy checks and charts in the PM workflow","textChars":106,"textLines":1,"bbox":[117,326,300,90]}
+{"kind":"shape","id":"sh/z25kb6xk","slide":6,"bbox":[117,432,300,2]}
+{"kind":"textbox","id":"sh/6hcrmhk3","slide":6,"text":"RESULT: faster and more consistent decisions","textPreview":"RESULT: faster and more consistent decisions","textChars":44,"textLines":1,"bbox":[117,452,300,48]}
+{"kind":"shape","id":"sh/dg7adsji","slide":6,"bbox":[455,220,46,46]}
+{"kind":"textbox","id":"sh/ovahoza1","slide":6,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[455,231,46,20]}
+{"kind":"textbox","id":"sh/vahoza1g","slide":6,"text":"EXTEND ACROSS TEAMS","textPreview":"EXTEND ACROSS TEAMS","textChars":19,"textLines":1,"bbox":[517,220,300,20]}
+{"kind":"textbox","id":"sh/6tovahoz","slide":6,"text":"Use one operating model across Investment and Risk","textPreview":"Use one operating model across Investment and Risk","textChars":50,"textLines":1,"bbox":[517,258,300,54]}
+{"kind":"textbox","id":"sh/dsji5sne","slide":6,"text":"Add governed access, monitoring, shared definitions and reusable decision history across reviews","textPreview":"Add governed access, monitoring, shared definitions and reusable decision history across reviews","textChars":96,"textLines":1,"bbox":[517,326,300,90]}
+{"kind":"shape","id":"sh/o7qpg3ex","slide":6,"bbox":[517,432,300,2]}
+{"kind":"textbox","id":"sh/kjm1cfa9","slide":6,"text":"RESULT: one institutional decision process","textPreview":"RESULT: one institutional decision process","textChars":42,"textLines":1,"bbox":[517,452,300,48]}
+{"kind":"shape","id":"sh/94fu18jq","slide":6,"bbox":[855,220,46,46]}
+{"kind":"textbox","id":"sh/2hwfyxob","slide":6,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[855,231,46,20]}
+{"kind":"textbox","id":"sh/r2p8nqxs","slide":6,"text":"EXPAND THE MARKET EDGE","textPreview":"EXPAND THE MARKET EDGE","textChars":22,"textLines":1,"bbox":[917,220,300,20]}
+{"kind":"textbox","id":"sh/gvy90je9","slide":6,"text":"Broaden coverage and introduce recommendations","textPreview":"Broaden coverage and introduce recommendations","textChars":46,"textLines":1,"bbox":[917,258,300,54]}
+{"kind":"textbox","id":"sh/9gr2p8nq","slide":6,"text":"Add more market data, validate signals after costs and bring recommendations into controlled shadow use","textPreview":"Add more market data, validate signals after costs and bring recommendations into controlled shadow use","textChars":103,"textLines":1,"bbox":[917,326,300,90]}
+{"kind":"shape","id":"sh/2p8nqxs7","slide":6,"bbox":[917,432,300,2]}
+{"kind":"textbox","id":"sh/ra5gbq1o","slide":6,"text":"RESULT: more opportunities assessed with disciplined risk control","textPreview":"RESULT: more opportunities assessed with disciplined risk control","textChars":65,"textLines":1,"bbox":[917,452,300,48]}
+{"kind":"shape","id":"sh/kzupwb2h","slide":6,"bbox":[55,555,1170,68]}
+{"kind":"textbox","id":"sh/9knih4by","slide":6,"text":"SCALING PRINCIPLE","textPreview":"SCALING PRINCIPLE","textChars":17,"textLines":1,"bbox":[78,575,180,18]}
+{"kind":"textbox","id":"sh/fa9w3m94","slide":6,"text":"Scale adoption and coverage without changing the trusted analytical approach","textPreview":"Scale adoption and coverage without changing the trusted analytical approach","textChars":76,"textLines":1,"bbox":[275,568,905,30]}
+{"kind":"notes","id":"nt/58z25kb6","slide":6,"text":"The business team already trusts the analytical approach. This roadmap is therefore about scale, not re-proving the concept: first operationalize it in daily portfolio work, then extend one governed operating model across teams, and finally broaden the market-edge model and introduce recommendations through controlled shadow use."}
+{"kind":"slide","id":"sl/0z61032l","slide":7,"title":"MARKET RESEARCH","textShapes":34}
+{"kind":"textbox","id":"sh/qd4vmtwr","slide":7,"text":"MARKET RESEARCH","textPreview":"MARKET RESEARCH","textChars":15,"textLines":1,"bbox":[42,30,520,22]}
+{"kind":"textbox","id":"sh/x4nap4r6","slide":7,"text":"Market research shaped the scorecard for business and investment value","textPreview":"Market research shaped the scorecard for business and investment value","textChars":70,"textLines":1,"bbox":[42,57,1170,70]}
+{"kind":"textbox","id":"sh/8jqh0fep","slide":7,"text":"The research identified two priorities: save expert time without losing accuracy, and improve decisions after real constraints.","textPreview":"The research identified two priorities: save expert time without losing accuracy, and improve decisions after real constraints.","textChars":127,"textLines":1,"bbox":[42,126,1120,38]}
+{"kind":"textbox","id":"sh/fa9w3m94","slide":7,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[1185,669,45,20]}
+{"kind":"shape","id":"sh/qpg3ex0n","slide":7,"bbox":[45,200,565,355]}
+{"kind":"shape","id":"sh/xczed8v6","slide":7,"bbox":[630,200,605,355]}
+{"kind":"shape","id":"sh/8v6psfil","slide":7,"bbox":[68,222,175,28]}
+{"kind":"textbox","id":"sh/je9cvixc","slide":7,"text":"OPERATING VALUE","textPreview":"OPERATING VALUE","textChars":15,"textLines":1,"bbox":[76,226,159,19]}
+{"kind":"textbox","id":"sh/qtcj6tov","slide":7,"text":"Does it save expert time without losing accuracy?","textPreview":"Does it save expert time without losing accuracy?","textChars":49,"textLines":1,"bbox":[68,262,500,34]}
+{"kind":"textbox","id":"sh/svu9knih","slide":7,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[70,318,25,22]}
+{"kind":"textbox","id":"sh/hgn29gr2","slide":7,"text":"Baseline minutes per portfolio question and committee-preparation hours.","textPreview":"Baseline minutes per portfolio question and committee-preparation hours.","textChars":72,"textLines":1,"bbox":[105,316,460,38]}
+{"kind":"textbox","id":"sh/ap4r65wj","slide":7,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[70,370,25,22]}
+{"kind":"textbox","id":"sh/za1gvy90","slide":7,"text":"Repeat the same tasks with the agent and record reconciliation exceptions.","textPreview":"Repeat the same tasks with the agent and record reconciliation exceptions.","textChars":74,"textLines":1,"bbox":[105,368,460,38]}
+{"kind":"textbox","id":"sh/s36hcrmh","slide":7,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[70,422,25,22]}
+{"kind":"textbox","id":"sh/hoza1gvy","slide":7,"text":"Measure answer accuracy, user adoption and policy-issue closure.","textPreview":"Measure answer accuracy, user adoption and policy-issue closure.","textChars":64,"textLines":1,"bbox":[105,414,460,55]}
+{"kind":"textbox","id":"sh/a1gvy90j","slide":7,"text":"TIME","textPreview":"TIME","textChars":4,"textLines":1,"bbox":[72,486,92,28]}
+{"kind":"textbox","id":"sh/zidonyd0","slide":7,"text":"Saved","textPreview":"Saved","textChars":5,"textLines":1,"bbox":[72,516,92,18]}
+{"kind":"textbox","id":"sh/s72x4nap","slide":7,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[177,486,32,28]}
+{"kind":"textbox","id":"sh/lszqtcj6","slide":7,"text":"VALID","textPreview":"VALID","textChars":5,"textLines":1,"bbox":[220,486,92,28]}
+{"kind":"textbox","id":"sh/pg3ex0nu","slide":7,"text":"Verified","textPreview":"Verified","textChars":8,"textLines":1,"bbox":[220,516,92,18]}
+{"kind":"textbox","id":"sh/wval87ed","slide":7,"text":"BASELINE","textPreview":"BASELINE","textChars":8,"textLines":1,"bbox":[335,488,220,28]}
+{"kind":"textbox","id":"sh/7adsji5s","slide":7,"text":"VS PILOT","textPreview":"VS PILOT","textChars":8,"textLines":1,"bbox":[335,518,220,18]}
+{"kind":"shape","id":"sh/epkzupwb","slide":7,"bbox":[653,222,190,28]}
+{"kind":"textbox","id":"sh/psfil0rq","slide":7,"text":"INVESTMENT VALUE","textPreview":"INVESTMENT VALUE","textChars":16,"textLines":1,"bbox":[661,226,174,19]}
+{"kind":"textbox","id":"sh/w7mp0bi9","slide":7,"text":"Does research improve decisions after real constraints?","textPreview":"Does research improve decisions after real constraints?","textChars":55,"textLines":1,"bbox":[653,262,520,34]}
+{"kind":"textbox","id":"sh/7mp0bi9s","slide":7,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[655,318,25,22]}
+{"kind":"textbox","id":"sh/e1w7mp0b","slide":7,"text":"Use the same EGX universe and test periods for every strategy.","textPreview":"Use the same EGX universe and test periods for every strategy.","textChars":62,"textLines":1,"bbox":[690,316,480,38]}
+{"kind":"textbox","id":"sh/l0rqd4vm","slide":7,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[655,370,25,22]}
+{"kind":"textbox","id":"sh/wfyxobm5","slide":7,"text":"Compare with agreed baselines after costs, liquidity and limits.","textPreview":"Compare with agreed baselines after costs, liquidity and limits.","textChars":64,"textLines":1,"bbox":[690,362,480,55]}
+{"kind":"textbox","id":"sh/a9w3m94f","slide":7,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[655,432,25,22]}
+{"kind":"textbox","id":"sh/zupwb2hw","slide":7,"text":"Score each recommendation against realized return and drawdown.","textPreview":"Score each recommendation against realized return and drawdown.","textChars":63,"textLines":1,"bbox":[690,424,480,55]}
+{"kind":"textbox","id":"sh/sfil0rqd","slide":7,"text":"IR","textPreview":"IR","textChars":2,"textLines":1,"bbox":[655,495,145,30]}
+{"kind":"textbox","id":"sh/h0fepkzu","slide":7,"text":"After-cost","textPreview":"After-cost","textChars":10,"textLines":1,"bbox":[655,526,145,18]}
+{"kind":"textbox","id":"sh/al87ed8b","slide":7,"text":"+","textPreview":"+","textChars":1,"textLines":1,"bbox":[810,495,30,28]}
+{"kind":"textbox","id":"sh/z61032ls","slide":7,"text":"DRAWDOWN","textPreview":"DRAWDOWN","textChars":8,"textLines":1,"bbox":[850,490,340,28]}
+{"kind":"textbox","id":"sh/orytsvu9","slide":7,"text":"Within limit","textPreview":"Within limit","textChars":12,"textLines":1,"bbox":[850,522,340,20]}
+{"kind":"shape","id":"sh/hcrmhk3q","slide":7,"bbox":[45,578,1190,54]}
+{"kind":"textbox","id":"sh/6xkf6dcb","slide":7,"text":"DECISION RULE","textPreview":"DECISION RULE","textChars":13,"textLines":1,"bbox":[68,595,130,18]}
+{"kind":"textbox","id":"sh/zed8v6ps","slide":7,"text":"Scale only when time savings, accuracy and controlled investment outcomes are demonstrated, not when software features are completed.","textPreview":"Scale only when time savings, accuracy and controlled investment outcomes are demonstrated, not when software features are completed.","textChars":133,"textLines":1,"bbox":[215,589,975,30]}
+{"kind":"notes","id":"nt/0z61032l","slide":7,"text":"The team translated its market research into two practical scorecards. The operating scorecard measures expert time, accuracy and adoption. The investment scorecard measures after-cost quality and drawdown discipline. The slide shows how research informs the business case rather than presenting technology features."}
+{"kind":"slide","id":"sl/fu18jqh0","slide":8,"title":"TECHNOLOGY + CONTROL","textShapes":15}
+{"kind":"textbox","id":"sh/1032lszq","slide":8,"text":"TECHNOLOGY + CONTROL","textPreview":"TECHNOLOGY + CONTROL","textChars":20,"textLines":1,"bbox":[42,30,520,22]}
+{"kind":"textbox","id":"sh/u9knih4b","slide":8,"text":"The current architecture is modular enough to harden without rebuilding","textPreview":"The current architecture is modular enough to harden without rebuilding","textChars":71,"textLines":1,"bbox":[42,57,1170,70]}
+{"kind":"textbox","id":"sh/judg7ads","slide":8,"text":"Technology value comes from clear boundaries between data, agent reasoning, approved tools and the PM interface.","textPreview":"Technology value comes from clear boundaries between data, agent reasoning, approved tools and the PM interface.","textChars":112,"textLines":1,"bbox":[42,126,1120,38]}
+{"kind":"textbox","id":"sh/c7u54zid","slide":8,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[1185,669,45,20]}
+{"kind":"shape","id":"sh/1orytsvu","slide":8,"bbox":[100,285,1080,4]}
+{"kind":"shape","id":"sh/u18jqh0f","slide":8,"bbox":[210,264,46,46]}
+{"kind":"shape","id":"sh/jm1cfa9w","slide":8,"bbox":[640,264,46,46]}
+{"kind":"shape","id":"sh/cvixczed","slide":8,"bbox":[1060,264,46,46]}
+{"kind":"textbox","id":"sh/5gbq1ory","slide":8,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[210,275,46,20]}
+{"kind":"textbox","id":"sh/18jqh0fe","slide":8,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[640,275,46,20]}
+{"kind":"textbox","id":"sh/8nqxs72x","slide":8,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[1060,275,46,20]}
+{"kind":"textbox","id":"sh/j2t83itg","slide":8,"text":"DATA + ANALYTICS","textPreview":"DATA + ANALYTICS","textChars":16,"textLines":1,"bbox":[80,340,300,24]}
+{"kind":"textbox","id":"sh/qh0fepkz","slide":8,"text":"Portfolio, EGX and policy inputs feed 234 metrics grouped into 10 relevant sections.","textPreview":"Portfolio, EGX and policy inputs feed 234 metrics grouped into 10 relevant sections.","textChars":84,"textLines":1,"bbox":[80,378,300,92]}
+{"kind":"textbox","id":"sh/1w7mp0bi","slide":8,"text":"AGENT HARNESS","textPreview":"AGENT HARNESS","textChars":13,"textLines":1,"bbox":[490,340,300,24]}
+{"kind":"textbox","id":"sh/8bat47y1","slide":8,"text":"A LangGraph workflow coordinates routing, exact-value tools, policy audit, charts and memory.","textPreview":"A LangGraph workflow coordinates routing, exact-value tools, policy audit, charts and memory.","textChars":93,"textLines":1,"bbox":[490,378,300,92]}
+{"kind":"textbox","id":"sh/jqh0fepk","slide":8,"text":"PM EXPERIENCE","textPreview":"PM EXPERIENCE","textChars":13,"textLines":1,"bbox":[910,340,300,24]}
+{"kind":"textbox","id":"sh/q5o7qpg3","slide":8,"text":"A session-based API and chat UI let PMs ask follow-ups and revisit prior context.","textPreview":"A session-based API and chat UI let PMs ask follow-ups and revisit prior context.","textChars":81,"textLines":1,"bbox":[910,378,300,92]}
+{"kind":"shape","id":"sh/1kre1w7m","slide":8,"bbox":[55,520,1170,96]}
+{"kind":"textbox","id":"sh/c3ylc7u5","slide":8,"text":"CONTROL PRINCIPLE","textPreview":"CONTROL PRINCIPLE","textChars":17,"textLines":1,"bbox":[78,540,250,18]}
+{"kind":"textbox","id":"sh/orytsvu9","slide":8,"text":"Exact numbers are requested through approved tools; policy checks use extracted rules; trading authority remains outside the agent.","textPreview":"Exact numbers are requested through approved tools; policy checks use extracted rules; trading authority remains outside the agent.","textChars":131,"textLines":1,"bbox":[345,529,835,58]}
+{"kind":"notes","id":"nt/fu18jqh0","slide":8,"text":"The current code already separates analytics routing, tool access, policy extraction and audit, memory, API and UI. The pilot should harden access control, observability, data reconciliation and deployment without changing the core modular design."}
+{"kind":"slide","id":"sl/qh0fepkz","slide":9,"title":"EXECUTIVE ACTION","textShapes":16}
+{"kind":"textbox","id":"sh/vahoza1g","slide":9,"text":"EXECUTIVE ACTION","textPreview":"EXECUTIVE ACTION","textChars":16,"textLines":1,"bbox":[42,30,520,22]}
+{"kind":"textbox","id":"sh/ovahoza1","slide":9,"text":"Move the trusted platform into a controlled business rollout","textPreview":"Move the trusted platform into a controlled business rollout","textChars":60,"textLines":1,"bbox":[42,57,1170,70]}
+{"kind":"textbox","id":"sh/dg7adsji","slide":9,"text":"The next step is execution: confirm the initial portfolios, accountable owners and launch date.","textPreview":"The next step is execution: confirm the initial portfolios, accountable owners and launch date.","textChars":95,"textLines":1,"bbox":[42,126,1120,38]}
+{"kind":"textbox","id":"sh/6hcrmhk3","slide":9,"text":"09","textPreview":"09","textChars":2,"textLines":1,"bbox":[1185,669,45,20]}
+{"kind":"shape","id":"sh/z25kb6xk","slide":9,"bbox":[45,235,270,330]}
+{"kind":"shape","id":"sh/onyd0z61","slide":9,"bbox":[67,258,28,28]}
+{"kind":"textbox","id":"sh/d8v6psfi","slide":9,"text":"✓","textPreview":"✓","textChars":1,"textLines":1,"bbox":[67,263,28,17]}
+{"kind":"textbox","id":"sh/6dcbulwv","slide":9,"text":"LAUNCH THE ROLLOUT","textPreview":"LAUNCH THE ROLLOUT","textChars":18,"textLines":1,"bbox":[67,312,226,40]}
+{"kind":"textbox","id":"sh/vy90je9c","slide":9,"text":"Select initial portfolios and the highest-value PM workflows","textPreview":"Select initial portfolios and the highest-value PM workflows","textChars":60,"textLines":1,"bbox":[67,375,226,140]}
+{"kind":"shape","id":"sh/nuxc3ylc","slide":9,"bbox":[345,235,270,330]}
+{"kind":"shape","id":"sh/y90je9cv","slide":9,"bbox":[367,258,28,28]}
+{"kind":"textbox","id":"sh/5wjudg7a","slide":9,"text":"✓","textPreview":"✓","textChars":1,"textLines":1,"bbox":[367,263,28,17]}
+{"kind":"textbox","id":"sh/gbq1oryt","slide":9,"text":"ASSIGN ACCOUNTABLE OWNERS","textPreview":"ASSIGN ACCOUNTABLE OWNERS","textChars":25,"textLines":1,"bbox":[367,312,226,40]}
+{"kind":"textbox","id":"sh/n29gr2p8","slide":9,"text":"Name owners across Investment, Risk, Data and Technology","textPreview":"Name owners across Investment, Risk, Data and Technology","textChars":56,"textLines":1,"bbox":[367,375,226,140]}
+{"kind":"shape","id":"sh/yhgn29gr","slide":9,"bbox":[645,235,270,330]}
+{"kind":"shape","id":"sh/58z25kb6","slide":9,"bbox":[667,258,28,28]}
+{"kind":"textbox","id":"sh/gn29gr2p","slide":9,"text":"✓","textPreview":"✓","textChars":1,"textLines":1,"bbox":[667,263,28,17]}
+{"kind":"textbox","id":"sh/neloj2t8","slide":9,"text":"TRACK BUSINESS VALUE","textPreview":"TRACK BUSINESS VALUE","textChars":20,"textLines":1,"bbox":[667,312,226,40]}
+{"kind":"textbox","id":"sh/ytsvu9kn","slide":9,"text":"Measure adoption, decision speed, portfolio coverage and policy-action closure","textPreview":"Measure adoption, decision speed, portfolio coverage and policy-action closure","textChars":78,"textLines":1,"bbox":[667,375,226,140]}
+{"kind":"shape","id":"sh/2x4nap4r","slide":9,"bbox":[945,235,270,330]}
+{"kind":"shape","id":"sh/vixczed8","slide":9,"bbox":[967,258,28,28]}
+{"kind":"textbox","id":"sh/k3q5o7qp","slide":9,"text":"✓","textPreview":"✓","textChars":1,"textLines":1,"bbox":[967,263,28,17]}
+{"kind":"textbox","id":"sh/donyd0z6","slide":9,"text":"ADVANCE THE MARKET EDGE","textPreview":"ADVANCE THE MARKET EDGE","textChars":23,"textLines":1,"bbox":[967,312,226,40]}
+{"kind":"textbox","id":"sh/6psfil0r","slide":9,"text":"Run recommendations in shadow mode, then expand after agreed investment controls","textPreview":"Run recommendations in shadow mode, then expand after agreed investment controls","textChars":80,"textLines":1,"bbox":[967,375,226,140]}
+{"kind":"notes","id":"nt/qh0fepkz","slide":9,"text":"Close with action, not another summary. The approach is trusted; the next move is to confirm the initial portfolios, accountable owners and launch date. Track adoption and business value during rollout while the market-edge recommendations advance through controlled shadow use."}

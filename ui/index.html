@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agentic Portfolio Analytics</title>
+    <link rel="stylesheet" href="./styles.css?v=6" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">AP</span>
+          <div>
+            <h1>Portfolio Agent</h1>
+            <p>Compliance and analytics chat</p>
+          </div>
+        </div>
+
+        <div class="session-panel">
+          <span class="label">Session</span>
+          <span id="sessionId" class="session-summary">New conversation</span>
+        </div>
+
+        <section class="sessions-section" aria-label="Active sessions">
+          <div class="sessions-title">
+            <span class="label">Active sessions</span>
+            <button id="refreshSessionsButton" class="icon-button" type="button" title="Refresh sessions">Refresh</button>
+          </div>
+          <div id="sessionsList" class="sessions-list"></div>
+        </section>
+
+        <button id="newChatButton" class="secondary-button" type="button">New chat</button>
+        <button id="closeSessionButton" class="danger-button" type="button" disabled>Close session</button>
+      </aside>
+
+      <section class="chat-panel" aria-label="Chat with portfolio agent">
+        <header class="chat-header">
+          <div>
+            <h2>Agentic Portfolio Analytics</h2>
+            <p id="statusText">Ready to analyze your portfolio.</p>
+          </div>
+        </header>
+
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <form id="chatForm" class="composer">
+          <textarea
+            id="messageInput"
+            rows="1"
+            placeholder="Ask about portfolio risk, compliance, holdings, or previous context..."
+            autocomplete="off"
+          ></textarea>
+          <button id="sendButton" type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="./app.js?v=6"></script>
+  </body>
+</html>
