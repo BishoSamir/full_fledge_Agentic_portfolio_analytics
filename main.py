@@ -1,6 +1,8 @@
 import asyncio
 import json
+import math
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -11,10 +13,9 @@ from fastapi.staticfiles import StaticFiles
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
 from pydantic import BaseModel, Field
 
-from memory.process_memory import MemoryVectorRetriever, SpecializedMemoryExtractor
-from workflow.graph import app as workflow_app
-from workflow.models import ComplianceReport, EvaluatorFeedback, PolicyExtraction
-from workflow.utils import build_analytics_schema_summary
+from advanced_analytics.main import ALLOCATION_CONCENTRATION_PRESENTATION
+from memory.process_memory import SpecializedMemoryExtractor
+from workflow.models import ComplianceReport
 # we need to replace EGX with benchmark 
 
 
@@ -26,6 +27,8 @@ def load_json_file(path: Path) -> dict[str, Any]:
 def load_or_create_analytics_schema() -> dict[str, Any]:
     if ANALYTICS_SCHEMA_PATH.exists():
         return load_json_file(ANALYTICS_SCHEMA_PATH)
+
+    from workflow.utils import build_analytics_schema_summary
 
     portfolio_analytics = load_json_file(ANALYTICS_PATH)
     analytics_schema = build_analytics_schema_summary(portfolio_analytics)
@@ -63,7 +66,11 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 VECTOR_MEMORY_DIR = BASE_DIR / "chroma_db_langchain"
 UI_DIR = BASE_DIR / "ui"
-ANALYTICS_PATH = DATA_DIR / "output_analytics.json"
+ADVANCED_ANALYTICS_DIR = BASE_DIR / "advanced_analytics"
+ANALYTICS_OUTPUT_DIR = ADVANCED_ANALYTICS_DIR / "output_json"
+WALLET_IDS = ("MASR41", "MASR54", "MASR73", "MISR50")
+DEFAULT_WALLET_ID = "MASR41"
+ANALYTICS_PATH = ANALYTICS_OUTPUT_DIR / f"{DEFAULT_WALLET_ID}_output_analytics.json"
 # PORTFOLIO_HOLDINGS_PATH = DATA_DIR / "portfolio_holdings.json"
 ANALYTICS_SCHEMA_PATH = DATA_DIR / "analytics_schema_summary.json"
 ANALYTICS_SECTIONS_PATH = DATA_DIR / "analytics_schema_sections.json"
@@ -73,6 +80,85 @@ ANALYTICS_SECTIONS = load_analytics_sections()
 sessions: dict[str, dict[str, Any]] = {}
 session_locks: dict[str, asyncio.Lock] = {}
 sessions_lock = asyncio.Lock()
+
+
+def resolve_wallet_id(wallet_id: str | None) -> str:
+    resolved = (wallet_id or DEFAULT_WALLET_ID).upper()
+    if resolved not in WALLET_IDS:
+        raise HTTPException(status_code=404, detail=f"Unknown wallet: {resolved}")
+    return resolved
+
+
+def wallet_analytics_path(wallet_id: str) -> Path:
+    return ANALYTICS_OUTPUT_DIR / f"{wallet_id}_output_analytics.json"
+
+
+def wallet_updated_at(path: Path) -> str:
+    return datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc).isoformat()
+
+
+def load_wallet_analytics(wallet_id: str) -> dict[str, Any]:
+    path = wallet_analytics_path(wallet_id)
+    if not path.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail=f"Analytics have not been generated for wallet {wallet_id}.",
+        )
+    try:
+        analytics = load_json_file(path)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=f"Analytics for wallet {wallet_id} are unavailable.",
+        ) from exc
+    if not isinstance(analytics, dict):
+        raise HTTPException(
+            status_code=503,
+            detail=f"Analytics for wallet {wallet_id} are malformed.",
+        )
+    return analytics
+
+
+def json_safe(value: Any) -> Any:
+    """Convert non-finite transport values while leaving analytics source data untouched."""
+    if isinstance(value, float):
+        return value if math.isfinite(value) else None
+    if isinstance(value, dict):
+        return {str(key): json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_safe(item) for item in value]
+    return value
+
+
+def wallet_summary(wallet_id: str) -> dict[str, Any]:
+    path = wallet_analytics_path(wallet_id)
+    summary: dict[str, Any] = {
+        "wallet_id": wallet_id,
+        "analytics_available": False,
+        "updated_at": None,
+        "initial_date": None,
+        "last_date": None,
+    }
+    if not path.is_file():
+        summary["detail"] = "Analytics not generated yet."
+        return summary
+    try:
+        analytics = load_json_file(path)
+    except (OSError, json.JSONDecodeError):
+        summary["detail"] = "Analytics output is unavailable."
+        return summary
+    if not isinstance(analytics, dict):
+        summary["detail"] = "Analytics output is malformed."
+        return summary
+    summary.update(
+        {
+            "analytics_available": True,
+            "updated_at": wallet_updated_at(path),
+            "initial_date": analytics.get("initial_date"),
+            "last_date": analytics.get("last_date"),
+        }
+    )
+    return summary
 
 
 app = FastAPI(
@@ -93,10 +179,12 @@ app.add_middleware(
 class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1)
     session_id: str | None = None
+    wallet_id: str | None = None
 
 
 class ChatResponse(BaseModel):
     session_id: str
+    wallet_id: str
     response: str
     images: list[dict[str, str]] = Field(default_factory=list)
 
@@ -111,12 +199,15 @@ class CloseSessionResponse(BaseModel):
 
 
 
-async def create_initial_state(message: str, session_id: str) -> dict[str, Any]:
-    portfolio_analytics = await asyncio.to_thread(load_json_file, ANALYTICS_PATH)
+async def create_initial_state(
+    message: str, session_id: str, wallet_id: str
+) -> dict[str, Any]:
+    portfolio_analytics = await asyncio.to_thread(load_wallet_analytics, wallet_id)
      
     return {
         "user_id": session_id,
         "session_id": session_id,
+        "wallet_id": wallet_id,
         # "portfolio_holdings": portfolio_holdings,
         "portfolio_analytics": portfolio_analytics,
         "analytics_schema": ANALYTICS_SCHEMA,
@@ -141,19 +232,28 @@ async def get_session_lock(session_id: str) -> asyncio.Lock:
         return lock
 
 
-async def get_state(session_id: str | None, message: str) -> tuple[str, dict[str, Any]]:
+async def get_state(
+    session_id: str | None, message: str, wallet_id: str
+) -> tuple[str, dict[str, Any]]:
     if session_id:
         async with sessions_lock:
             existing_state = sessions.get(session_id)
 
         if existing_state:
+            existing_wallet_id = existing_state.get("wallet_id", DEFAULT_WALLET_ID)
+            if existing_wallet_id != wallet_id:
+                raise HTTPException(
+                    status_code=409,
+                    detail=(
+                        f"Session belongs to wallet {existing_wallet_id}; "
+                        f"start or select a {wallet_id} session instead."
+                    ),
+                )
             existing_state["messages"] = existing_state.get("messages", []) + [HumanMessage(content=message)]
-            # existing_state["user_id"] = existing_state.get("user_id") or session_id
-            # existing_state["session_id"] = session_id
             return session_id, existing_state
 
     new_session_id = session_id or str(uuid.uuid4())
-    new_state = await create_initial_state(message, new_session_id)
+    new_state = await create_initial_state(message, new_session_id, wallet_id)
 
     async with sessions_lock:
         sessions[new_session_id] = new_state
@@ -168,6 +268,8 @@ async def save_state(session_id: str, state: dict[str, Any]) -> None:
 
 async def run_agent(state: dict[str, Any]) -> dict[str, Any]:
     try:
+        from workflow.graph import app as workflow_app
+
         result = await workflow_app.ainvoke(state)
         return result if isinstance(result, dict) else state
     except Exception as exc:
@@ -249,11 +351,12 @@ async def root() -> dict[str, Any]:
         "style": "REST",
         "routes": {
             "health": "GET /health",
+            "wallets": "GET /wallets",
+            "wallet_analytics": "GET /wallets/{wallet_id}/analytics",
             "chat": "POST /chat",
             "ui": "GET /ui",
             "sessions": "GET /sessions",
             "session": "GET /sessions/{session_id}",
-            "memory": "GET /memory/{session_id}",
             "delete_session": "DELETE /sessions/{session_id}",
         },
     }
@@ -264,17 +367,41 @@ async def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+@app.get("/wallets")
+async def list_wallets() -> dict[str, Any]:
+    summaries = await asyncio.to_thread(lambda: [wallet_summary(wallet_id) for wallet_id in WALLET_IDS])
+    return {"wallets": summaries}
+
+
+@app.get("/wallets/{wallet_id}/analytics")
+async def read_wallet_analytics(wallet_id: str) -> dict[str, Any]:
+    resolved_wallet_id = resolve_wallet_id(wallet_id)
+    analytics = await asyncio.to_thread(load_wallet_analytics, resolved_wallet_id)
+    path = wallet_analytics_path(resolved_wallet_id)
+    return {
+        "wallet_id": resolved_wallet_id,
+        "updated_at": wallet_updated_at(path),
+        "analytics": json_safe(analytics),
+        "sections": ANALYTICS_SECTIONS.get("sections", []),
+        "presentation": {
+            "allocation_concentration": ALLOCATION_CONCENTRATION_PRESENTATION,
+        },
+    }
+
+
 @app.post("/chat", response_model=ChatResponse)
 async def chat(request: ChatRequest) -> ChatResponse:
+    wallet_id = resolve_wallet_id(request.wallet_id)
     session_id = request.session_id or str(uuid.uuid4())
     session_lock = await get_session_lock(session_id)
     async with session_lock:
-        session_id, state = await get_state(session_id, request.message)
+        session_id, state = await get_state(session_id, request.message, wallet_id)
         state = await run_agent(state)
         await save_state(session_id, state)
 
     return ChatResponse(
         session_id=session_id,
+        wallet_id=wallet_id,
         response=latest_response(state),
         images=latest_images(state),
     )
@@ -298,6 +425,7 @@ async def list_sessions() -> dict[str, Any]:
             session_items.append(
                 {
                     "session_id": session_id,
+                    "wallet_id": state.get("wallet_id", DEFAULT_WALLET_ID),
                     "message_count": len(messages),
                     "last_user_message": str(last_user_message),
                     "last_response": last_response,
@@ -320,7 +448,7 @@ async def read_session(session_id: str) -> dict[str, Any]:
         if not state:
             raise HTTPException(status_code=404, detail="Session not found")
 
-        return {"session_id": session_id, "state": to_jsonable(state)}
+        return {"session_id": session_id, "state": json_safe(to_jsonable(state))}
 
 
 @app.delete("/sessions/{session_id}", response_model=CloseSessionResponse)

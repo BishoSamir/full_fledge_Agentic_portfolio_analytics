@@ -1,10 +1,104 @@
-import pandas as pd 
-import numpy as np
+import argparse
 import inspect
-import os 
-from dateutil.relativedelta import relativedelta
 import json
-from output_structure import CustomJSONEncoder
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from dateutil.relativedelta import relativedelta
+
+try:
+    from .output_structure import CustomJSONEncoder
+except ImportError:
+    from output_structure import CustomJSONEncoder
+
+
+WALLET_IDS = ("MASR41", "MASR54", "MASR73", "MISR50")
+SCRIPT_DIR = Path(__file__).resolve().parent
+OUTPUT_DIR = SCRIPT_DIR / "output_json"
+BENCHMARK_PATH = SCRIPT_DIR / "EGX_Index" / "EGX 30 Historical Data_sample.csv"
+BENCHMARK_WEIGHTS_PATH = SCRIPT_DIR / "EGX_Index" / "EGX30.csv"
+
+# Presentation metadata for the compact array values emitted by the existing
+# allocation functions below. This documents the JSON contract without
+# changing any analytics calculation or stored analytics value.
+ALLOCATION_CONCENTRATION_PRESENTATION = {
+    "summary": [
+        {
+            "key": "exposure",
+            "label": "Invested portfolio weight",
+            "description": "Sum of current holding weights as a share of net assets.",
+            "format": "decimal_percent",
+        },
+        {
+            "key": "cash",
+            "label": "Cash allocation",
+            "description": "Share of net assets held as cash.",
+            "format": "decimal_percent",
+        },
+        {
+            "key": "active_shares",
+            "label": "Active share",
+            "description": "Portfolio weight that differs from the EGX benchmark.",
+            "format": "percent",
+        },
+    ],
+    "tables": {
+        "worst_5_by_percentage_change": {
+            "title": "Weakest holdings by return",
+            "description": "Lowest market-price return versus average cost.",
+            "columns": ["Holding (ISIN)", "Price return vs average cost"],
+            "format": "decimal_percent",
+        },
+        "top_5_by_percentage_change": {
+            "title": "Strongest holdings by return",
+            "description": "Highest market-price return versus average cost.",
+            "columns": ["Holding (ISIN)", "Price return vs average cost"],
+            "format": "decimal_percent",
+        },
+        "worst_5_by_value_change": {
+            "title": "Largest value losses",
+            "description": "Lowest current market value compared with total cost.",
+            "columns": ["Holding (ISIN)", "Market value change vs cost"],
+            "format": "number",
+        },
+        "top_5_by_value_change": {
+            "title": "Largest value gains",
+            "description": "Highest current market value compared with total cost.",
+            "columns": ["Holding (ISIN)", "Market value change vs cost"],
+            "format": "number",
+        },
+        "sector_asset_allocation": {
+            "title": "Sector allocation and contribution",
+            "description": "Each row is [portfolio allocation, sum of constituent returns versus average cost, contribution to portfolio return].",
+            "columns": [
+                {"label": "Sector", "source": "name", "format": "text"},
+                {"label": "Portfolio allocation", "index": 0, "format": "decimal_percent"},
+                {"label": "Sum of holding returns vs average cost", "index": 1, "format": "decimal_percent", "signal": True},
+                {"label": "Contribution to portfolio return", "index": 2, "format": "decimal_percent", "signal": True},
+            ],
+        },
+        "top_20_holding": {
+            "title": "Top holdings and concentration",
+            "description": "Each row is [portfolio allocation, return versus average cost, contribution to portfolio return].",
+            "columns": [
+                {"label": "Holding (ISIN)", "source": "name", "format": "text"},
+                {"label": "Portfolio allocation", "index": 0, "format": "decimal_percent"},
+                {"label": "Return vs average cost", "index": 1, "format": "decimal_percent", "signal": True},
+                {"label": "Contribution to portfolio return", "index": 2, "format": "decimal_percent", "signal": True},
+            ],
+        },
+        "top_10_by_weight_diff": {
+            "title": "Largest active weights versus EGX",
+            "description": "Portfolio and benchmark weights for holdings with the greatest absolute weight difference.",
+            "columns": ["Holding", "Portfolio allocation", "EGX benchmark allocation", "Active weight"],
+        },
+    },
+}
+
+# The existing metric functions use these values as per-run caches/context.
+egx = None
+memo = {}
 '''
 Modification 1: remove all (cash_specific_date() + sum market value) and use the explicit total amount of portfolio -> 
 '''
@@ -734,20 +828,46 @@ def dummy_net_assets(df): # remove it later
     df['net_assets'] = df.groupby('date')['net_assets'].transform('sum')
     return df
 
-if __name__ == '__main__':
-    # Initialize your data and parameters here
-    SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-    df = pd.read_csv(os.path.join(SCRIPT_DIR, 'MASR41', 'portfolio_data.csv'))   # Load your portfolio dataframe
-    df = dummy_net_assets(df) # remove it later
+def wallet_input_path(wallet_id: str) -> Path:
+    return SCRIPT_DIR / wallet_id / "portfolio_data.csv"
+
+
+def wallet_output_path(wallet_id: str) -> Path:
+    return OUTPUT_DIR / f"{wallet_id}_output_analytics.json"
+
+
+def build_wallet_analytics(wallet_id: str) -> dict:
+    """Run the unchanged analytics pipeline for one configured wallet."""
+    if wallet_id not in WALLET_IDS:
+        raise ValueError(f"Unsupported wallet '{wallet_id}'.")
+
+    portfolio_path = wallet_input_path(wallet_id)
+    if not portfolio_path.is_file():
+        raise FileNotFoundError(
+            f"Portfolio input is unavailable for {wallet_id}: {portfolio_path}"
+        )
+
+    global egx, memo
+    df = pd.read_csv(portfolio_path)
+    df = dummy_net_assets(df)
     df['date'] = pd.to_datetime(df['date'])
-    df['sector'] = df['ISIN_code'].apply(lambda x : np.random.choice(['Technology', 'Financials', 'Consumer Discretionary', 'Industrials', 'Energy', 'Materials', 'Utilities', 'Real Estate', 'Consumer Staples', 'Healthcare', 'Telecommunications']))
-    egx = pd.read_csv(os.path.join(SCRIPT_DIR, 'EGX_Index', 'EGX 30 Historical Data_sample.csv'))  # Load your benchmark/EGX30 dataframe
+    df['sector'] = df['ISIN_code'].apply(
+        lambda x: np.random.choice(
+            [
+                'Technology', 'Financials', 'Consumer Discretionary',
+                'Industrials', 'Energy', 'Materials', 'Utilities',
+                'Real Estate', 'Consumer Staples', 'Healthcare',
+                'Telecommunications',
+            ]
+        )
+    )
+    egx = pd.read_csv(BENCHMARK_PATH)
     egx['Date'] = pd.to_datetime(egx['Date'])
-    egx_weight = pd.read_csv(os.path.join(SCRIPT_DIR, 'EGX_Index', 'EGX30.csv'))  # Load your benchmark/EGX30 dataframe
-    dic = {}              # Output analytics dictionary
-    memo = {}            # Save repeated Search
-    rf_rate = 0.20       # Risk-free rate
-    mar_rate = 0.20      # Minimum acceptable return
+    egx_weight = pd.read_csv(BENCHMARK_WEIGHTS_PATH)
+    memo = {}
+    dic = {}
+    rf_rate = 0.20
+    mar_rate = 0.20
     functions = [
         total_return,
         time_weighted_return,
@@ -770,35 +890,80 @@ if __name__ == '__main__':
         time_series_analysis,
         calculate_var_cvar,
         ewma_volatility,
-        active_shares
+        active_shares,
     ]
 
     for func in functions:
-        sig = inspect.signature(func)
+        signature = inspect.signature(func)
         kwargs = {}
-        
-        # Inject matching parameters dynamically based on function signature
-        if 'df' in sig.parameters:
+        if 'df' in signature.parameters:
             kwargs['df'] = df
-        if 'egx' in sig.parameters:
+        if 'egx' in signature.parameters:
             kwargs['egx'] = egx
-        if 'dic' in sig.parameters:
+        if 'dic' in signature.parameters:
             kwargs['dic'] = dic
-        if 'RF' in sig.parameters:
+        if 'RF' in signature.parameters:
             kwargs['RF'] = rf_rate
-        if 'MAR' in sig.parameters:
+        if 'MAR' in signature.parameters:
             kwargs['MAR'] = mar_rate
-        if 'egx_weight' in sig.parameters:
+        if 'egx_weight' in signature.parameters:
             kwargs['egx_weight'] = egx_weight
-            
-        print(f"Running {func.__name__}...")
+        print(f"[{wallet_id}] Running {func.__name__}...")
         func(**kwargs)
-        
-    print("Pipeline completed successfully!")
 
-    output_path = os.path.join(SCRIPT_DIR, 'output_json/output_analytics2.json')
-    with open(output_path, 'w') as f:
-        json.dump(dic, f, cls=CustomJSONEncoder, indent=4)
+    return dic
+
+
+def generate_wallet_output(wallet_id: str) -> Path:
+    """Generate one wallet-specific JSON output from its portfolio input."""
+    analytics = build_wallet_analytics(wallet_id)
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_path = wallet_output_path(wallet_id)
+    with output_path.open('w', encoding='utf-8') as file:
+        json.dump(analytics, file, cls=CustomJSONEncoder, indent=4)
+    return output_path
+
+
+def generate_wallet_outputs(wallet_ids: tuple[str, ...]) -> list[dict[str, str]]:
+    """Generate all requested wallets and retain failures for the final report."""
+    results = []
+    for wallet_id in wallet_ids:
+        try:
+            output_path = generate_wallet_output(wallet_id)
+        except (FileNotFoundError, ValueError, OSError, pd.errors.ParserError) as exc:
+            results.append({"wallet_id": wallet_id, "status": "unavailable", "detail": str(exc)})
+            continue
+        except Exception as exc:
+            results.append({"wallet_id": wallet_id, "status": "failed", "detail": str(exc)})
+            continue
+        results.append({"wallet_id": wallet_id, "status": "generated", "output_path": str(output_path)})
+    return results
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Generate wallet-specific portfolio analytics JSON files.")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--wallet", choices=WALLET_IDS, help="Generate analytics for one wallet.")
+    group.add_argument("--all", action="store_true", help="Generate analytics for every configured wallet.")
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    wallet_ids = WALLET_IDS if args.all else (args.wallet or "MASR41",)
+    results = generate_wallet_outputs(wallet_ids)
+    failures = 0
+    for result in results:
+        if result["status"] == "generated":
+            print(f"[{result['wallet_id']}] generated {result['output_path']}")
+        else:
+            failures += 1
+            print(f"[{result['wallet_id']}] {result['status']}: {result['detail']}")
+    return 1 if failures else 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
 
 
 '''

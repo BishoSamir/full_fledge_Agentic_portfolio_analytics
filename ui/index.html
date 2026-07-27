@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Agentic Portfolio Analytics</title>
-    <link rel="stylesheet" href="./styles.css?v=6" />
+    <link rel="stylesheet" href="./styles.css?v=7" />
   </head>
   <body>
     <main class="app-shell">
@@ -13,8 +13,14 @@
           <span class="brand-mark">AP</span>
           <div>
             <h1>Portfolio Agent</h1>
-            <p>Compliance and analytics chat</p>
+            <p>Portfolio intelligence workspace</p>
           </div>
+        </div>
+
+        <div class="session-panel">
+          <span class="label">Active portfolio</span>
+          <span id="activeWalletLabel" class="session-summary">MASR41</span>
+          <span class="session-meta">Chat and analytics stay scoped to this wallet.</span>
         </div>
 
         <div class="session-panel">
@@ -24,7 +30,7 @@
 
         <section class="sessions-section" aria-label="Active sessions">
           <div class="sessions-title">
-            <span class="label">Active sessions</span>
+            <span class="label">Wallet conversations</span>
             <button id="refreshSessionsButton" class="icon-button" type="button" title="Refresh sessions">Refresh</button>
           </div>
           <div id="sessionsList" class="sessions-list"></div>
@@ -34,28 +40,53 @@
         <button id="closeSessionButton" class="danger-button" type="button" disabled>Close session</button>
       </aside>
 
-      <section class="chat-panel" aria-label="Chat with portfolio agent">
-        <header class="chat-header">
-          <div>
-            <h2>Agentic Portfolio Analytics</h2>
-            <p id="statusText">Ready to analyze your portfolio.</p>
+      <section class="main-panel">
+        <header class="app-header">
+          <div class="header-topline">
+            <div>
+              <p class="eyebrow">Agentic Portfolio Analytics</p>
+              <h2 id="viewTitle">Portfolio chat</h2>
+              <p id="statusText">Ready to analyze your portfolio.</p>
+            </div>
+
+            <div class="view-tabs" role="tablist" aria-label="Workspace views">
+              <button id="chatTab" class="view-tab active" type="button" role="tab" aria-selected="true">Chat</button>
+              <button id="analyticsTab" class="view-tab" type="button" role="tab" aria-selected="false">Analytics</button>
+            </div>
           </div>
+
+          <div id="walletTabs" class="wallet-tabs" role="tablist" aria-label="Portfolio wallets"></div>
         </header>
 
-        <div id="messages" class="messages" aria-live="polite"></div>
+        <section id="chatView" class="workspace-view chat-view" aria-label="Chat with portfolio agent">
+          <div id="messages" class="messages" aria-live="polite"></div>
 
-        <form id="chatForm" class="composer">
-          <textarea
-            id="messageInput"
-            rows="1"
-            placeholder="Ask about portfolio risk, compliance, holdings, or previous context..."
-            autocomplete="off"
-          ></textarea>
-          <button id="sendButton" type="submit">Send</button>
-        </form>
+          <form id="chatForm" class="composer">
+            <textarea
+              id="messageInput"
+              rows="1"
+              placeholder="Ask about portfolio risk, compliance, holdings, or this wallet's analytics..."
+              autocomplete="off"
+            ></textarea>
+            <button id="sendButton" type="submit">Send</button>
+          </form>
+        </section>
+
+        <section id="analyticsView" class="workspace-view analytics-view" aria-label="Portfolio analytics" hidden>
+          <div class="analytics-toolbar">
+            <div>
+              <p class="eyebrow">Portfolio manager dashboard</p>
+              <h3 id="analyticsHeading">MASR41 analytics</h3>
+              <p id="analyticsStatus" class="analytics-status">Select a wallet to load its analytics.</p>
+            </div>
+            <button id="refreshAnalyticsButton" class="secondary-button toolbar-button" type="button">Refresh analytics</button>
+          </div>
+          <div id="analyticsSectionTabs" class="analytics-section-tabs" role="tablist" aria-label="Analytics sections"></div>
+          <div id="analyticsContent" class="analytics-content"></div>
+        </section>
       </section>
     </main>
 
-    <script src="./app.js?v=6"></script>
+    <script src="./app.js?v=7"></script>
   </body>
 </html>

@@ -193,6 +193,16 @@ def chatting_node(state: AgentState) -> Dict[str, Any]:
         supervisor_response = supervisor_llm.chat.invoke(chat_messages)
     except Exception as exc:
         print(f"[Node] chatting tool-call failed; retrying without tools: {exc}")
+        try:
+            supervisor_response = AIBrain().chat.invoke(chat_messages)
+        except Exception as fallback_exc:
+            print(f"[Node] chatting fallback failed: {fallback_exc}")
+            supervisor_response = AIMessage(
+                content=(
+                    "I could not complete that portfolio-agent request right now. "
+                    "Please try again shortly."
+                )
+            )
     chart_images = _latest_chart_images(messages)
     if chart_images:
         supervisor_response = supervisor_response.model_copy(

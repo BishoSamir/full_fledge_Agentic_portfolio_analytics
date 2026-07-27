@@ -31,6 +31,7 @@ class ComplianceReport(BaseModel):
 class AgentState(TypedDict): 
     user_id: str = Field(default="", description="Current user/session id used to isolate vector memories.")
     session_id: str = Field(default="", description="Current API session id.")
+    wallet_id: str = Field(default="MASR41", description="Wallet whose analytics are scoped to this session.")
     messages: Annotated[List[AnyMessage], operator.add]
     # portfolio_holdings: dict[str, Any] = Field(default={} , description="The portfolio holdings data.")
     portfolio_analytics : dict[str , Any] = Field(default={} , description="The portfolio analytics data.")

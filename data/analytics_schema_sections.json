@@ -1220,7 +1220,7 @@
     },
     {
       "id": "market_risk",
-      "headline": "Volatility, VaR & Tail Risk",
+      "headline": "Market Risk, EWMA, VaR & Tail Risk",
       "description": "Retrieve for portfolio or EGX/benchmark volatility, downside deviation, EWMA volatility, historical VaR, CVaR, expected shortfall, and tail risk at 95% or 99% confidence.",
       "aliases": [
         "value at risk",
