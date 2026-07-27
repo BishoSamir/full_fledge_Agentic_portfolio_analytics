@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 
 from advanced_analytics.main import ALLOCATION_CONCENTRATION_PRESENTATION
 from memory.process_memory import SpecializedMemoryExtractor
+from pretrade_api import router as pretrade_router
 from workflow.models import ComplianceReport
 # we need to replace EGX with benchmark 
 
@@ -353,6 +354,7 @@ async def root() -> dict[str, Any]:
             "health": "GET /health",
             "wallets": "GET /wallets",
             "wallet_analytics": "GET /wallets/{wallet_id}/analytics",
+            "pretrade_simulation": "POST /wallets/{wallet_id}/pre-trade/simulations",
             "chat": "POST /chat",
             "ui": "GET /ui",
             "sessions": "GET /sessions",
@@ -480,8 +482,7 @@ async def delete_session(session_id: str) -> CloseSessionResponse:
 
     return CloseSessionResponse(status="closed", session_id=session_id, memory=memory)
 
-
-
+app.include_router(pretrade_router)
 app.mount("/ui", StaticFiles(directory=UI_DIR, html=True), name="ui")
 
 

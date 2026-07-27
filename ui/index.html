@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Agentic Portfolio Analytics</title>
-    <link rel="stylesheet" href="./styles.css?v=7" />
+    <link rel="stylesheet" href="./styles.css?v=8" />
   </head>
   <body>
     <main class="app-shell">
@@ -52,6 +52,7 @@
             <div class="view-tabs" role="tablist" aria-label="Workspace views">
               <button id="chatTab" class="view-tab active" type="button" role="tab" aria-selected="true">Chat</button>
               <button id="analyticsTab" class="view-tab" type="button" role="tab" aria-selected="false">Analytics</button>
+              <button id="pretradeTab" class="view-tab" type="button" role="tab" aria-selected="false">Pre-Trade</button>
             </div>
           </div>
 
@@ -84,9 +85,14 @@
           <div id="analyticsSectionTabs" class="analytics-section-tabs" role="tablist" aria-label="Analytics sections"></div>
           <div id="analyticsContent" class="analytics-content"></div>
         </section>
+
+        <section id="pretradeView" class="workspace-view pretrade-view" aria-label="Pre-trade what-if simulator" hidden>
+          <div id="pretradeContent" class="pretrade-content"></div>
+        </section>
       </section>
     </main>
 
-    <script src="./app.js?v=7"></script>
+    <script src="./pretrade.js?v=2"></script>
+    <script src="./app.js?v=8"></script>
   </body>
 </html>

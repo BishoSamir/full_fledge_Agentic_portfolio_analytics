@@ -2,6 +2,7 @@ const messagesEl = document.querySelector("#messages");
 const chatForm = document.querySelector("#chatForm");
 const chatView = document.querySelector("#chatView");
 const analyticsView = document.querySelector("#analyticsView");
+const pretradeView = document.querySelector("#pretradeView");
 const messageInput = document.querySelector("#messageInput");
 const sendButton = document.querySelector("#sendButton");
 const statusText = document.querySelector("#statusText");
@@ -16,10 +17,12 @@ const sessionsListEl = document.querySelector("#sessionsList");
 const walletTabsEl = document.querySelector("#walletTabs");
 const chatTab = document.querySelector("#chatTab");
 const analyticsTab = document.querySelector("#analyticsTab");
+const pretradeTab = document.querySelector("#pretradeTab");
 const analyticsHeading = document.querySelector("#analyticsHeading");
 const analyticsStatus = document.querySelector("#analyticsStatus");
 const analyticsSectionTabsEl = document.querySelector("#analyticsSectionTabs");
 const analyticsContent = document.querySelector("#analyticsContent");
+const pretradeContent = document.querySelector("#pretradeContent");
 
 const WALLET_IDS = ["MASR41", "MASR54", "MASR73", "MISR50"];
 const DEFAULT_WALLET_ID = "MASR41";
@@ -45,7 +48,7 @@ if (!WALLET_IDS.includes(activeWalletId)) {
   activeWalletId = DEFAULT_WALLET_ID;
 }
 let activeView = localStorage.getItem(CURRENT_VIEW_KEY) || "chat";
-if (!new Set(["chat", "analytics"]).has(activeView)) {
+if (!new Set(["chat", "analytics", "pretrade"]).has(activeView)) {
   activeView = "chat";
 }
 let sessionIdsByWallet = readStoredJson(SESSION_BY_WALLET_KEY, {});
@@ -389,14 +392,24 @@ function setView(nextView) {
   activeView = nextView;
   chatView.hidden = activeView !== "chat";
   analyticsView.hidden = activeView !== "analytics";
+  pretradeView.hidden = activeView !== "pretrade";
   chatTab.classList.toggle("active", activeView === "chat");
   analyticsTab.classList.toggle("active", activeView === "analytics");
+  pretradeTab.classList.toggle("active", activeView === "pretrade");
   chatTab.setAttribute("aria-selected", String(activeView === "chat"));
   analyticsTab.setAttribute("aria-selected", String(activeView === "analytics"));
-  viewTitle.textContent = activeView === "chat" ? "Portfolio chat" : "Portfolio analytics";
+  pretradeTab.setAttribute("aria-selected", String(activeView === "pretrade"));
+  viewTitle.textContent = activeView === "chat"
+    ? "Portfolio chat"
+    : activeView === "analytics"
+      ? "Portfolio analytics"
+      : "Pre-trade what-if";
   saveLocalState();
   if (activeView === "analytics") {
     loadAnalytics();
+  }
+  if (activeView === "pretrade") {
+    pretradeWorkspace.activate(activeWalletId);
   }
 }
 
@@ -557,6 +570,9 @@ function selectWallet(nextWalletId) {
   refreshSessions();
   if (activeView === "analytics") {
     loadAnalytics(true);
+  }
+  if (activeView === "pretrade") {
+    pretradeWorkspace.setWallet(activeWalletId);
   }
 }
 
@@ -1428,6 +1444,7 @@ newChatButton.addEventListener("click", () => {
 
 chatTab.addEventListener("click", () => setView("chat"));
 analyticsTab.addEventListener("click", () => setView("analytics"));
+pretradeTab.addEventListener("click", () => setView("pretrade"));
 closeSessionButton.addEventListener("click", closeSession);
 refreshSessionsButton.addEventListener("click", refreshSessions);
 refreshAnalyticsButton.addEventListener("click", () => loadAnalytics(true));
@@ -1445,6 +1462,15 @@ walletTabsEl.addEventListener("click", (event) => {
 sessionsListEl.addEventListener("click", (event) => {
   const item = event.target.closest(".session-item");
   if (item) loadSession(item.dataset.sessionId);
+});
+
+const pretradeWorkspace = window.createPreTradeWorkspace({
+  content: pretradeContent,
+  createElement,
+  makeTable,
+  formatNumber,
+  formatPercent,
+  readResponsePayload,
 });
 
 setView(activeView);

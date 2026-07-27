@@ -43,7 +43,9 @@ class WalletAnalyticsApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn('id="walletTabs"', response.text)
         self.assertIn('id="analyticsTab"', response.text)
+        self.assertIn('id="pretradeTab"', response.text)
         self.assertEqual(self.client.get("/ui/app.js").status_code, 200)
+        self.assertEqual(self.client.get("/ui/pretrade.js").status_code, 200)
         self.assertEqual(self.client.get("/ui/styles.css").status_code, 200)
 
     def test_api_directory_only_advertises_available_routes(self):
@@ -55,8 +57,26 @@ class WalletAnalyticsApiTests(unittest.TestCase):
         self.assertNotIn("memory", routes)
         self.assertEqual(routes["wallets"], "GET /wallets")
         self.assertEqual(routes["wallet_analytics"], "GET /wallets/{wallet_id}/analytics")
+        self.assertEqual(routes["pretrade_simulation"], "POST /wallets/{wallet_id}/pre-trade/simulations")
         self.assertEqual(routes["chat"], "POST /chat")
         self.assertEqual(self.client.post("/chat", json={"wallet_id": "MASR41"}).status_code, 422)
+
+    def test_pretrade_endpoint_returns_before_after_risk_comparison(self):
+        response = self.client.post(
+            "/wallets/MASR41/pre-trade/simulations",
+            json={
+                "trades": [
+                    {"security": "EGS60121C018", "side": "SELL", "quantity": 1000}
+                ]
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertEqual(payload["wallet_id"], "MASR41")
+        self.assertIn(payload["overall_status"], {"PASS", "REQUIRES_REVIEW", "BLOCKED"})
+        risk_keys = {row["key"] for row in payload["risk_comparison"]}
+        self.assertTrue({"sharpe_ratio", "beta", "historical_var_99_pct", "parametric_cvar_95_pct"}.issubset(risk_keys))
 
     def test_wallet_scoped_chat_session_lifecycle(self):
         async def fake_agent(state):
