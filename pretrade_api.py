@@ -14,7 +14,9 @@ from pretrade_simulator import (
     DEFAULT_MANDATE,
     PreTradeRequest,
     PreTradeSimulationError,
+    normalize_snapshot,
     simulate_pretrade,
+    summarize_current_snapshot,
 )
 
 
@@ -187,6 +189,88 @@ def run_simulation(wallet_id: str, request: PreTradeRequest) -> dict[str, Any]:
     )
     result["wallet_id"] = wallet_id
     return result
+
+
+def _list_tradeable_securities(wallet_id: str) -> dict[str, Any]:
+    master = _load_security_master()
+    current_by_isin: dict[str, dict[str, Any]] = {}
+    as_of_date = None
+    portfolio_snapshot = None
+    portfolio_path = PORTFOLIO_ROOT / wallet_id / "portfolio_data.csv"
+    if portfolio_path.is_file():
+        snapshot, as_of = normalize_snapshot(pd.read_csv(portfolio_path), None)
+        as_of_date = as_of.date().isoformat()
+        portfolio_snapshot = summarize_current_snapshot(snapshot)
+        current_by_isin = {
+            str(row["ISIN_code"]): {
+                "quantity": float(row["quantity/faceValue"]),
+                "market_value": float(row["market_value"]),
+                "weight_pct": float(row["percentage_to_net_asset"]) * 100,
+                "security_name": str(row["name_of_the_instrument"]),
+            }
+            for row in snapshot.to_dict(orient="records")
+        }
+        master_isins = set(master["ISIN_code"])
+        missing_current_securities = [
+            {
+                "ISIN_code": isin,
+                "reuters_code": isin,
+                "security_name": current["security_name"],
+                "sector": "Unclassified",
+                "issuer": isin,
+            }
+            for isin, current in current_by_isin.items()
+            if isin not in master_isins
+        ]
+        if missing_current_securities:
+            master = pd.concat(
+                [master, pd.DataFrame(missing_current_securities)],
+                ignore_index=True,
+            )
+
+    securities = []
+    for row in master.to_dict(orient="records"):
+        isin = str(row["ISIN_code"])
+        current = current_by_isin.get(isin)
+        securities.append(
+            {
+                "isin": isin,
+                "reuters_code": str(row["reuters_code"]),
+                "security_name": str(row["security_name"]),
+                "sector": str(row["sector"]),
+                "issuer": str(row["issuer"]),
+                "currently_held": current is not None and current["quantity"] > 0,
+                "current_quantity": current["quantity"] if current else 0.0,
+                "current_market_value": current["market_value"] if current else 0.0,
+                "current_weight_pct": current["weight_pct"] if current else 0.0,
+            }
+        )
+    securities.sort(
+        key=lambda item: (
+            not item["currently_held"],
+            item["security_name"].casefold(),
+            item["isin"],
+        )
+    )
+    return {
+        "wallet_id": wallet_id,
+        "as_of_date": as_of_date,
+        "portfolio_snapshot": portfolio_snapshot,
+        "securities": securities,
+    }
+
+
+@router.get("/wallets/{wallet_id}/pre-trade/securities")
+async def list_pretrade_securities(wallet_id: str) -> dict[str, Any]:
+    resolved_wallet = wallet_id.upper()
+    if resolved_wallet not in WALLET_IDS:
+        raise HTTPException(status_code=404, detail=f"Unknown wallet: {resolved_wallet}")
+    try:
+        return await asyncio.to_thread(_list_tradeable_securities, resolved_wallet)
+    except PreTradeSimulationError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except (OSError, ValueError, pd.errors.ParserError) as exc:
+        raise HTTPException(status_code=503, detail=f"Pre-trade data is unavailable: {exc}") from exc
 
 
 @router.post("/wallets/{wallet_id}/pre-trade/simulations")

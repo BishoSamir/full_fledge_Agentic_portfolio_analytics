@@ -15,10 +15,19 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     showAllHoldings: false,
     securityOptions: [],
     optionsWalletId: "",
+    optionsLoading: true,
+    optionsError: "",
+    currentPortfolio: null,
+    currentAsOfDate: "",
   };
 
   function newLeg() {
     return { security: "", side: "BUY", quantity: "", estimated_execution_price: "" };
+  }
+
+  function invalidateSimulation() {
+    state.result = null;
+    state.error = "";
   }
 
   function formatValue(value, unit = "number") {
@@ -27,7 +36,10 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     if (unit === "currency") return formatNumber(Number(value));
     if (unit === "ratio") return formatNumber(Number(value), 3);
     if (unit === "days") return `${formatNumber(Number(value), 0)} days`;
-    if (unit === "quantity") return formatNumber(Number(value), 0);
+    if (unit === "quantity") {
+      const numeric = Number(value);
+      return formatNumber(numeric, Number.isInteger(numeric) ? 0 : 4);
+    }
     return formatNumber(Number(value));
   }
 
@@ -86,26 +98,74 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     });
     input.addEventListener("change", (event) => {
       state.legs[index][field] = event.target.value;
+      invalidateSimulation();
     });
     return input;
+  }
+
+  function securitySelectForLeg(index) {
+    const select = document.createElement("select");
+    select.className = "pretrade-input pretrade-security-select";
+    select.dataset.legIndex = String(index);
+    select.dataset.field = "security";
+    select.setAttribute("aria-label", "Security");
+
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = state.optionsLoading
+      ? "Loading available securities..."
+      : state.optionsError
+        ? "Security list unavailable"
+        : "Choose a held or new security";
+    placeholder.selected = !state.legs[index].security;
+    select.appendChild(placeholder);
+
+    [
+      ["Current holdings", state.securityOptions.filter((option) => option.currentlyHeld)],
+      ["Available securities to add", state.securityOptions.filter((option) => !option.currentlyHeld)],
+    ].forEach(([label, options]) => {
+      if (!options.length) return;
+      const group = document.createElement("optgroup");
+      group.label = label;
+      options.forEach((security) => {
+        const option = document.createElement("option");
+        option.value = security.value;
+        option.textContent = security.label;
+        option.selected = state.legs[index].security === security.value;
+        group.appendChild(option);
+      });
+      select.appendChild(group);
+    });
+
+    select.disabled = state.optionsLoading || Boolean(state.optionsError);
+    select.addEventListener("change", (event) => {
+      state.legs[index].security = event.target.value;
+      invalidateSimulation();
+      render();
+    });
+    return select;
   }
 
   function renderBasketEditor() {
     const section = heading(
       "Build the proposed basket",
-      "Enter long-only buy or sell orders. The simulator values each leg against the approved reference price unless you enter an execution estimate.",
+      "Choose from current holdings to buy more or sell shares, or choose an unheld security to add. Each order uses the approved reference price unless you enter an execution estimate.",
     );
     section.classList.add("pretrade-builder");
+    const heldCount = state.securityOptions.filter((option) => option.currentlyHeld).length;
+    const availableCount = state.securityOptions.length - heldCount;
+    const universeStatus = createElement(
+      "div",
+      `pretrade-universe-status${state.optionsError ? " error" : ""}`,
+      state.optionsLoading
+        ? "Loading the current portfolio and security universe..."
+        : state.optionsError
+          ? state.optionsError
+          : `${heldCount} current holdings / ${availableCount} securities available to add`,
+    );
+    section.appendChild(universeStatus);
     const form = document.createElement("form");
     form.className = "pretrade-form";
-    const dataList = document.createElement("datalist");
-    dataList.id = "pretradeSecurityOptions";
-    state.securityOptions.forEach((option) => {
-      const item = document.createElement("option");
-      item.value = option;
-      dataList.appendChild(item);
-    });
-    form.appendChild(dataList);
     const grid = document.createElement("div");
     grid.className = "pretrade-leg-grid";
     const columnLabels = document.createElement("div");
@@ -117,8 +177,7 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     state.legs.forEach((leg, index) => {
       const row = document.createElement("div");
       row.className = "pretrade-leg";
-      const security = inputForLeg(index, "security", "text", "ISIN, Reuters code, or exact name", { list: "pretradeSecurityOptions" });
-      security.setAttribute("aria-label", "Security");
+      const security = securitySelectForLeg(index);
       const side = inputForLeg(index, "side", "select", "");
       side.setAttribute("aria-label", "Side");
       const quantity = inputForLeg(index, "quantity", "number", "Quantity", { min: 0, step: 1 });
@@ -131,6 +190,7 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
       remove.disabled = state.legs.length === 1;
       remove.addEventListener("click", () => {
         state.legs.splice(index, 1);
+        invalidateSimulation();
         render();
       });
       row.appendChild(remove);
@@ -144,6 +204,7 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     add.disabled = state.busy;
     add.addEventListener("click", () => {
       state.legs.push(newLeg());
+      invalidateSimulation();
       render();
     });
     const submit = createElement("button", "pretrade-submit", state.busy ? "Simulating..." : "Run simulation");
@@ -176,8 +237,108 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     return banner;
   }
 
+  function impactMetric(label, value, unit, options = {}) {
+    const row = document.createElement("div");
+    row.className = "pretrade-impact-metric";
+    const formatted = options.signed
+      ? deltaCell(value, options.direction || "neutral", unit)
+      : { text: formatValue(value, unit), className: "" };
+    row.append(
+      createElement("span", "pretrade-impact-label", label),
+      createElement("strong", formatted.className, formatted.text),
+    );
+    return row;
+  }
+
+  function impactCard(title, subtitle, metrics, className = "") {
+    const card = document.createElement("div");
+    card.className = `pretrade-impact-card ${className}`.trim();
+    card.append(
+      createElement("span", "pretrade-impact-kicker", subtitle),
+      createElement("h5", "", title),
+    );
+    metrics.forEach((metric) => card.appendChild(impactMetric(...metric)));
+    return card;
+  }
+
+  function orderText(row) {
+    if (row.side === "MIXED") {
+      return `BUY ${formatValue(row.buy_quantity, "quantity")} / SELL ${formatValue(row.sell_quantity, "quantity")}`;
+    }
+    const quantity = row.side === "BUY" ? row.buy_quantity : row.sell_quantity;
+    return `${row.side} ${formatValue(quantity, "quantity")}`;
+  }
+
+  function renderPortfolioImpact(result) {
+    const section = heading(
+      "What changes if this basket is executed?",
+      "A direct bridge from the current portfolio to the simulated portfolio. Positive cash change means the proposed orders add to cash; negative means they consume cash. Fees and taxes are not modeled.",
+    );
+    const impact = result.portfolio_impact || {};
+    const current = impact.current || {};
+    const simulated = impact.simulated || {};
+    const change = impact.change || {};
+    const cash = result.cash_impact || {};
+    const grid = document.createElement("div");
+    grid.className = "pretrade-impact-grid";
+    grid.append(
+      impactCard("Current portfolio", "BEFORE ORDERS", [
+        ["NAV", current.nav_amount, "currency"],
+        ["Invested value", current.invested_value_amount, "currency"],
+        ["Cash", current.cash_amount, "currency"],
+        ["Cash weight", current.cash_weight_pct, "percent"],
+        ["Positions", current.positions_count, "number"],
+      ], "current"),
+      impactCard("Cash bridge", "ORDER CASH FLOWS", [
+        ["Starting cash", cash.cash_before, "currency"],
+        ["Less: buy cost", cash.purchase_cost_amount ? -cash.purchase_cost_amount : 0, "currency", { signed: true, direction: "higher" }],
+        ["Add: sale proceeds", cash.sale_proceeds_amount, "currency", { signed: true, direction: "higher" }],
+        ["Net cash change", cash.net_cash_change_amount, "currency", { signed: true, direction: "higher" }],
+        ["Ending cash", cash.cash_after, "currency"],
+      ], "bridge"),
+      impactCard("Simulated portfolio", "AFTER ORDERS", [
+        ["NAV", simulated.nav_amount, "currency"],
+        ["Invested value", simulated.invested_value_amount, "currency"],
+        ["Cash", simulated.cash_amount, "currency"],
+        ["Cash weight", simulated.cash_weight_pct, "percent"],
+        ["Positions", simulated.positions_count, "number"],
+      ], "simulated"),
+    );
+    section.appendChild(grid);
+
+    const changeStrip = document.createElement("div");
+    changeStrip.className = "pretrade-change-strip";
+    changeStrip.append(
+      createElement("span", "pretrade-impact-kicker", "NET PORTFOLIO MOVEMENT"),
+      impactMetric("Invested value change", change.invested_value_amount, "currency", { signed: true }),
+      impactMetric("Cash change", change.cash_amount, "currency", { signed: true, direction: "higher" }),
+      impactMetric("Cash-weight change", change.cash_weight_pct, "percent", { signed: true }),
+      impactMetric("Position-count change", change.positions_count, "number", { signed: true }),
+    );
+    section.appendChild(changeStrip);
+
+    section.appendChild(createElement("h5", "pretrade-impact-table-title", "Security-level order impact"));
+    section.appendChild(makeTable(
+      ["Security", "Action", "Current qty", "Proposed order", "Simulated qty", "Est. price", "Cash impact", "Value before", "Value after", "Weight before", "Weight after"],
+      (result.trade_impacts || []).map((row) => [
+        `${row.reuters_code || row.isin}\n${row.security_name || row.isin}`,
+        { text: row.action, className: `pretrade-holding-status ${row.action.toLowerCase()}` },
+        formatValue(row.quantity_before, "quantity"),
+        orderText(row),
+        formatValue(row.quantity_after, "quantity"),
+        formatValue(row.average_execution_price, "currency"),
+        deltaCell(row.cash_change_amount, "higher", "currency"),
+        formatValue(row.market_value_before, "currency"),
+        formatValue(row.market_value_after, "currency"),
+        formatValue(row.weight_before_pct, "percent"),
+        formatValue(row.weight_after_pct, "percent"),
+      ]),
+    ));
+    return section;
+  }
+
   function renderHoldings(result) {
-    const section = heading("Holdings impact", "Changed holdings are shown first. Toggle all holdings to review the complete post-trade portfolio.");
+    const section = heading("Position-level before / after", "Changed positions are shown by default. Toggle the full portfolio to see how every holding is diluted or increased by the proposed cash movement.");
     const toggleLabel = document.createElement("label");
     toggleLabel.className = "pretrade-toggle";
     const toggle = document.createElement("input");
@@ -187,21 +348,67 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
       state.showAllHoldings = toggle.checked;
       render();
     });
-    toggleLabel.append(toggle, document.createTextNode(" Show all holdings"));
+    toggleLabel.append(toggle, document.createTextNode(" Show full simulated portfolio"));
     section.appendChild(toggleLabel);
-    const rows = (result.holdings || []).filter((row) => state.showAllHoldings || row.status !== "UNCHANGED");
+    const rows = [...(result.holdings || [])]
+      .sort((left, right) => Number(left.status === "UNCHANGED") - Number(right.status === "UNCHANGED"))
+      .filter((row) => state.showAllHoldings || row.status !== "UNCHANGED");
     section.appendChild(makeTable(
-      ["Security", "Qty before", "Trade", "Qty after", "Weight before", "Weight after", "Change", "Status"],
+      ["Security", "Current qty", "Order qty", "Simulated qty", "Current value", "Simulated value", "Current weight", "Simulated weight", "Weight change", "Action"],
       rows.map((row) => [
         `${row.reuters_code || row.isin}\n${row.security_name || row.isin}`,
         formatValue(row.quantity_before, "quantity"),
         deltaCell(row.trade_quantity, "neutral", "quantity"),
         formatValue(row.quantity_after, "quantity"),
+        formatValue(row.market_value_before, "currency"),
+        formatValue(row.market_value_after, "currency"),
         formatValue(row.weight_before_pct, "percent"),
         formatValue(row.weight_after_pct, "percent"),
         deltaCell(row.weight_change_pct, "neutral", "percent"),
         { text: row.status, className: `pretrade-holding-status ${row.status.toLowerCase()}` },
       ]),
+    ));
+    return section;
+  }
+
+  function renderInitialComparison() {
+    const section = heading(
+      "Current position / simulated position",
+      "The current wallet is loaded below. Build the order basket above and run the simulation to populate the proposed position, cash bridge, allocation, mandate, and risk changes.",
+    );
+    section.classList.add("pretrade-initial-comparison");
+    const current = state.currentPortfolio || {};
+    const selectedSecurities = state.legs.filter((leg) => leg.security).length;
+    const grid = document.createElement("div");
+    grid.className = "pretrade-impact-grid";
+    grid.append(
+      impactCard("Current portfolio", state.currentAsOfDate ? `AS OF ${state.currentAsOfDate}` : "CURRENT WALLET", [
+        ["NAV", current.nav_amount, "currency"],
+        ["Invested value", current.invested_value_amount, "currency"],
+        ["Cash", current.cash_amount, "currency"],
+        ["Cash weight", current.cash_weight_pct, "percent"],
+        ["Positions", current.positions_count, "number"],
+      ], "current"),
+      impactCard("Proposed orders", "BUILD THE BASKET ABOVE", [
+        ["Securities selected", selectedSecurities, "number"],
+        ["Buy cost", null, "currency"],
+        ["Sale proceeds", null, "currency"],
+        ["Net cash change", null, "currency"],
+        ["Decision", null, "number"],
+      ], "pending"),
+      impactCard("Simulated portfolio", "AVAILABLE AFTER SIMULATION", [
+        ["NAV", null, "currency"],
+        ["Invested value", null, "currency"],
+        ["Cash", null, "currency"],
+        ["Cash weight", null, "percent"],
+        ["Positions", null, "number"],
+      ], "pending"),
+    );
+    section.appendChild(grid);
+    section.appendChild(createElement(
+      "p",
+      "pretrade-preview-note",
+      "Nothing has been changed or submitted. These values appear only after you select at least one order and press Run simulation.",
     ));
     return section;
   }
@@ -317,6 +524,7 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
       return;
     }
     if (!state.result) {
+      content.appendChild(renderInitialComparison());
       const start = document.createElement("section");
       start.className = "pretrade-start-card";
       const copy = document.createElement("div");
@@ -347,6 +555,7 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     }
     content.append(
       renderDecision(state.result),
+      renderPortfolioImpact(state.result),
       renderHoldings(state.result),
       renderExposure(state.result),
       renderRisk(state.result),
@@ -370,7 +579,7 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     heroMeta.append(
       createElement("span", "pretrade-meta-label", "READ-ONLY SIMULATION"),
       createElement("strong", "", "Before / After"),
-      createElement("span", "", "Allocation · mandate · risk"),
+      createElement("span", "", "Allocation / mandate / risk"),
     );
     hero.append(heroCopy, heroMeta);
     content.append(hero, renderBasketEditor());
@@ -379,16 +588,29 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
 
   async function loadSecurityOptions() {
     if (state.optionsWalletId === state.walletId) return;
+    state.optionsLoading = true;
+    state.optionsError = "";
+    render();
     try {
-      const response = await fetch(`/wallets/${encodeURIComponent(state.walletId)}/analytics`);
+      const response = await fetch(`/wallets/${encodeURIComponent(state.walletId)}/pre-trade/securities`);
       const payload = await readResponsePayload(response);
-      if (!response.ok) return;
-      const holdings = payload.analytics?.top_20_holding || {};
-      state.securityOptions = Object.keys(holdings);
+      if (!response.ok) throw new Error(payload.detail || "The security universe could not be loaded.");
+      state.securityOptions = (payload.securities || []).map((security) => ({
+        value: security.reuters_code || security.isin,
+        label: `${security.reuters_code || security.isin} - ${security.security_name || security.isin}${security.currently_held ? ` (held: ${formatValue(security.current_quantity, "quantity")})` : ""}`,
+        currentlyHeld: Boolean(security.currently_held),
+      }));
+      state.currentPortfolio = payload.portfolio_snapshot || null;
+      state.currentAsOfDate = payload.as_of_date || "";
       state.optionsWalletId = state.walletId;
+    } catch (error) {
+      state.securityOptions = [];
+      state.currentPortfolio = null;
+      state.currentAsOfDate = "";
+      state.optionsError = error.message;
+    } finally {
+      state.optionsLoading = false;
       render();
-    } catch {
-      // The backend remains the source of truth for security resolution.
     }
   }
 
@@ -430,9 +652,14 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     activate(walletId) {
       if (state.walletId !== walletId) {
         state.walletId = walletId;
+        state.legs = [newLeg()];
         state.result = null;
         state.error = "";
         state.optionsWalletId = "";
+        state.optionsLoading = true;
+        state.optionsError = "";
+        state.currentPortfolio = null;
+        state.currentAsOfDate = "";
         state.showAllHoldings = false;
       }
       render();
@@ -441,9 +668,14 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     setWallet(walletId) {
       if (state.walletId === walletId) return;
       state.walletId = walletId;
+      state.legs = [newLeg()];
       state.result = null;
       state.error = "";
       state.optionsWalletId = "";
+      state.optionsLoading = true;
+      state.optionsError = "";
+      state.currentPortfolio = null;
+      state.currentAsOfDate = "";
       state.showAllHoldings = false;
       if (content.isConnected) {
         render();

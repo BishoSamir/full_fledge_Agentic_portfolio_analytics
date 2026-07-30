@@ -194,22 +194,31 @@ def create_metric_line_chart(
     periods: Optional[int] = 252,
 ) -> Dict[str, Any]:
     """
-    Create a Plotly line chart for one or more compatible portfolio metrics.
+    Create a time-series line chart from stored portfolio analytics.
+
+    Use this tool only when the user explicitly asks for a chart, graph, trend
+    line, metric over time, or visual comparison. Do not use it merely to answer
+    with an exact value or to add an unsolicited visualization. For a comparison,
+    include multiple metrics only when the user asked to see them together and
+    they share the same unit; otherwise request separate charts or explain that a
+    shared y-axis is unsupported.
 
     Args:
-        metric_names: One or more known chartable metric keys. Use multiple
-            metric names when the user wants a comparison in the same graph.
-            Allowed values are defined by ChartMetricName and include portfolio
-            and benchmark returns, rolling statistics, drawdowns, monthly
-            returns, and portfolio daily net profit. Metrics with incompatible
-            units cannot be combined in one chart.
-        start_date: Optional ISO date/date-time lower bound.
-        end_date: Optional ISO date/date-time upper bound.
-        periods: Optional number of latest points to use when no date bounds
-            are provided. Use None to include all available points.
+        metric_names: Exact keys from the allowed ChartMetricName values. Pass
+            one key for a single series. Pass two or more only for an explicitly
+            requested, same-unit comparison. EGX keys are benchmark series.
+        start_date: Inclusive ISO-8601 lower date/date-time bound when the user
+            specifies a date range. May be used without end_date.
+        end_date: Inclusive ISO-8601 upper date/date-time bound when the user
+            specifies a date range. May be used without start_date.
+        periods: Latest N observations when no date bound is supplied. Keep the
+            default 252 unless the user requests another window; use None for all
+            available observations. Date bounds take precedence over periods.
 
     Returns:
-        A dictionary with chart title, explanation, and image_data_url.
+        Chart status, title, filter metadata, point count, explanation, and an
+        image data URL when rendering succeeds. If status is unavailable, report
+        the returned reason and do not claim a chart was created.
     """
     print("[TOOL] Graph node started...")
     print(f"Requested metrics: {metric_names}")
@@ -350,9 +359,18 @@ def create_metric_line_chart(
 @tool
 def call_compliance_report(state: Annotated[AgentState, InjectedState])-> ComplianceReport:
     """
-    Use when the user asks about IPS compliance, policy breaches, violations,
-    risk limits, concentration limits, or whether the portfolio follows policy.
-    Returns the stored compliance report.
+    Retrieve the portfolio's existing Investment Policy Statement (IPS) audit.
+
+    Always use this tool for questions about compliance status, policy adherence,
+    violations or breaches, exclusions, concentration/single-stock/sector limits,
+    minimum Sharpe or cash requirements, borderline risk-limit warnings, or
+    whether a holding or portfolio follows the IPS. Also use it before giving
+    compliance-related recommendations.
+
+    Do not reconstruct compliance from analytics, schema descriptions, or memory.
+    The tool takes no model-supplied arguments because portfolio state is injected.
+    Base the answer only on populated report fields; distinguish BREACH from
+    WARNING and disclose when the report lacks the requested check.
     """
     print("[TOOL] Getting Compliance node started...")
     return state.get('compliance_report' , {})
@@ -360,9 +378,13 @@ def call_compliance_report(state: Annotated[AgentState, InjectedState])-> Compli
 @tool
 def call_portfolio_raw_data(state : Annotated[AgentState, InjectedState])->Dict[str, Any]:
     """
-    Use when the user asks about raw portfolio data: holdings, securities,
-    tickers, quantities, weights, sectors, cash, or top positions.
-    Returns the stored portfolio holdings data.
+    Retrieve stored raw portfolio holdings rather than computed analytics.
+
+    Use for exact holding-level facts such as security names, tickers, quantities,
+    recorded weights, sectors, cash positions, or the raw positions needed for a
+    user-requested holdings list. Do not use for calculated performance/risk
+    metrics, time-series columns, charts, IPS compliance, or recalled user facts.
+    Portfolio state is injected; never ask the user to supply it as an argument.
     """
     print("[TOOL] Getting Portfolio Raw Data node started...")
     return state.get('portfolio_holdings' , {})
@@ -375,8 +397,8 @@ def call_portfolio_raw_data(state : Annotated[AgentState, InjectedState])->Dict[
 #     limit: int = 10,
 # ) -> Dict[str, Any]:
 #     """
-#     Search the analytics schema only. Use this when you need to discover the
-#     exact analytics key for a user's wording. Does not return metric values.
+#     Search analytics metadata to discover exact key names matching the user's
+#     wording. This returns schema entries only, never authoritative metric values.
 #     """
 #     print("[TOOL] Analytics schema key search started...")
 #     schema_entries = state.get("analytics_schema", {}).get("entries") or []
@@ -420,12 +442,21 @@ def get_analytics_values(
     state: Annotated[AgentState, InjectedState],
 ) -> Dict[str, Any]:
     """
-    Retrieve exact values for one or more top-level analytics keys.
+    Retrieve current values for exact top-level analytics keys.
 
-    Use this after the model has identified exact keys from the analytics
-    schema, such as total_return, Daily_return_egx, or current_portfolio_value.
-    This tool is for direct analytics keys only; use
-    get_analytics_table_columns for metrics stored inside table-like sections.
+    Use when the selected analytics schema identifies the requested metric as a
+    direct top-level key, for example `total_return`, `Daily_return_egx`, or
+    `current_portfolio_value`. Batch all known required keys into one call,
+    including both portfolio and EGX keys for a requested numeric comparison.
+
+    Args:
+        keys: Unique, exact, case-sensitive key names copied from the selected
+            schema. Do not pass natural-language metric labels or guess key names.
+
+    Do not use for a metric stored as a column inside a table; use
+    `get_analytics_table_columns` instead. Do not use for compliance decisions,
+    memory, or an explicitly requested chart. A `not_found` result means the key
+    was unavailable; do not estimate or calculate a replacement value.
     """
     analytics_retrieved = {}
     print("[TOOL] Analytics exact value lookup started...")
@@ -455,11 +486,24 @@ def get_analytics_table_columns(
     state: Annotated[AgentState, InjectedState],
 ) -> Dict[str, Any]:
     """
-    Retrieve exact columns from a table-like analytics section.
+    Retrieve observations for exact columns in a table-like analytics section.
 
-    Use this when the metric is stored inside rows of a list-of-dictionaries
-    table, such as time_series_analysis. Pass the table key and the exact
-    column names needed, for example rolling_sharpe or rolling_sortino.
+    Use when the selected schema places the requested metric inside a list of row
+    objects, commonly portfolio or EGX time-series analysis. This is the correct
+    tool for historical observations and rolling metrics stored by row. The tool
+    automatically includes each row's `date` when present.
+
+    Args:
+        table_key: Exact, case-sensitive top-level table key from the selected
+            analytics schema; do not pass a natural-language table name.
+        columns: Unique, exact, case-sensitive column names from that table,
+            such as rolling_sharpe or rolling_sortino. Request all columns needed
+            for the answer in one call; `date` need not be requested.
+
+    Do not use for direct top-level values (`get_analytics_values`), compliance,
+    memory, or rendering an explicitly requested chart
+    (`create_metric_line_chart`). If a table or column is not found, do not infer
+    its values from similarly named fields.
     """
     print("[TOOL] Analytics table column lookup started...")
     analytics = state.get("portfolio_analytics", {})
@@ -511,18 +555,34 @@ def search_semantic_memory(
     metadata_filter: Optional[Dict[str, Any]] = None,
 ) -> List[Dict[str, Any]]:
     """
-    Search semantic memory for durable facts, entities, preferences, project facts,
-    and other stable knowledge from previous conversations.
+    Recall durable facts learned in earlier conversations.
+
+    WHEN TO USE: the current answer depends on a stable fact not present in the
+    visible conversation, or the user asks what is remembered about them, an
+    entity, project, company, tool, ticker, or enduring investment preference.
+    Semantic memory answers "what is or remains true?"
+
+    DO NOT USE for response-format/tone/workflow instructions (use procedural
+    memory), prior task outcomes or lessons (use episodic memory), generic
+    knowledge, current portfolio analytics, or IPS compliance. Memory is
+    non-authoritative prior context: ignore irrelevant results and prefer the
+    user's latest statement when it conflicts.
 
     Args:
-        query: Natural language retrieval query.
-        k: Maximum number of memories to return.
-        search_type: semantic, bm25, or hybrid retrieval.
-        reranker: none, rrf, or cross_encoder reranking.
-        metadata_filter: Optional exact Chroma metadata filter.
+        query: Self-contained retrieval question naming the entity and desired
+            fact, with exact names/tickers when known. Ask for one coherent fact
+            set rather than copying the entire user message.
+        k: Maximum results. Use a small set (normally 3-5) and only consume
+            records that directly answer the retrieval question.
+        search_type: Use `hybrid` by default; `bm25` when exact identifiers or
+            wording dominate; `semantic` when paraphrased meaning dominates.
+        metadata_filter: Optional exact-match metadata filter only when the field
+            and value are known, such as `{"entity": "User"}` or
+            `{"attribute": "risk_preference"}`. Omit speculative filters.
 
     Returns:
-        List of matching semantic memory records.
+        Ranked records containing content, metadata, relevance score, and search
+        type. An empty list means no supported memory was found.
     """
     print("[TOOL] Semantic Memory node started...")
     return _search_memory(state, "semantic", query, k, search_type, "cross_encoder", metadata_filter)
@@ -537,17 +597,34 @@ def search_procedural_memory(
     metadata_filter: Optional[Dict[str, Any]] = None,
 ) -> List[Dict[str, Any]]:
     """
-    Search procedural memory for reusable instructions about how the assistant
-    should behave, format responses, or handle repeated workflows.
+    Recall reusable user-specific rules for how the assistant should behave.
+
+    WHEN TO USE: the user refers to a preferred or previous way of working ("as
+    usual", "same format", "remember my preference"), or the current task may be
+    governed by a saved correction about tone, language, formatting, answer
+    length, constraints, or a repeated workflow. Procedural memory answers "how
+    should this kind of request be handled?"
+
+    DO NOT USE for stable entity/project/investment facts (use semantic memory),
+    prior session results or troubleshooting lessons (use episodic memory),
+    current analytics, or compliance evidence. Apply only a rule whose trigger
+    matches the present request. Current system instructions and the user's latest
+    explicit direction override any retrieved rule.
 
     Args:
-        query: Natural language retrieval query.
-        k: Maximum number of memories to return.
-        search_type: semantic, bm25, or hybrid retrieval.
-        metadata_filter: Optional exact Chroma metadata filter.
+        query: Self-contained description of the current task and the behavior,
+            formatting, language, or workflow constraint that may apply.
+        k: Maximum results. Use a small set (normally 3-5) and apply only directly
+            relevant, non-conflicting rules.
+        search_type: Use `hybrid` by default; `bm25` for exact named formats or
+            wording; `semantic` for conceptually similar situations.
+        metadata_filter: Optional exact-match metadata filter only when known,
+            such as `{"importance": 10}` or an exact `trigger_condition`. Omit
+            speculative filters.
 
     Returns:
-        List of matching procedural memory records.
+        Ranked rule records containing content, metadata, relevance score, and
+        search type. An empty list means no applicable saved rule was found.
     """
     print("[TOOL] Procedural Memory node started...")
     return _search_memory(state, "procedural", query, k, search_type, "cross_encoder", metadata_filter)
@@ -562,18 +639,33 @@ def search_episodic_memory(
     metadata_filter: Optional[Dict[str, Any]] = None,
 ) -> List[Dict[str, Any]]:
     """
-    Search episodic memory for previous conversation episodes, outcomes,
-    lessons learned, and similar prior situations.
+    Recall relevant prior conversation episodes and their outcomes or lessons.
+
+    WHEN TO USE: the user asks what happened in an earlier session, refers to a
+    previous task/decision/problem, or the current situation resembles a prior
+    episode whose outcome, blocker, successful approach, or pitfall could improve
+    the response. Episodic memory answers "what happened before, and what did we
+    learn from it?"
+
+    DO NOT USE for durable facts (use semantic memory), standing response rules
+    (use procedural memory), generic knowledge, current analytics, or IPS
+    compliance. Treat retrieved episodes as experience, not proof that the same
+    facts or outcome apply now; verify current conditions with current tools.
 
     Args:
-        query: Natural language retrieval query.
-        k: Maximum number of memories to return.
-        search_type: semantic, bm25, or hybrid retrieval.
-        reranker: none, rrf, or cross_encoder reranking.
-        metadata_filter: Optional exact Chroma metadata filter.
+        query: Self-contained description of the earlier or analogous task,
+            problem, desired outcome, and exact project/entity names when known.
+        k: Maximum results. Use a small set (normally 3-5) and rely only on
+            episodes that closely match the present situation.
+        search_type: Use `hybrid` by default; `bm25` for exact names or past-task
+            wording; `semantic` for analogous problems expressed differently.
+        metadata_filter: Optional exact-match metadata filter only when known,
+            such as `{"goal": "..."}` or `{"has_issues": true}`. Omit speculative
+            filters.
 
     Returns:
-        List of matching episodic memory records.
+        Ranked episode records containing content, metadata, relevance score, and
+        search type. An empty list means no relevant prior episode was found.
     """
     print("[TOOL] Episodic Memory node started...")
     return _search_memory(state, "episodic", query, k, search_type, "cross_encoder", metadata_filter)

@@ -12,16 +12,22 @@ analytics_schema_llm = AIBrain()
 
 
 class AnalyticsSchemaEntry(BaseModel):
-    key: str = Field(description="Exact analytics key name.")
-    type: str = Field(description="Short type label such as number, text, list, table, object, boolean, or null.")
-    description: str = Field(description="Short human-readable explanation of what this analytics key represents.")
-    columns: list[str] = Field(default_factory=list, description="Columns if this key is table-like.")
+    """Retrieval-oriented description of one observed analytics key."""
+
+    key: str = Field(description="Exact, case-sensitive analytics key copied unchanged from the input.")
+    type: str = Field(description="Observed type label copied from the input: number, text, list, table, object, boolean, null, or unknown.")
+    description: str = Field(description="Concise explanation of the metric's subject, scope, time basis, and unit when those are supported by its key or columns.")
+    columns: list[str] = Field(default_factory=list, description="Exact input column names for a table; otherwise return an empty array.")
 
 class summarySchema(BaseModel):
-    schema_summary: str = Field(description="Concise summary of the analytics schema, capturing the essence of the explanations for the keys.")
+    """Compact topical summary of a set of analytics descriptions."""
+
+    schema_summary: str = Field(description="One concise, non-redundant summary of the analytics topics and scopes represented; do not mention values.")
 
 class AnalyticsSchema(BaseModel):
-    entries: list[AnalyticsSchemaEntry] = Field(description="Compact analytics schema entries.")
+    """Complete schema documentation for the supplied analytics-key batch."""
+
+    entries: list[AnalyticsSchemaEntry] = Field(description="Exactly one entry for every supplied key, preserving the input order and exact key/type/column text.")
 
 
 def analytics_value_type(value: Any) -> str:
@@ -83,10 +89,12 @@ def summarize_descriptions(descriptions: set[str]) -> str:
         return ""
     
     summary_prompt = SystemMessage(content=f"""
-    You are summarizing a set of short human-readable explanations for analytics keys.
-    Produce a concise summary that captures the essence of these explanations.
+    Summarize the supplied portfolio-analytics descriptions for another LLM's
+    retrieval catalog. State the distinct analytics topics, scopes (portfolio or
+    EGX benchmark), and time bases represented. Remove repetition. Do not invent
+    metrics, values, units, or relationships. Return one compact summary only.
 
-    --- Descriptions ---
+    ANALYTICS DESCRIPTIONS
     {", ".join(list(descriptions))}
     """)
     
@@ -99,16 +107,22 @@ def build_llm_analytics_schema_generator(analytics: dict[str, Any]) -> list[dict
 
     for key_shape_batch in chunk_items(key_shapes, chunk_size=10):
         schema_prompt = SystemMessage(content=f"""
-        You are documenting a portfolio analytics JSON schema for another LLM.
+        Document the supplied portfolio-analytics key shapes for another LLM that
+        must choose the correct retrieval tool and exact key.
 
-        You will receive analytics keys, observed shapes, and table
-        columns. Do not invent values. Do not include metric values. Produce a
-        compact schema that explains what each key likely represents.
+        REQUIREMENTS
+        - Return exactly one entry per input item, in input order.
+        - Copy `key`, observed `type`, and all `columns` exactly, including case.
+        - Write a compact, search-friendly description of what the key represents.
+          Distinguish portfolio from EGX benchmark, point-in-time from time series,
+          and daily/monthly/rolling scope when the key or columns support it.
+        - Mention a unit only when it is unambiguously implied. If meaning is
+          uncertain, describe it conservatively instead of guessing.
+        - Never include, estimate, or imply metric values. Never invent a key,
+          column, calculation, relationship, or business definition.
+        - Output only the AnalyticsSchema structure.
 
-        Keep descriptions short and practical to make it easier for the other LLM to retrieve it when the user asked for it. Preserve exact key names.
-        
-
-        --- Analytics key shapes ---
+        OBSERVED ANALYTICS KEY SHAPES
         {json.dumps(key_shape_batch, indent=2, default=str)}
         """)
 
@@ -167,14 +181,19 @@ def retrieve_pdf_policy(full_ips_text: str ,policy_extraction:PolicyExtraction,E
         
         full_input_format = SystemMessage(content=f"""
         {POLICY_EXTRACTOR_SYSTEM_PROMPT}
-        
-        --- Extracted Policies if exist---
+
+        The source IPS is authoritative. The prior extraction is only a draft,
+        and evaluator feedback only identifies items to re-check. Produce a
+        complete replacement extraction: preserve every correct rule, repair all
+        source-supported issues, and do not add anything based on feedback alone.
+
+        PRIOR EXTRACTION (MAY BE EMPTY OR INCORRECT)
         {json.dumps(policy_extraction , indent=2)}
 
-        --- current extraction evaluation and feedback to be included if exist---
+        EVALUATOR FEEDBACK (MAY BE EMPTY)
         {EvaluationFeedback}
-        
-        --- full text of PDF policy---
+
+        COMPLETE IPS SOURCE TEXT
         {full_text}
         """)
         

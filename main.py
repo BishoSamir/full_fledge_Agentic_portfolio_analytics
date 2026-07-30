@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 from advanced_analytics.main import ALLOCATION_CONCENTRATION_PRESENTATION
 from memory.process_memory import SpecializedMemoryExtractor
 from pretrade_api import router as pretrade_router
+from workflow.compliance_store import load_compliance_review
 from workflow.models import ComplianceReport
 # we need to replace EGX with benchmark 
 
@@ -204,6 +205,11 @@ async def create_initial_state(
     message: str, session_id: str, wallet_id: str
 ) -> dict[str, Any]:
     portfolio_analytics = await asyncio.to_thread(load_wallet_analytics, wallet_id)
+    cached_compliance = await asyncio.to_thread(
+        load_compliance_review,
+        wallet_id,
+        portfolio_analytics,
+    )
      
     return {
         "user_id": session_id,
@@ -215,9 +221,10 @@ async def create_initial_state(
         "analytics_sections": ANALYTICS_SECTIONS,
         "selected_analytics_schema": {"sections": []},
         "messages": [HumanMessage(content=message)],
-        "compliance_report": {},
-        "IPS": {},
-        "IPS_source_text": "",
+        "compliance_report": cached_compliance["compliance_report"],
+        "compliance_review_ready": cached_compliance["compliance_review_ready"],
+        "IPS": cached_compliance["IPS"],
+        "IPS_source_text": cached_compliance["IPS_source_text"],
         "evaluator_feedback": {},
         "max_iter": 0,
         "next_step": "policy_extractor",
@@ -354,6 +361,7 @@ async def root() -> dict[str, Any]:
             "health": "GET /health",
             "wallets": "GET /wallets",
             "wallet_analytics": "GET /wallets/{wallet_id}/analytics",
+            "pretrade_securities": "GET /wallets/{wallet_id}/pre-trade/securities",
             "pretrade_simulation": "POST /wallets/{wallet_id}/pre-trade/simulations",
             "chat": "POST /chat",
             "ui": "GET /ui",

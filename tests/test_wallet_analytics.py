@@ -11,6 +11,7 @@ from langchain_core.messages import AIMessage
 
 import main
 from advanced_analytics.main import generate_wallet_outputs
+from workflow.models import ComplianceReport
 
 
 class WalletAnalyticsApiTests(unittest.TestCase):
@@ -57,6 +58,7 @@ class WalletAnalyticsApiTests(unittest.TestCase):
         self.assertNotIn("memory", routes)
         self.assertEqual(routes["wallets"], "GET /wallets")
         self.assertEqual(routes["wallet_analytics"], "GET /wallets/{wallet_id}/analytics")
+        self.assertEqual(routes["pretrade_securities"], "GET /wallets/{wallet_id}/pre-trade/securities")
         self.assertEqual(routes["pretrade_simulation"], "POST /wallets/{wallet_id}/pre-trade/simulations")
         self.assertEqual(routes["chat"], "POST /chat")
         self.assertEqual(self.client.post("/chat", json={"wallet_id": "MASR41"}).status_code, 422)
@@ -77,6 +79,32 @@ class WalletAnalyticsApiTests(unittest.TestCase):
         self.assertIn(payload["overall_status"], {"PASS", "REQUIRES_REVIEW", "BLOCKED"})
         risk_keys = {row["key"] for row in payload["risk_comparison"]}
         self.assertTrue({"sharpe_ratio", "beta", "historical_var_99_pct", "parametric_cvar_95_pct"}.issubset(risk_keys))
+        self.assertIn("portfolio_impact", payload)
+        self.assertIn("cash_impact", payload)
+        self.assertEqual(len(payload["trade_impacts"]), 1)
+
+    def test_pretrade_security_picker_includes_held_and_new_candidates(self):
+        response = self.client.get("/wallets/MASR41/pre-trade/securities")
+
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertEqual(payload["wallet_id"], "MASR41")
+        self.assertIsNotNone(payload["as_of_date"])
+        self.assertIsNotNone(payload["portfolio_snapshot"])
+        self.assertGreater(payload["portfolio_snapshot"]["nav_amount"], 0)
+        self.assertGreater(payload["portfolio_snapshot"]["positions_count"], 0)
+        self.assertAlmostEqual(
+            payload["portfolio_snapshot"]["nav_amount"],
+            payload["portfolio_snapshot"]["invested_value_amount"]
+            + payload["portfolio_snapshot"]["cash_amount"],
+        )
+        self.assertTrue(payload["securities"])
+        self.assertTrue(any(row["currently_held"] for row in payload["securities"]))
+        self.assertTrue(any(not row["currently_held"] for row in payload["securities"]))
+        self.assertTrue(
+            {"isin", "reuters_code", "security_name", "current_quantity", "current_weight_pct"}
+            .issubset(payload["securities"][0])
+        )
 
     def test_wallet_scoped_chat_session_lifecycle(self):
         async def fake_agent(state):
@@ -176,6 +204,32 @@ class WalletAnalyticsApiTests(unittest.TestCase):
         self.assertEqual(state["wallet_id"], "MASR41")
         self.assertIsNotNone(error)
         self.assertEqual(error.status_code, 409)
+
+    def test_new_session_loads_shared_policy_and_wallet_specific_report(self):
+        cached_report = ComplianceReport(
+            is_compliant=True,
+            summary="Cached MASR41 compliance review.",
+        )
+        cached = {
+            "IPS_source_text": "Shared source IPS.",
+            "IPS": {"cash_limit": "Cash must remain positive."},
+            "compliance_report": cached_report,
+            "compliance_review_ready": True,
+        }
+
+        async def exercise():
+            with patch.object(main, "load_compliance_review", return_value=cached):
+                return await main.create_initial_state(
+                    "Is this wallet compliant?",
+                    "new-session",
+                    "MASR41",
+                )
+
+        state = asyncio.run(exercise())
+        self.assertEqual(state["IPS_source_text"], "Shared source IPS.")
+        self.assertEqual(state["IPS"], cached["IPS"])
+        self.assertIs(state["compliance_report"], cached_report)
+        self.assertTrue(state["compliance_review_ready"])
 
 
 class WalletPipelineTests(unittest.TestCase):

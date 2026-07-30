@@ -83,6 +83,16 @@ class PreTradeSimulatorTests(unittest.TestCase):
 
         added = next(row for row in result["holdings"] if row["isin"] == "CCC")
         self.assertEqual(added["status"], "ADDED")
+        added_impact = next(row for row in result["trade_impacts"] if row["isin"] == "CCC")
+        self.assertEqual(added_impact["action"], "ADDED")
+        self.assertEqual(added_impact["quantity_before"], 0)
+        self.assertEqual(added_impact["quantity_after"], 0.1)
+        self.assertLess(added_impact["cash_change_amount"], 0)
+        self.assertLess(result["cash_impact"]["cash_after"], result["cash_impact"]["cash_before"])
+        self.assertEqual(
+            result["cash_impact"]["net_cash_change_amount"],
+            result["portfolio_impact"]["change"]["cash_amount"],
+        )
         self.assertEqual(result["risk_observations"], 252)
         risk_keys = {row["key"] for row in result["risk_comparison"]}
         self.assertIn("sharpe_ratio", risk_keys)
@@ -91,6 +101,81 @@ class PreTradeSimulatorTests(unittest.TestCase):
         self.assertIn("parametric_cvar_95_amount", risk_keys)
         self.assertTrue(all(row["before"] is not None for row in result["risk_comparison"]))
         self.assertEqual(result["overall_status"], "PASS")
+
+    def test_buying_more_and_selling_existing_positions_show_opposite_cash_impacts(self):
+        buy_result = self.simulate(
+            PreTradeRequest(trades=[{"security": "AAA", "side": "BUY", "quantity": 0.01}])
+        )
+        buy_impact = buy_result["trade_impacts"][0]
+        self.assertEqual(buy_impact["action"], "INCREASED")
+        self.assertGreater(buy_impact["quantity_after"], buy_impact["quantity_before"])
+        self.assertLess(buy_impact["cash_change_amount"], 0)
+        self.assertLess(
+            buy_result["portfolio_impact"]["simulated"]["cash_amount"],
+            buy_result["portfolio_impact"]["current"]["cash_amount"],
+        )
+
+        sell_result = self.simulate(
+            PreTradeRequest(trades=[{"security": "AAA", "side": "SELL", "quantity": 0.01}])
+        )
+        sell_impact = sell_result["trade_impacts"][0]
+        self.assertEqual(sell_impact["action"], "REDUCED")
+        self.assertLess(sell_impact["quantity_after"], sell_impact["quantity_before"])
+        self.assertGreater(sell_impact["cash_change_amount"], 0)
+        self.assertGreater(
+            sell_result["portfolio_impact"]["simulated"]["cash_amount"],
+            sell_result["portfolio_impact"]["current"]["cash_amount"],
+        )
+        self.assertAlmostEqual(
+            sell_result["cash_impact"]["cash_after"],
+            sell_result["cash_impact"]["cash_before"]
+            + sell_result["cash_impact"]["sale_proceeds_amount"]
+            - sell_result["cash_impact"]["purchase_cost_amount"],
+        )
+
+    def test_current_weight_uses_current_nav_when_execution_price_changes_simulated_nav(self):
+        reference_price = float(self.market_prices.iloc[-1]["AAA"])
+        result = self.simulate(
+            PreTradeRequest(
+                trades=[
+                    {
+                        "security": "AAA",
+                        "side": "BUY",
+                        "quantity": 0.01,
+                        "estimated_execution_price": reference_price * 1.5,
+                    }
+                ]
+            )
+        )
+
+        holding = next(row for row in result["holdings"] if row["isin"] == "AAA")
+        self.assertAlmostEqual(holding["weight_before_pct"], 60.0)
+        self.assertAlmostEqual(result["trade_impacts"][0]["weight_before_pct"], 60.0)
+        expected_nav_change = -0.01 * (reference_price * 1.5 - reference_price)
+        self.assertAlmostEqual(result["portfolio_impact"]["change"]["nav_amount"], expected_nav_change)
+
+    def test_multi_stock_basket_reports_each_action_and_one_reconciled_cash_bridge(self):
+        result = self.simulate(
+            PreTradeRequest(
+                trades=[
+                    {"security": "CCC.CA", "side": "BUY", "quantity": 0.05},
+                    {"security": "AAA", "side": "SELL", "quantity": 0.01},
+                    {"security": "BBB", "side": "BUY", "quantity": 0.01},
+                ]
+            )
+        )
+
+        impacts = {row["isin"]: row for row in result["trade_impacts"]}
+        self.assertEqual(set(impacts), {"AAA", "BBB", "CCC"})
+        self.assertEqual(impacts["AAA"]["action"], "REDUCED")
+        self.assertEqual(impacts["BBB"]["action"], "INCREASED")
+        self.assertEqual(impacts["CCC"]["action"], "ADDED")
+        expected_cash_change = sum(row["cash_change_amount"] for row in impacts.values())
+        self.assertAlmostEqual(result["cash_impact"]["net_cash_change_amount"], expected_cash_change)
+        self.assertAlmostEqual(
+            result["cash_impact"]["cash_after"] - result["cash_impact"]["cash_before"],
+            expected_cash_change,
+        )
 
     def test_oversell_is_blocked_before_risk_calculation(self):
         with self.assertRaisesRegex(PreTradeSimulationError, "exceeds the current long position"):

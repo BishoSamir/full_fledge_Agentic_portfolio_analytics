@@ -202,11 +202,25 @@ def _portfolio_nav(snapshot: pd.DataFrame) -> tuple[float, float]:
     return nav, max(nav - invested_value, 0.0)
 
 
+def summarize_current_snapshot(snapshot: pd.DataFrame) -> dict[str, float | int]:
+    """Return the current portfolio totals needed by the pre-trade entry screen."""
+    nav, cash = _portfolio_nav(snapshot)
+    invested_value = float(snapshot["market_value"].sum())
+    return {
+        "nav_amount": nav,
+        "invested_value_amount": invested_value,
+        "cash_amount": cash,
+        "cash_weight_pct": cash / nav * 100 if nav else 0.0,
+        "positions_count": int((_as_number(snapshot, "quantity/faceValue") > 1e-9).sum()),
+    }
+
+
 def _position_rows(
     positions: dict[str, dict[str, Any]],
     master_by_isin: dict[str, dict[str, Any]],
     benchmark_weights: dict[str, float],
-    nav: float,
+    after_nav: float,
+    before_nav: float,
     before_quantities: dict[str, float],
     signed_trades: dict[str, float],
 ) -> list[dict[str, Any]]:
@@ -216,9 +230,9 @@ def _position_rows(
         before_quantity = before_quantities.get(isin, 0.0)
         after_quantity = position["quantity"]
         value = position["market_value"]
-        after_weight = value / nav if nav else 0.0
+        after_weight = value / after_nav if after_nav else 0.0
         before_value = before_quantity * position["reference_price"]
-        before_weight = before_value / nav if nav else 0.0
+        before_weight = before_value / before_nav if before_nav else 0.0
         trade_quantity = signed_trades.get(isin, 0.0)
         status = "UNCHANGED"
         if before_quantity == 0 and after_quantity > 0:
@@ -242,6 +256,7 @@ def _position_rows(
                 "reference_price": position["reference_price"],
                 "market_value_before": before_value,
                 "market_value_after": value,
+                "market_value_change": value - before_value,
                 "weight_before_pct": before_weight * 100,
                 "weight_after_pct": after_weight * 100,
                 "weight_change_pct": (after_weight - before_weight) * 100,
@@ -249,6 +264,79 @@ def _position_rows(
                 "active_weight_before_pct": (before_weight - benchmark_weights.get(isin, 0.0)) * 100,
                 "active_weight_after_pct": (after_weight - benchmark_weights.get(isin, 0.0)) * 100,
                 "status": status,
+            }
+        )
+    return rows
+
+
+def _trade_impact_rows(
+    resolved_trades: list[ResolvedTrade],
+    holdings: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Aggregate order legs into one clear before/after impact row per security."""
+    holdings_by_isin = {row["isin"]: row for row in holdings}
+    grouped: dict[str, dict[str, float]] = {}
+    order: list[str] = []
+    for trade in resolved_trades:
+        if trade.isin not in grouped:
+            grouped[trade.isin] = {
+                "buy_quantity": 0.0,
+                "sell_quantity": 0.0,
+                "purchase_cost_amount": 0.0,
+                "sale_proceeds_amount": 0.0,
+            }
+            order.append(trade.isin)
+        impact = grouped[trade.isin]
+        notional = trade.quantity * trade.execution_price
+        if trade.side == "BUY":
+            impact["buy_quantity"] += trade.quantity
+            impact["purchase_cost_amount"] += notional
+        else:
+            impact["sell_quantity"] += trade.quantity
+            impact["sale_proceeds_amount"] += notional
+
+    rows = []
+    for isin in order:
+        impact = grouped[isin]
+        holding = holdings_by_isin[isin]
+        buy_quantity = impact["buy_quantity"]
+        sell_quantity = impact["sell_quantity"]
+        if buy_quantity and sell_quantity:
+            side = "MIXED"
+            average_execution_price = None
+        elif buy_quantity:
+            side = "BUY"
+            average_execution_price = impact["purchase_cost_amount"] / buy_quantity
+        else:
+            side = "SELL"
+            average_execution_price = impact["sale_proceeds_amount"] / sell_quantity
+        action = holding["status"]
+        if action == "UNCHANGED" and buy_quantity and sell_quantity:
+            action = "ROUND_TRIP"
+        rows.append(
+            {
+                "isin": isin,
+                "reuters_code": holding["reuters_code"],
+                "security_name": holding["security_name"],
+                "sector": holding["sector"],
+                "side": side,
+                "action": action,
+                "quantity_before": holding["quantity_before"],
+                "buy_quantity": buy_quantity,
+                "sell_quantity": sell_quantity,
+                "net_quantity_change": buy_quantity - sell_quantity,
+                "quantity_after": holding["quantity_after"],
+                "reference_price": holding["reference_price"],
+                "average_execution_price": average_execution_price,
+                "purchase_cost_amount": impact["purchase_cost_amount"],
+                "sale_proceeds_amount": impact["sale_proceeds_amount"],
+                "cash_change_amount": impact["sale_proceeds_amount"] - impact["purchase_cost_amount"],
+                "market_value_before": holding["market_value_before"],
+                "market_value_after": holding["market_value_after"],
+                "market_value_change": holding["market_value_change"],
+                "weight_before_pct": holding["weight_before_pct"],
+                "weight_after_pct": holding["weight_after_pct"],
+                "weight_change_pct": holding["weight_change_pct"],
             }
         )
     return rows
@@ -622,11 +710,20 @@ def simulate_pretrade(
     nav_after = cash_after + sum(position["market_value"] for position in positions.values())
     if nav_after <= 0:
         raise PreTradeSimulationError("The proposed basket results in a non-positive portfolio NAV.")
-    rows = _position_rows(positions, master_by_isin, benchmark_weights, nav_after, before_quantities, signed_trades)
+    rows = _position_rows(
+        positions,
+        master_by_isin,
+        benchmark_weights,
+        nav_after,
+        nav_before,
+        before_quantities,
+        signed_trades,
+    )
     before_rows = _position_rows(
         base_positions,
         master_by_isin,
         benchmark_weights,
+        nav_before,
         nav_before,
         before_quantities,
         {},
@@ -659,6 +756,54 @@ def simulate_pretrade(
         "max_issuer_weight_pct": max((row["weight_after_pct"] for row in issuer_rows), default=0.0),
         "active_share_pct": _active_share(after_weights, benchmark_weights),
     }
+    purchase_cost = sum(
+        trade.quantity * trade.execution_price
+        for trade in resolved_trades
+        if trade.side == "BUY"
+    )
+    sale_proceeds = sum(
+        trade.quantity * trade.execution_price
+        for trade in resolved_trades
+        if trade.side == "SELL"
+    )
+    invested_before = sum(position["market_value"] for position in base_positions.values())
+    invested_after = sum(position["market_value"] for position in positions.values())
+    positions_before = sum(position["quantity"] > 1e-9 for position in base_positions.values())
+    positions_after = sum(position["quantity"] > 1e-9 for position in positions.values())
+    portfolio_impact = {
+        "current": {
+            "nav_amount": nav_before,
+            "invested_value_amount": invested_before,
+            "cash_amount": cash_before,
+            "cash_weight_pct": summary_before["cash_weight_pct"],
+            "positions_count": positions_before,
+        },
+        "simulated": {
+            "nav_amount": nav_after,
+            "invested_value_amount": invested_after,
+            "cash_amount": cash_after,
+            "cash_weight_pct": summary_after["cash_weight_pct"],
+            "positions_count": positions_after,
+        },
+        "change": {
+            "nav_amount": nav_after - nav_before,
+            "invested_value_amount": invested_after - invested_before,
+            "cash_amount": cash_after - cash_before,
+            "cash_weight_pct": summary_after["cash_weight_pct"] - summary_before["cash_weight_pct"],
+            "positions_count": positions_after - positions_before,
+        },
+    }
+    cash_impact = {
+        "cash_before": cash_before,
+        "purchase_cost_amount": purchase_cost,
+        "sale_proceeds_amount": sale_proceeds,
+        "net_cash_change_amount": sale_proceeds - purchase_cost,
+        "cash_after": cash_after,
+        "cash_weight_before_pct": summary_before["cash_weight_pct"],
+        "cash_weight_after_pct": summary_after["cash_weight_pct"],
+        "cash_weight_change_pct": summary_after["cash_weight_pct"] - summary_before["cash_weight_pct"],
+    }
+    trade_impacts = _trade_impact_rows(resolved_trades, rows)
     checks, risk_limits = _mandate_checks(summary_before, summary_after, risk_before, risk_after, mandate, rows)
     statuses = {check["status"] for check in checks}
     overall = "BLOCKED" if "BLOCKED" in statuses else "REQUIRES_REVIEW" if "REQUIRES_REVIEW" in statuses else "PASS"
@@ -684,7 +829,17 @@ def simulate_pretrade(
                 "warnings": sum(check["status"] == "REQUIRES_REVIEW" for check in checks),
                 "passed": sum(check["status"] == "PASS" for check in checks),
             },
-            "resolved_trades": [trade.__dict__ for trade in resolved_trades],
+            "resolved_trades": [
+                {
+                    **trade.__dict__,
+                    "notional_amount": trade.quantity * trade.execution_price,
+                    "cash_change_amount": -trade.signed_quantity * trade.execution_price,
+                }
+                for trade in resolved_trades
+            ],
+            "portfolio_impact": portfolio_impact,
+            "cash_impact": cash_impact,
+            "trade_impacts": trade_impacts,
             "holdings": rows,
             "sector_allocations": sector_rows,
             "issuer_allocations": issuer_rows,

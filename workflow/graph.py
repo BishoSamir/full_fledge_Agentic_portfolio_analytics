@@ -11,7 +11,8 @@ def route_coordinator(state: AgentState) -> str:
     next_step = state.get("next_step")
     if next_step == "policy_extractor":
         return "policy_extractor"
-    # Otherwise (e.g. 'respond' or 'end'), transition to the end of the graph session.
+    if next_step == "risk_manager":
+        return "risk_manager"
     return "analytics_router"
 
 def route_audit_extractor(state: AgentState) -> str:
@@ -53,6 +54,7 @@ workflow.add_conditional_edges(
     route_coordinator,
     {
         "policy_extractor": "policy_extractor",
+        "risk_manager": "risk_manager",
         "analytics_router" : "analytics_router"
     }
 )
@@ -88,7 +90,7 @@ workflow.add_edge("risk_manager", "coordinator")
 app = workflow.compile()
 # save app graph 
 
-# png_data = app.get_graph().draw_mermaid_png()
+png_data = app.get_graph().draw_mermaid_png()
 
-# with open("workflow.png", "wb") as f:
-#     f.write(png_data)
+with open("workflow.png", "wb") as f:
+    f.write(png_data)
