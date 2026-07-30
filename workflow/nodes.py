@@ -1,6 +1,7 @@
 import json
 from typing import Dict, Any
-from langchain_core.messages import BaseMessage, SystemMessage, HumanMessage, AIMessage, ToolMessage
+from langchain_core.messages import BaseMessage, SystemMessage, HumanMessage, AIMessage, ToolMessage, RemoveMessage
+from langgraph.graph.message import REMOVE_ALL_MESSAGES
 
 from workflow.models import AgentState, AnalyticsSectionRoute, ComplianceReport , EvaluatorFeedback
 from workflow.utils import retrieve_pdf_policy
@@ -13,7 +14,25 @@ supervisor_llm = AIBrain(tools = supervisor_tools)
 analytics_router_llm = AIBrain()
 risk_manager_llm = AIBrain()
 policy_extractor_auditor_llm = AIBrain()
-
+'''
+Note from 30/7/2026 : we still need to make the IPS work and populate it is specific folder and any other request when initiated could read from the folder and use it directly without doing the same workflow again. 
+'''
+def _extract_ai_message(message):
+    core_msg = {
+        "content": message.content or "",
+        "reasoning": message.additional_kwargs.get("reasoning_content"),
+        "tool_calls": [
+            {
+                "id": call["id"],
+                "name": call["name"],
+                "args": call["args"],
+            }
+            for call in message.tool_calls
+        ],
+    }
+    return AIMessage(**core_msg)
+    
+    
 def _normalize_provider_messages(messages: list[BaseMessage]) -> list[BaseMessage]:
     normalized = []
     for message in messages:
@@ -24,6 +43,7 @@ def _normalize_provider_messages(messages: list[BaseMessage]) -> list[BaseMessag
                 message.model_copy(update={"additional_kwargs": additional_kwargs})
             )
             continue
+
 
         if not isinstance(message, ToolMessage):
             normalized.append(message)
@@ -44,6 +64,48 @@ def _normalize_provider_messages(messages: list[BaseMessage]) -> list[BaseMessag
         normalized.append(message.model_copy(update={"content": json.dumps(payload, default=str)}))
 
     return normalized
+
+
+def _compact_history(
+    messages: list[BaseMessage], system_prompt: SystemMessage
+) -> list[BaseMessage] | None:
+    """Persist a 10k-token conversation memory when a new request exceeds 100k."""
+    if not messages or not isinstance(messages[-1], HumanMessage):
+        return None  # Never compact midway through a tool-call loop.
+
+    # Approximation: one token is roughly three quarters of an English word.
+    token_count = lambda values: sum(
+        len(str(message.content).split()) * 4 / 3 for message in values
+    )
+    if token_count([system_prompt, *messages]) <= 100_000:
+        return None
+
+    latest_question = messages[-1]
+    transcript = "\n\n".join(
+        f"{'User' if isinstance(message, HumanMessage) else 'Assistant'}: {message.content}"
+        for message in messages[:-1]
+        if isinstance(message, (HumanMessage, AIMessage))
+    )
+    try:
+        summary = AIBrain().chat.invoke(
+            [
+                SystemMessage(
+                    content=(
+                        "Summarize this conversation for future turns. Preserve facts, "
+                        "constraints, preferences, and unresolved items; omit tool mechanics."
+                    )
+                ),
+                HumanMessage(content=transcript),
+            ]
+        ).content
+    except Exception:
+        summary = transcript
+
+
+    return [
+        AIMessage(content=f"Conversation summary (tool outputs removed):\n{summary}"),
+        latest_question,
+    ]
 
 def _latest_chart_images(messages: list[BaseMessage]) -> list[dict[str, str]]:
     images = []
@@ -160,7 +222,7 @@ def analytics_router_node(state: AgentState) -> Dict[str, Any]:
 
 def chatting_node(state: AgentState) -> Dict[str, Any]:
     print("[Node] chatting node started...")
-    messages = state.get("messages", [])
+    messages = _normalize_provider_messages(state.get("messages", []))
     analytics_schema = json.dumps(
         state.get("selected_analytics_schema", {"sections": []}),
         ensure_ascii=False,
@@ -184,7 +246,10 @@ def chatting_node(state: AgentState) -> Dict[str, Any]:
     ---Selected Portfolio Analytics Schema---
     {analytics_schema}\n
     """)
-    chat_messages = [system_prompt, *_normalize_provider_messages(messages)]
+    compacted_messages = _compact_history(messages, system_prompt)
+    if compacted_messages is not None:
+        messages = compacted_messages
+    chat_messages = [system_prompt, *messages]
     print('ana chat messages')
     print('-' * 20)
     print(chat_messages)
@@ -213,9 +278,16 @@ def chatting_node(state: AgentState) -> Dict[str, Any]:
                 }
             }
         )
-    return {
-        "messages": [supervisor_response]
-    }
+    core_message = _extract_ai_message(supervisor_response)
+    if compacted_messages is not None:
+        return {
+            "messages": [
+                RemoveMessage(id=REMOVE_ALL_MESSAGES),
+                *messages,
+                core_message,
+            ]
+        }
+    return {"messages": [core_message]}
 
 
 def risk_manager_node(state: AgentState) -> Dict[str, Any]:

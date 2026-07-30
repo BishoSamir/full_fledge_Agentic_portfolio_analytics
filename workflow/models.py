@@ -1,6 +1,6 @@
-import operator
 from typing import Annotated, List, TypedDict, Union, Optional , Any , Literal
 from langchain_core.messages import AnyMessage
+from langgraph.graph.message import add_messages
 from pydantic import BaseModel, Field
 
 class PolicyExtraction(BaseModel):
@@ -32,7 +32,7 @@ class AgentState(TypedDict):
     user_id: str = Field(default="", description="Current user/session id used to isolate vector memories.")
     session_id: str = Field(default="", description="Current API session id.")
     wallet_id: str = Field(default="MASR41", description="Wallet whose analytics are scoped to this session.")
-    messages: Annotated[List[AnyMessage], operator.add]
+    messages: Annotated[List[AnyMessage], add_messages]
     # portfolio_holdings: dict[str, Any] = Field(default={} , description="The portfolio holdings data.")
     portfolio_analytics : dict[str , Any] = Field(default={} , description="The portfolio analytics data.")
     analytics_schema: dict[str, Any] = Field(default={} , description="Compact schema for portfolio analytics keys and table columns.")
