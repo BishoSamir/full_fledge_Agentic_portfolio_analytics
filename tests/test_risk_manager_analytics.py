@@ -4,7 +4,7 @@ import unittest
 from datetime import date, datetime, time
 from unittest.mock import patch
 
-os.environ.setdefault("GROQ_API_KEY", "test-key")
+os.environ.setdefault("OPENROUTER_API_KEY", "test-key")
 
 from workflow.nodes import (
     _risk_manager_scalar_analytics,
@@ -63,14 +63,14 @@ class RiskManagerAnalyticsTests(unittest.TestCase):
 
         with (
             patch(
-                "workflow.nodes.risk_manager_llm.trigger_brain",
+                "workflow.nodes.risk_manager_llm.invoke_structured",
                 return_value=sentinel_report,
-            ) as trigger_brain,
+            ) as invoke_structured,
             patch("workflow.nodes.save_compliance_review") as save_review,
         ):
             result = risk_manager_node(state)
 
-        audit_text = trigger_brain.call_args.args[0][1].content
+        audit_text = invoke_structured.call_args.args[0][1].content
         analytics_block = audit_text.split(
             "CURRENT PORTFOLIO ANALYTICS — SCALAR VALUES ONLY", 1
         )[1].split("SUPPLEMENTARY MEMORY CONTEXT", 1)[0]

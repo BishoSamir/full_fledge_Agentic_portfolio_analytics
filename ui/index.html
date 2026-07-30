@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Agentic Portfolio Analytics</title>
-    <link rel="stylesheet" href="./styles.css?v=8" />
+    <link rel="stylesheet" href="./styles.css?v=9" />
   </head>
   <body>
     <main class="app-shell">
@@ -21,6 +21,14 @@
           <span class="label">Active portfolio</span>
           <span id="activeWalletLabel" class="session-summary">MASR41</span>
           <span class="session-meta">Chat and analytics stay scoped to this wallet.</span>
+        </div>
+
+        <div class="session-panel">
+          <label class="label" for="modelSelect">Preferred model</label>
+          <select id="modelSelect" class="model-select" disabled>
+            <option>Loading models...</option>
+          </select>
+          <span id="modelHelp" class="model-help">Other configured models are automatic fallbacks.</span>
         </div>
 
         <div class="session-panel">
@@ -93,6 +101,6 @@
     </main>
 
     <script src="./pretrade.js?v=4"></script>
-    <script src="./app.js?v=8"></script>
+    <script src="./app.js?v=9"></script>
   </body>
 </html>

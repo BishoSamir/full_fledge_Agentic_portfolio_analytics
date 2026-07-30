@@ -2,7 +2,7 @@ import asyncio
 import json
 from datetime import datetime
 from typing import Any, Dict, List, Literal
-from workflow.brain import AIBrain
+from workflow.llm_gateway import LLMGateway
 from memory.models import (
     EpisodicLog,
     ProceduralExpertOutput,
@@ -500,13 +500,15 @@ class MemoryVectorRetriever:
         return result.get("content", "").strip().lower()
 
 class SpecializedMemoryExtractor:
-    def __init__(self , uid :str):
+    def __init__(self, uid: str, llm_model_id: str | None = None):
         """Create the LLM extractor and vector writer for one user.
 
         The user id is passed into the vector store so all saved memories can be
         filtered by owner during retrieval, even though collections are shared.
         """
-        self.client = AIBrain()
+        self.client = LLMGateway()
+        self.llm_model_id = llm_model_id
+        self.session_id = uid
         self.vector_store = MemoryVectorStore(uid)
 
     def extract_semantic_memory(self, transcript: str) -> SemanticExpertOutput:
@@ -545,9 +547,11 @@ class SpecializedMemoryExtractor:
         - Deduplicate equivalent facts. Return `facts=[]` when nothing qualifies.
         - Output only the SemanticExpertOutput structure.
         """
-        return self.client.trigger_brain(
-            full_input=[SystemMessage(content=system_prompt), HumanMessage(content=transcript)],
-            structured_response=SemanticExpertOutput
+        return self.client.invoke_structured(
+            [SystemMessage(content=system_prompt), HumanMessage(content=transcript)],
+            SemanticExpertOutput,
+            preferred_model=self.llm_model_id,
+            session_id=self.session_id,
         )
         
 
@@ -590,9 +594,11 @@ class SpecializedMemoryExtractor:
         - Deduplicate equivalent rules. Return `rules=[]` when none qualify.
         - Output only the ProceduralExpertOutput structure.
         """
-        return self.client.trigger_brain(
-            full_input=[SystemMessage(content=system_prompt), HumanMessage(content=transcript)],
-            structured_response=ProceduralExpertOutput
+        return self.client.invoke_structured(
+            [SystemMessage(content=system_prompt), HumanMessage(content=transcript)],
+            ProceduralExpertOutput,
+            preferred_model=self.llm_model_id,
+            session_id=self.session_id,
         )
 
     def extract_episodic_memory(self, transcript: str) -> EpisodicLog:
@@ -632,9 +638,11 @@ class SpecializedMemoryExtractor:
         - Avoid duplicate content across fields. Output only the EpisodicLog
           structure with no explanation.
         """
-        return self.client.trigger_brain(
-            full_input=[SystemMessage(content=system_prompt), HumanMessage(content=transcript)],
-            structured_response=EpisodicLog
+        return self.client.invoke_structured(
+            [SystemMessage(content=system_prompt), HumanMessage(content=transcript)],
+            EpisodicLog,
+            preferred_model=self.llm_model_id,
+            session_id=self.session_id,
         )
 
     async def process_all_memories(self, user_id: str, transcript: str) -> dict:

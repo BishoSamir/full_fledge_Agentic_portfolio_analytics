@@ -9,21 +9,32 @@ from workflow.models import AgentState, AnalyticsSectionRoute, ComplianceReport 
 from workflow.compliance_store import save_compliance_review
 from workflow.utils import retrieve_pdf_policy
 from workflow.prompts import SUPERVISOR_SYSTEM_PROMPT, RISK_MANAGER_SYSTEM_PROMPT , POLICY_EXTRACTOR_AUDITOR_EVAL_PROMPT 
-from workflow.brain import AIBrain
+from workflow.llm_gateway import LLMGateway, LLMGatewayError
 from workflow.tools import supervisor_tools
 
 
-supervisor_llm = AIBrain(tools = supervisor_tools)
-analytics_router_llm = AIBrain()
-risk_manager_llm = AIBrain()
-policy_extractor_auditor_llm = AIBrain()
+supervisor_llm = LLMGateway(tools=supervisor_tools)
+analytics_router_llm = LLMGateway()
+risk_manager_llm = LLMGateway()
+policy_extractor_auditor_llm = LLMGateway()
 '''
 Note from 30/7/2026 : we still need to make the IPS work and populate it is specific folder and any other request when initiated could read from the folder and use it directly without doing the same workflow again. 
 '''
 def _extract_ai_message(message):
+    additional_kwargs = {}
+    reasoning = message.additional_kwargs.get("reasoning_content")
+    if reasoning:
+        additional_kwargs["reasoning_content"] = reasoning
+    reasoning_details = message.additional_kwargs.get("reasoning_details")
+    if reasoning_details:
+        additional_kwargs["reasoning_details"] = reasoning_details
+    refusal = message.additional_kwargs.get("refusal")
+    if refusal:
+        additional_kwargs["refusal"] = refusal
     core_msg = {
         "content": message.content or "",
-        "reasoning": message.additional_kwargs.get("reasoning_content"),
+        "additional_kwargs": additional_kwargs,
+        "response_metadata": dict(message.response_metadata),
         "tool_calls": [
             {
                 "id": call["id"],
@@ -70,7 +81,10 @@ def _normalize_provider_messages(messages: list[BaseMessage]) -> list[BaseMessag
 
 
 def _compact_history(
-    messages: list[BaseMessage], system_prompt: SystemMessage
+    messages: list[BaseMessage],
+    system_prompt: SystemMessage,
+    preferred_model: str,
+    session_id: str,
 ) -> list[BaseMessage] | None:
     """Persist a 10k-token conversation memory when a new request exceeds 100k."""
     if not messages or not isinstance(messages[-1], HumanMessage):
@@ -90,7 +104,7 @@ def _compact_history(
         if isinstance(message, (HumanMessage, AIMessage))
     )
     try:
-        summary = AIBrain().chat.invoke(
+        summary = LLMGateway().invoke(
             [
                 SystemMessage(
                     content=(
@@ -103,8 +117,12 @@ def _compact_history(
                     )
                 ),
                 HumanMessage(content=transcript),
-            ]
+            ],
+            preferred_model=preferred_model,
+            session_id=session_id,
         ).content
+    except LLMGatewayError:
+        raise
     except Exception:
         summary = transcript
 
@@ -235,7 +253,12 @@ def analytics_router_node(state: AgentState) -> Dict[str, Any]:
     RECENT CONVERSATION
     {_recent_conversation(state.get("messages", []))}
     """)
-    route = analytics_router_llm.trigger_brain([prompt], AnalyticsSectionRoute)
+    route = analytics_router_llm.invoke_structured(
+        [prompt],
+        AnalyticsSectionRoute,
+        preferred_model=state.get("llm_model_id"),
+        session_id=state.get("session_id"),
+    )
     selected = select_analytics_sections(sectioned_schema, route.section_ids)
     return {"selected_analytics_schema": selected}
 
@@ -277,28 +300,20 @@ def chatting_node(state: AgentState) -> Dict[str, Any]:
     SELECTED PORTFOLIO ANALYTICS SCHEMA
     {analytics_schema}
     """)
-    compacted_messages = _compact_history(messages, system_prompt)
+    compacted_messages = _compact_history(
+        messages,
+        system_prompt,
+        state.get("llm_model_id", ""),
+        state.get("session_id", ""),
+    )
     if compacted_messages is not None:
         messages = compacted_messages
     chat_messages = [system_prompt, *messages]
-    print('ana chat messages')
-    print('-' * 20)
-    print(chat_messages)
-    print('-' * 20)
-    try:
-        supervisor_response = supervisor_llm.chat.invoke(chat_messages)
-    except Exception as exc:
-        print(f"[Node] chatting tool-call failed; retrying without tools: {exc}")
-        try:
-            supervisor_response = AIBrain().chat.invoke(chat_messages)
-        except Exception as fallback_exc:
-            print(f"[Node] chatting fallback failed: {fallback_exc}")
-            supervisor_response = AIMessage(
-                content=(
-                    "I could not complete that portfolio-agent request right now. "
-                    "Please try again shortly."
-                )
-            )
+    supervisor_response = supervisor_llm.invoke(
+        chat_messages,
+        preferred_model=state.get("llm_model_id"),
+        session_id=state.get("session_id"),
+    )
     chart_images = _latest_chart_images(messages)
     if chart_images:
         supervisor_response = supervisor_response.model_copy(
@@ -394,7 +409,12 @@ def risk_manager_node(state: AgentState) -> Dict[str, Any]:
     audit_msg = HumanMessage(content=eval_text)
     
     # Perform strict compliance review
-    report = risk_manager_llm.trigger_brain([system_prompt, audit_msg], ComplianceReport)
+    report = risk_manager_llm.invoke_structured(
+        [system_prompt, audit_msg],
+        ComplianceReport,
+        preferred_model=state.get("llm_model_id"),
+        session_id=state.get("session_id"),
+    )
 
     save_compliance_review(
         wallet_id=str(state.get("wallet_id", "")),
@@ -416,7 +436,13 @@ def policy_extractor_node(state: AgentState) -> Dict[str, Any]:
     feedback = state.get("evaluator_feedback", {})  
     IPS = state.get("IPS", {})
     source_ips = state.get("IPS_source_text", "")
-    full_ips , policies = retrieve_pdf_policy(full_ips_text = source_ips ,policy_extraction=IPS, EvaluationFeedback=feedback)
+    full_ips , policies = retrieve_pdf_policy(
+        full_ips_text=source_ips,
+        policy_extraction=IPS,
+        EvaluationFeedback=feedback,
+        preferred_model=state.get("llm_model_id"),
+        session_id=state.get("session_id"),
+    )
     return {
         "IPS": policies,
         "IPS_source_text": full_ips,
@@ -430,7 +456,12 @@ def audit_extractor_node(state: AgentState) -> Dict[str, Any]:
     IPS_source_text = state.get("IPS_source_text", "")
     formatted_system_prompt = POLICY_EXTRACTOR_AUDITOR_EVAL_PROMPT.format(ips_summary= IPS_source_text , policy_extraction=IPS)
     system_prompt = SystemMessage(content=formatted_system_prompt)
-    evaluator_feedback = policy_extractor_auditor_llm.trigger_brain([system_prompt] , EvaluatorFeedback)
+    evaluator_feedback = policy_extractor_auditor_llm.invoke_structured(
+        [system_prompt],
+        EvaluatorFeedback,
+        preferred_model=state.get("llm_model_id"),
+        session_id=state.get("session_id"),
+    )
     return {
         "evaluator_feedback": evaluator_feedback
     }

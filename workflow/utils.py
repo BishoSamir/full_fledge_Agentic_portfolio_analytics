@@ -6,9 +6,9 @@ from langchain_core.messages import SystemMessage
 from pydantic import BaseModel, Field
 from workflow.models import PolicyExtraction , EvaluatorFeedback
 from workflow.prompts import POLICY_EXTRACTOR_SYSTEM_PROMPT
-from workflow.brain import AIBrain
-policy_extractor_llm = AIBrain()
-analytics_schema_llm = AIBrain()
+from workflow.llm_gateway import LLMGateway, LLMGatewayError
+policy_extractor_llm = LLMGateway()
+analytics_schema_llm = LLMGateway()
 
 
 class AnalyticsSchemaEntry(BaseModel):
@@ -98,7 +98,10 @@ def summarize_descriptions(descriptions: set[str]) -> str:
     {", ".join(list(descriptions))}
     """)
     
-    summary = analytics_schema_llm.trigger_brain([summary_prompt] , summarySchema)
+    summary = analytics_schema_llm.invoke_structured(
+        [summary_prompt],
+        summarySchema,
+    )
     return "schema_summary:\n " + summary.schema_summary.strip()
 
 def build_llm_analytics_schema_generator(analytics: dict[str, Any]) -> list[dict[str, Any]]:
@@ -126,7 +129,10 @@ def build_llm_analytics_schema_generator(analytics: dict[str, Any]) -> list[dict
         {json.dumps(key_shape_batch, indent=2, default=str)}
         """)
 
-        schema = analytics_schema_llm.trigger_brain([schema_prompt], AnalyticsSchema)
+        schema = analytics_schema_llm.invoke_structured(
+            [schema_prompt],
+            AnalyticsSchema,
+        )
         for entry in schema.entries:
             schema_entries.append(entry.model_dump())
 #     filtered_entries , descriptions = remove_explainations_from_schema_entries(schema_entries)
@@ -158,7 +164,14 @@ def tokenize_text(value: str) -> set[str]:
         normalized = normalized.replace(char, " ")
     return {token for token in normalized.split() if token}
 
-def retrieve_pdf_policy(full_ips_text: str ,policy_extraction:PolicyExtraction,EvaluationFeedback : EvaluatorFeedback , pdf_path: str = "data/investment_policy.pdf"):
+def retrieve_pdf_policy(
+    full_ips_text: str,
+    policy_extraction: PolicyExtraction,
+    EvaluationFeedback: EvaluatorFeedback,
+    pdf_path: str = "data/investment_policy.pdf",
+    preferred_model: str | None = None,
+    session_id: str | None = None,
+):
     """
     Parses the full Investment Policy Statement (IPS) PDF using PyMuPDF,
     passes the full text to LLM to extract all key points/policies in dictionary format {policy: rule}.
@@ -197,10 +210,17 @@ def retrieve_pdf_policy(full_ips_text: str ,policy_extraction:PolicyExtraction,E
         {full_text}
         """)
         
-        extracted = policy_extractor_llm.trigger_brain([full_input_format] , PolicyExtraction)
+        extracted = policy_extractor_llm.invoke_structured(
+            [full_input_format],
+            PolicyExtraction,
+            preferred_model=preferred_model,
+            session_id=session_id,
+        )
         
         return full_text , extracted.policies
             
+    except LLMGatewayError:
+        raise
     except Exception as e:
         print('ana error ...')
         print(e)

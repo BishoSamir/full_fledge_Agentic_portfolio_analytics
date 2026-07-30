@@ -1,7 +1,9 @@
 import asyncio
 import json
+import logging
 import math
 import uuid
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -17,8 +19,18 @@ from advanced_analytics.main import ALLOCATION_CONCENTRATION_PRESENTATION
 from memory.process_memory import SpecializedMemoryExtractor
 from pretrade_api import router as pretrade_router
 from workflow.compliance_store import load_compliance_review
+from workflow.llm_gateway import (
+    LLMGatewayError,
+    LLMGatewayInvalidModelError,
+    close_shared_client,
+    configured_model_catalog,
+    validate_model_id,
+)
 from workflow.models import ComplianceReport
 # we need to replace EGX with benchmark 
+
+
+logger = logging.getLogger(__name__)
 
 
 def load_json_file(path: Path) -> dict[str, Any]:
@@ -89,6 +101,13 @@ def resolve_wallet_id(wallet_id: str | None) -> str:
     if resolved not in WALLET_IDS:
         raise HTTPException(status_code=404, detail=f"Unknown wallet: {resolved}")
     return resolved
+
+
+def resolve_llm_model_id(model_id: str | None) -> str:
+    try:
+        return validate_model_id(model_id)
+    except LLMGatewayInvalidModelError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 def wallet_analytics_path(wallet_id: str) -> Path:
@@ -163,10 +182,19 @@ def wallet_summary(wallet_id: str) -> dict[str, Any]:
     return summary
 
 
+@asynccontextmanager
+async def app_lifespan(_app: FastAPI):
+    try:
+        yield
+    finally:
+        close_shared_client()
+
+
 app = FastAPI(
     title="Agentic Portfolio Analytics API",
     description="REST API for the LangGraph portfolio analytics agent.",
     version="1.0.0",
+    lifespan=app_lifespan,
 )
 
 app.add_middleware(
@@ -182,11 +210,14 @@ class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1)
     session_id: str | None = None
     wallet_id: str | None = None
+    model_id: str | None = None
 
 
 class ChatResponse(BaseModel):
     session_id: str
     wallet_id: str
+    model_id: str
+    resolved_model_id: str
     response: str
     images: list[dict[str, str]] = Field(default_factory=list)
 
@@ -202,7 +233,10 @@ class CloseSessionResponse(BaseModel):
 
 
 async def create_initial_state(
-    message: str, session_id: str, wallet_id: str
+    message: str,
+    session_id: str,
+    wallet_id: str,
+    llm_model_id: str,
 ) -> dict[str, Any]:
     portfolio_analytics = await asyncio.to_thread(load_wallet_analytics, wallet_id)
     cached_compliance = await asyncio.to_thread(
@@ -215,6 +249,7 @@ async def create_initial_state(
         "user_id": session_id,
         "session_id": session_id,
         "wallet_id": wallet_id,
+        "llm_model_id": llm_model_id,
         # "portfolio_holdings": portfolio_holdings,
         "portfolio_analytics": portfolio_analytics,
         "analytics_schema": ANALYTICS_SCHEMA,
@@ -241,8 +276,16 @@ async def get_session_lock(session_id: str) -> asyncio.Lock:
 
 
 async def get_state(
-    session_id: str | None, message: str, wallet_id: str
+    session_id: str | None,
+    message: str,
+    wallet_id: str,
+    requested_model_id: str | None,
 ) -> tuple[str, dict[str, Any]]:
+    resolved_requested_model = (
+        resolve_llm_model_id(requested_model_id)
+        if requested_model_id is not None
+        else None
+    )
     if session_id:
         async with sessions_lock:
             existing_state = sessions.get(session_id)
@@ -257,11 +300,31 @@ async def get_state(
                         f"start or select a {wallet_id} session instead."
                     ),
                 )
+            existing_model_id = resolve_llm_model_id(
+                existing_state.get("llm_model_id") or None
+            )
+            if (
+                resolved_requested_model is not None
+                and resolved_requested_model != existing_model_id
+            ):
+                raise HTTPException(
+                    status_code=409,
+                    detail=(
+                        f"Session uses model {existing_model_id}; start a new "
+                        f"session to use {resolved_requested_model}."
+                    ),
+                )
+            existing_state["llm_model_id"] = existing_model_id
             existing_state["messages"] = existing_state.get("messages", []) + [HumanMessage(content=message)]
             return session_id, existing_state
 
     new_session_id = session_id or str(uuid.uuid4())
-    new_state = await create_initial_state(message, new_session_id, wallet_id)
+    new_state = await create_initial_state(
+        message,
+        new_session_id,
+        wallet_id,
+        resolved_requested_model or resolve_llm_model_id(None),
+    )
 
     async with sessions_lock:
         sessions[new_session_id] = new_state
@@ -280,6 +343,20 @@ async def run_agent(state: dict[str, Any]) -> dict[str, Any]:
 
         result = await workflow_app.ainvoke(state)
         return result if isinstance(result, dict) else state
+    except LLMGatewayError as exc:
+        logger.error(
+            "LLM gateway exhausted session=%s model=%s error=%s",
+            state.get("session_id", "-"),
+            state.get("llm_model_id", "-"),
+            type(exc).__name__,
+        )
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "The LLM service is temporarily unavailable after trying all "
+                "configured model fallbacks."
+            ),
+        ) from exc
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
@@ -306,7 +383,10 @@ async def persist_session_memory(session_id: str, state: dict[str, Any]) -> dict
     if not transcript:
         return {"status": "skipped", "reason": "No user/agent transcript was available."}
 
-    extractor = SpecializedMemoryExtractor(uid=session_id)
+    extractor = SpecializedMemoryExtractor(
+        uid=session_id,
+        llm_model_id=state.get("llm_model_id"),
+    )
     memory = await extractor.process_all_memories(session_id, transcript)
     return {"status": "saved", "data": memory}
 
@@ -329,6 +409,15 @@ def latest_images(state: dict[str, Any]) -> list[dict[str, str]]:
             images = message.additional_kwargs.get("images", [])
             return images if isinstance(images, list) else []
     return []
+
+
+def latest_resolved_model_id(state: dict[str, Any]) -> str:
+    for message in reversed(state.get("messages", [])):
+        if isinstance(message, AIMessage):
+            resolved_model = message.response_metadata.get("model")
+            if resolved_model:
+                return str(resolved_model)
+    return resolve_llm_model_id(state.get("llm_model_id") or None)
 
 
 def message_to_dict(message: BaseMessage) -> dict[str, Any]:
@@ -360,6 +449,7 @@ async def root() -> dict[str, Any]:
         "routes": {
             "health": "GET /health",
             "wallets": "GET /wallets",
+            "llm_models": "GET /llm/models",
             "wallet_analytics": "GET /wallets/{wallet_id}/analytics",
             "pretrade_securities": "GET /wallets/{wallet_id}/pre-trade/securities",
             "pretrade_simulation": "POST /wallets/{wallet_id}/pre-trade/simulations",
@@ -375,6 +465,11 @@ async def root() -> dict[str, Any]:
 @app.get("/health")
 async def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/llm/models")
+async def list_llm_models() -> dict[str, Any]:
+    return configured_model_catalog()
 
 
 @app.get("/wallets")
@@ -405,13 +500,20 @@ async def chat(request: ChatRequest) -> ChatResponse:
     session_id = request.session_id or str(uuid.uuid4())
     session_lock = await get_session_lock(session_id)
     async with session_lock:
-        session_id, state = await get_state(session_id, request.message, wallet_id)
+        session_id, state = await get_state(
+            session_id,
+            request.message,
+            wallet_id,
+            request.model_id,
+        )
         state = await run_agent(state)
         await save_state(session_id, state)
 
     return ChatResponse(
         session_id=session_id,
         wallet_id=wallet_id,
+        model_id=resolve_llm_model_id(state.get("llm_model_id") or None),
+        resolved_model_id=latest_resolved_model_id(state),
         response=latest_response(state),
         images=latest_images(state),
     )
@@ -436,6 +538,9 @@ async def list_sessions() -> dict[str, Any]:
                 {
                     "session_id": session_id,
                     "wallet_id": state.get("wallet_id", DEFAULT_WALLET_ID),
+                    "model_id": resolve_llm_model_id(
+                        state.get("llm_model_id") or None
+                    ),
                     "message_count": len(messages),
                     "last_user_message": str(last_user_message),
                     "last_response": last_response,

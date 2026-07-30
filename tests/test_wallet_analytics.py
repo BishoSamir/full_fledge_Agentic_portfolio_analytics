@@ -1,9 +1,9 @@
 import asyncio
 import os
 import unittest
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
-os.environ.setdefault("GROQ_API_KEY", "test-key")
+os.environ.setdefault("OPENROUTER_API_KEY", "test-key")
 
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
@@ -11,6 +11,10 @@ from langchain_core.messages import AIMessage
 
 import main
 from advanced_analytics.main import generate_wallet_outputs
+from workflow.llm_gateway import (
+    DEFAULT_MODEL_PRIORITY,
+    LLMGatewayUnavailableError,
+)
 from workflow.models import ComplianceReport
 
 
@@ -45,6 +49,7 @@ class WalletAnalyticsApiTests(unittest.TestCase):
         self.assertIn('id="walletTabs"', response.text)
         self.assertIn('id="analyticsTab"', response.text)
         self.assertIn('id="pretradeTab"', response.text)
+        self.assertIn('id="modelSelect"', response.text)
         self.assertEqual(self.client.get("/ui/app.js").status_code, 200)
         self.assertEqual(self.client.get("/ui/pretrade.js").status_code, 200)
         self.assertEqual(self.client.get("/ui/styles.css").status_code, 200)
@@ -57,11 +62,28 @@ class WalletAnalyticsApiTests(unittest.TestCase):
         routes = response.json()["routes"]
         self.assertNotIn("memory", routes)
         self.assertEqual(routes["wallets"], "GET /wallets")
+        self.assertEqual(routes["llm_models"], "GET /llm/models")
         self.assertEqual(routes["wallet_analytics"], "GET /wallets/{wallet_id}/analytics")
         self.assertEqual(routes["pretrade_securities"], "GET /wallets/{wallet_id}/pre-trade/securities")
         self.assertEqual(routes["pretrade_simulation"], "POST /wallets/{wallet_id}/pre-trade/simulations")
         self.assertEqual(routes["chat"], "POST /chat")
         self.assertEqual(self.client.post("/chat", json={"wallet_id": "MASR41"}).status_code, 422)
+
+    def test_llm_model_catalog_exposes_ordered_configured_allowlist(self):
+        response = self.client.get("/llm/models")
+
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertEqual(payload["default_model_id"], DEFAULT_MODEL_PRIORITY[0])
+        self.assertEqual(
+            [entry["id"] for entry in payload["models"]],
+            list(DEFAULT_MODEL_PRIORITY),
+        )
+        self.assertEqual(
+            [entry["priority"] for entry in payload["models"]],
+            [1, 2, 3, 4],
+        )
+        self.assertTrue(all(entry["label"] for entry in payload["models"]))
 
     def test_pretrade_endpoint_returns_before_after_risk_comparison(self):
         response = self.client.post(
@@ -122,6 +144,11 @@ class WalletAnalyticsApiTests(unittest.TestCase):
         session_id = created_body["session_id"]
         self.assertEqual(created_body["wallet_id"], "MASR41")
         self.assertEqual(created_body["response"], "MASR41 response")
+        self.assertEqual(created_body["model_id"], DEFAULT_MODEL_PRIORITY[0])
+        self.assertEqual(
+            created_body["resolved_model_id"],
+            DEFAULT_MODEL_PRIORITY[0],
+        )
 
         mixed_wallet = self.client.post(
             "/chat",
@@ -136,10 +163,18 @@ class WalletAnalyticsApiTests(unittest.TestCase):
         sessions = self.client.get("/sessions")
         self.assertEqual(sessions.status_code, 200)
         self.assertEqual(sessions.json()["sessions"][0]["wallet_id"], "MASR41")
+        self.assertEqual(
+            sessions.json()["sessions"][0]["model_id"],
+            DEFAULT_MODEL_PRIORITY[0],
+        )
 
         session = self.client.get(f"/sessions/{session_id}")
         self.assertEqual(session.status_code, 200)
         self.assertEqual(session.json()["state"]["wallet_id"], "MASR41")
+        self.assertEqual(
+            session.json()["state"]["llm_model_id"],
+            DEFAULT_MODEL_PRIORITY[0],
+        )
         self.assertEqual(len(session.json()["state"]["messages"]), 2)
 
         with patch.object(
@@ -152,6 +187,96 @@ class WalletAnalyticsApiTests(unittest.TestCase):
         self.assertEqual(closed.status_code, 200)
         self.assertEqual(closed.json()["status"], "closed")
         self.assertEqual(self.client.get(f"/sessions/{session_id}").status_code, 404)
+
+    def test_selected_model_is_fixed_per_session_and_resolved_model_is_reported(self):
+        preferred_model = "xiaomi/mimo-v2.5"
+        resolved_model = "tencent/hy3"
+
+        async def fake_agent(state):
+            state["messages"].append(
+                AIMessage(
+                    content="Fallback response",
+                    response_metadata={"model": resolved_model},
+                )
+            )
+            return state
+
+        with patch.object(main, "run_agent", side_effect=fake_agent):
+            created = self.client.post(
+                "/chat",
+                json={
+                    "message": "Use my selected model",
+                    "wallet_id": "MASR41",
+                    "model_id": preferred_model,
+                },
+            )
+
+        self.assertEqual(created.status_code, 200)
+        body = created.json()
+        self.assertEqual(body["model_id"], preferred_model)
+        self.assertEqual(body["resolved_model_id"], resolved_model)
+        session_id = body["session_id"]
+        self.assertEqual(main.sessions[session_id]["llm_model_id"], preferred_model)
+
+        with patch.object(main, "run_agent", side_effect=fake_agent):
+            continued = self.client.post(
+                "/chat",
+                json={
+                    "message": "Continue without repeating the model",
+                    "session_id": session_id,
+                    "wallet_id": "MASR41",
+                },
+            )
+        self.assertEqual(continued.status_code, 200)
+        self.assertEqual(continued.json()["model_id"], preferred_model)
+
+        changed = self.client.post(
+            "/chat",
+            json={
+                "message": "Change the model",
+                "session_id": session_id,
+                "wallet_id": "MASR41",
+                "model_id": "deepseek/deepseek-v4-pro",
+            },
+        )
+        self.assertEqual(changed.status_code, 409)
+
+    def test_unknown_model_is_rejected(self):
+        response = self.client.post(
+            "/chat",
+            json={
+                "message": "Use an unknown model",
+                "wallet_id": "MASR41",
+                "model_id": "unknown/not-configured",
+            },
+        )
+
+        self.assertEqual(response.status_code, 422)
+        self.assertIn("allowlist", response.json()["detail"])
+
+    def test_gateway_exhaustion_is_sanitized_as_503(self):
+        async def exercise():
+            with patch(
+                "workflow.graph.app.ainvoke",
+                new=AsyncMock(
+                    side_effect=LLMGatewayUnavailableError("private provider detail")
+                ),
+            ):
+                try:
+                    await main.run_agent(
+                        {
+                            "session_id": "test-session",
+                            "llm_model_id": DEFAULT_MODEL_PRIORITY[0],
+                        }
+                    )
+                except HTTPException as exc:
+                    return exc
+            return None
+
+        error = asyncio.run(exercise())
+        self.assertIsNotNone(error)
+        self.assertEqual(error.status_code, 503)
+        self.assertNotIn("private provider detail", error.detail)
 
     def test_wallet_analytics_preserves_metrics_and_serializes_nonfinite_values(self):
         response = self.client.get("/wallets/MASR41/analytics")
@@ -193,9 +318,9 @@ class WalletAnalyticsApiTests(unittest.TestCase):
 
     def test_session_cannot_mix_wallet_contexts(self):
         async def exercise():
-            session_id, state = await main.get_state(None, "hello", "MASR41")
+            session_id, state = await main.get_state(None, "hello", "MASR41", None)
             try:
-                await main.get_state(session_id, "hello again", "MASR54")
+                await main.get_state(session_id, "hello again", "MASR54", None)
             except HTTPException as exc:
                 return state, exc
             return state, None
@@ -223,6 +348,7 @@ class WalletAnalyticsApiTests(unittest.TestCase):
                     "Is this wallet compliant?",
                     "new-session",
                     "MASR41",
+                    DEFAULT_MODEL_PRIORITY[0],
                 )
 
         state = asyncio.run(exercise())

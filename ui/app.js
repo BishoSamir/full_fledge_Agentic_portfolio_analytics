@@ -5,6 +5,8 @@ const analyticsView = document.querySelector("#analyticsView");
 const pretradeView = document.querySelector("#pretradeView");
 const messageInput = document.querySelector("#messageInput");
 const sendButton = document.querySelector("#sendButton");
+const modelSelect = document.querySelector("#modelSelect");
+const modelHelp = document.querySelector("#modelHelp");
 const statusText = document.querySelector("#statusText");
 const viewTitle = document.querySelector("#viewTitle");
 const sessionIdEl = document.querySelector("#sessionId");
@@ -28,6 +30,7 @@ const WALLET_IDS = ["MASR41", "MASR54", "MASR73", "MISR50"];
 const DEFAULT_WALLET_ID = "MASR41";
 const CURRENT_WALLET_KEY = "portfolio-agent-active-wallet";
 const CURRENT_VIEW_KEY = "portfolio-agent-active-view";
+const CURRENT_MODEL_KEY = "portfolio-agent-preferred-model";
 const ACTIVE_ANALYTICS_SECTION_KEY = "portfolio-agent-active-analytics-section-v2";
 const SESSION_BY_WALLET_KEY = "portfolio-agent-session-by-wallet";
 const LEGACY_SESSION_KEY = "portfolio-agent-session-id";
@@ -63,6 +66,9 @@ let messages = sessionId
   ? messagesBySession[sessionId] || readStoredJson(LEGACY_MESSAGES_KEY, [])
   : [];
 let activeSessions = [];
+let modelCatalog = [];
+let defaultModelId = "";
+let selectedModelId = localStorage.getItem(CURRENT_MODEL_KEY) || "";
 let walletCatalog = WALLET_IDS.map((walletId) => ({ wallet_id: walletId, analytics_available: false }));
 let analyticsByWallet = {};
 let analyticsLoading = false;
@@ -109,11 +115,54 @@ function saveLocalState() {
   }
   localStorage.setItem(CURRENT_WALLET_KEY, activeWalletId);
   localStorage.setItem(CURRENT_VIEW_KEY, activeView);
+  if (selectedModelId) {
+    localStorage.setItem(CURRENT_MODEL_KEY, selectedModelId);
+  }
   localStorage.setItem(ACTIVE_ANALYTICS_SECTION_KEY, activeAnalyticsSectionId);
   localStorage.setItem(SESSION_BY_WALLET_KEY, JSON.stringify(sessionIdsByWallet));
   localStorage.setItem(SESSION_MESSAGES_KEY, JSON.stringify(messagesBySession));
   localStorage.setItem(LEGACY_MESSAGES_KEY, JSON.stringify(messages));
   localStorage.removeItem(LEGACY_SESSION_KEY);
+}
+
+function modelLabel(modelId) {
+  return modelCatalog.find((model) => model.id === modelId)?.label || modelId || "Unknown model";
+}
+
+function syncModelFromActiveSession() {
+  if (!sessionId) return;
+  const currentSession = activeSessions.find((session) => session.session_id === sessionId);
+  if (currentSession?.model_id) {
+    selectedModelId = currentSession.model_id;
+  }
+}
+
+function renderModelSelector() {
+  modelSelect.innerHTML = "";
+  if (!modelCatalog.length) {
+    const option = document.createElement("option");
+    option.textContent = "Models unavailable";
+    option.value = "";
+    modelSelect.appendChild(option);
+    modelSelect.disabled = true;
+    modelHelp.textContent = "The configured model catalog could not be loaded.";
+    return;
+  }
+
+  if (!modelCatalog.some((model) => model.id === selectedModelId)) {
+    selectedModelId = defaultModelId || modelCatalog[0].id;
+  }
+  for (const model of modelCatalog) {
+    const option = document.createElement("option");
+    option.value = model.id;
+    option.textContent = `${model.priority}. ${model.label}`;
+    modelSelect.appendChild(option);
+  }
+  modelSelect.value = selectedModelId;
+  modelSelect.disabled = busy || Boolean(sessionId);
+  modelHelp.textContent = sessionId
+    ? "Locked for this session; start a new chat to switch."
+    : "Preferred first; other configured models are automatic fallbacks.";
 }
 
 function currentSessionLabel() {
@@ -146,6 +195,7 @@ function messagesFromState(state) {
           role: "assistant",
           content: String(message.content || ""),
           images: message.additional_kwargs?.images || [],
+          modelId: message.response_metadata?.model || "",
         };
       }
       return null;
@@ -303,8 +353,9 @@ function renderMessageContent(text) {
 function renderChat() {
   sessionIdEl.textContent = currentSessionLabel();
   activeWalletLabel.textContent = activeWalletId;
+  renderModelSelector();
   closeSessionButton.disabled = !sessionId || busy;
-  sendButton.disabled = busy;
+  sendButton.disabled = busy || !selectedModelId;
   refreshSessionsButton.disabled = busy;
   newChatButton.disabled = busy;
   messagesEl.innerHTML = "";
@@ -324,6 +375,11 @@ function renderChat() {
       const bubble = document.createElement("div");
       bubble.className = "bubble";
       bubble.appendChild(renderMessageContent(message.content));
+      if (message.role === "assistant" && message.modelId) {
+        bubble.appendChild(
+          createElement("span", "model-badge", `Answered by ${modelLabel(message.modelId)}`),
+        );
+      }
       item.append(avatar, bubble);
       if (message.images?.length) {
         const imageList = document.createElement("div");
@@ -361,6 +417,7 @@ function renderSessionsList() {
     item.append(
       createElement("span", "session-name", `Conversation ${index + 1}`),
       createElement("span", "session-meta", session.last_user_message || `${session.message_count} messages`),
+      createElement("span", "session-model", modelLabel(session.model_id)),
     );
     sessionsListEl.appendChild(item);
   }
@@ -449,6 +506,28 @@ async function refreshWalletCatalog() {
   }
 }
 
+async function refreshModelCatalog() {
+  try {
+    const response = await fetch("/llm/models");
+    const payload = await readResponsePayload(response);
+    if (!response.ok) {
+      throw new Error(payload.detail || "Could not load configured models.");
+    }
+    modelCatalog = Array.isArray(payload.models) ? payload.models : [];
+    defaultModelId = payload.default_model_id || modelCatalog[0]?.id || "";
+    syncModelFromActiveSession();
+    renderModelSelector();
+    renderSessionsList();
+    saveLocalState();
+  } catch (error) {
+    modelCatalog = [];
+    defaultModelId = "";
+    selectedModelId = "";
+    renderModelSelector();
+    statusText.textContent = `Could not load LLM models: ${error.message}`;
+  }
+}
+
 async function refreshSessions() {
   try {
     const response = await fetch("/sessions");
@@ -462,6 +541,7 @@ async function refreshSessions() {
       messages = [];
       saveLocalState();
     }
+    syncModelFromActiveSession();
     renderChat();
     renderSessionsList();
   } catch (error) {
@@ -485,6 +565,7 @@ async function loadSession(nextSessionId) {
       throw new Error(`This session belongs to ${sessionWalletId}.`);
     }
     sessionId = payload.session_id;
+    selectedModelId = payload.state?.llm_model_id || selectedModelId || defaultModelId;
     messages = messagesFromState(payload.state || {});
     messagesBySession[sessionId] = messages;
     saveLocalState();
@@ -507,6 +588,7 @@ async function sendMessage(content) {
         message: content,
         session_id: sessionId || null,
         wallet_id: activeWalletId,
+        model_id: selectedModelId || null,
       }),
     });
     const payload = await readResponsePayload(response);
@@ -514,7 +596,13 @@ async function sendMessage(content) {
       throw new Error(payload.detail || "The server returned an error.");
     }
     sessionId = payload.session_id;
-    messages.push({ role: "assistant", content: payload.response, images: payload.images || [] });
+    selectedModelId = payload.model_id || selectedModelId;
+    messages.push({
+      role: "assistant",
+      content: payload.response,
+      images: payload.images || [],
+      modelId: payload.resolved_model_id || payload.model_id || "",
+    });
     messagesBySession[sessionId] = messages;
     saveLocalState();
     setBusy(false, "Memory will be saved when you close the session.");
@@ -560,6 +648,7 @@ function selectWallet(nextWalletId) {
   saveLocalState();
   activeWalletId = nextWalletId;
   sessionId = sessionIdsByWallet[activeWalletId] || "";
+  syncModelFromActiveSession();
   messages = sessionId ? messagesBySession[sessionId] || [] : [];
   statusText.textContent = `${activeWalletId} is now the active portfolio.`;
   analyticsByWallet[activeWalletId] = undefined;
@@ -1432,6 +1521,20 @@ messageInput.addEventListener("keydown", (event) => {
   }
 });
 
+modelSelect.addEventListener("change", () => {
+  if (sessionId || busy) {
+    renderModelSelector();
+    return;
+  }
+  const nextModelId = modelSelect.value;
+  if (modelCatalog.some((model) => model.id === nextModelId)) {
+    selectedModelId = nextModelId;
+    saveLocalState();
+    statusText.textContent = `${modelLabel(selectedModelId)} will be preferred for the new conversation.`;
+    renderModelSelector();
+  }
+});
+
 newChatButton.addEventListener("click", () => {
   if (busy) return;
   sessionId = "";
@@ -1477,5 +1580,6 @@ setView(activeView);
 renderWalletTabs();
 renderChat();
 renderSessionsList();
+refreshModelCatalog();
 refreshWalletCatalog();
 refreshSessions();

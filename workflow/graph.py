@@ -86,11 +86,6 @@ workflow.add_conditional_edges(
 workflow.add_edge("risk_manager", "coordinator")
 
 
-# Compile the graph
+# Compile the graph. Diagram rendering is intentionally not performed at import
+# time because workflow execution must not depend on the external Mermaid API.
 app = workflow.compile()
-# save app graph 
-
-png_data = app.get_graph().draw_mermaid_png()
-
-with open("workflow.png", "wb") as f:
-    f.write(png_data)

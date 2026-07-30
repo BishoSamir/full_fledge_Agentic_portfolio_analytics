@@ -157,6 +157,7 @@ class AgentState(TypedDict):
     user_id: str = Field(default="", description="Stable user identifier associated with memory retrieval.")
     session_id: str = Field(default="", description="Identifier for the current API conversation session.")
     wallet_id: str = Field(default="MASR41", description="Portfolio wallet identifier for the analytics in this state.")
+    llm_model_id: str = Field(default="", description="Configured OpenRouter model preferred for every LLM call in this session.")
     messages: Annotated[List[AnyMessage], add_messages]
     # portfolio_holdings: dict[str, Any] = Field(default={} , description="The portfolio holdings data.")
     portfolio_analytics : dict[str , Any] = Field(default={} , description="Current computed analytics values for the active wallet.")
