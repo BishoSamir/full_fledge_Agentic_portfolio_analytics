@@ -14,6 +14,8 @@ data/compliance_reviews.json
 *.txt
 *.md
 !requirements.txt
+!docs/current-system-architecture.md
 *.pdf
 *.pptx
 *.env
+presentation*

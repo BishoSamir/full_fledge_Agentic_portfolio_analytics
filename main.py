@@ -1,4 +1,5 @@
 import asyncio
+import uvicorn
 import json
 import logging
 import math
@@ -14,11 +15,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
 from pydantic import BaseModel, Field
+from workflow.utils import build_analytics_schema_summary
 
 from advanced_analytics.main import ALLOCATION_CONCENTRATION_PRESENTATION
 from memory.process_memory import SpecializedMemoryExtractor
 from pretrade_api import router as pretrade_router
 from workflow.compliance_store import load_compliance_review
+from workflow.graph import app as workflow_app
 from workflow.llm_gateway import (
     LLMGatewayError,
     LLMGatewayInvalidModelError,
@@ -27,7 +30,6 @@ from workflow.llm_gateway import (
     validate_model_id,
 )
 from workflow.models import ComplianceReport
-# we need to replace EGX with benchmark 
 
 
 logger = logging.getLogger(__name__)
@@ -41,8 +43,6 @@ def load_json_file(path: Path) -> dict[str, Any]:
 def load_or_create_analytics_schema() -> dict[str, Any]:
     if ANALYTICS_SCHEMA_PATH.exists():
         return load_json_file(ANALYTICS_SCHEMA_PATH)
-
-    from workflow.utils import build_analytics_schema_summary
 
     portfolio_analytics = load_json_file(ANALYTICS_PATH)
     analytics_schema = build_analytics_schema_summary(portfolio_analytics)
@@ -339,8 +339,6 @@ async def save_state(session_id: str, state: dict[str, Any]) -> None:
 
 async def run_agent(state: dict[str, Any]) -> dict[str, Any]:
     try:
-        from workflow.graph import app as workflow_app
-
         result = await workflow_app.ainvoke(state)
         return result if isinstance(result, dict) else state
     except LLMGatewayError as exc:
@@ -600,6 +598,4 @@ app.mount("/ui", StaticFiles(directory=UI_DIR, html=True), name="ui")
 
 
 if __name__ == "__main__":
-    import uvicorn
-
     uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)

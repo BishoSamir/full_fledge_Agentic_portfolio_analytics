@@ -1,8 +1,6 @@
 import hashlib
 import json
 import math
-import os
-import tempfile
 import threading
 from datetime import date, datetime, time, timezone
 from pathlib import Path
@@ -75,26 +73,14 @@ def _read_store_unlocked(path: Path) -> dict[str, Any]:
 
 def _write_store_unlocked(path: Path, stored: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    descriptor, temporary_name = tempfile.mkstemp(
-        prefix=f".{path.stem}-",
-        suffix=".tmp",
-        dir=path.parent,
-    )
-    temporary_path = Path(temporary_name)
-    try:
-        with os.fdopen(descriptor, "w", encoding="utf-8") as file:
-            json.dump(
-                stored,
-                file,
-                ensure_ascii=False,
-                indent=2,
-                allow_nan=False,
-            )
-            file.flush()
-            os.fsync(file.fileno())
-        os.replace(temporary_path, path)
-    finally:
-        temporary_path.unlink(missing_ok=True)
+    with path.open("w", encoding="utf-8") as file:
+        json.dump(
+            stored,
+            file,
+            ensure_ascii=False,
+            indent=2,
+            allow_nan=False,
+        )
 
 
 def load_compliance_review(
@@ -122,7 +108,7 @@ def load_compliance_review(
 
     with _STORE_LOCK:
         stored = _read_store_unlocked(resolved_path)
-
+    # it never check if the source of the IPS already changed, so it will be safe if it changed to remove the enitre cached data but it is rare 
     shared_policy = stored["shared_policy"]
     source_policy = shared_policy.get("source_policy")
     extracted_policies = shared_policy.get("extracted_policies")

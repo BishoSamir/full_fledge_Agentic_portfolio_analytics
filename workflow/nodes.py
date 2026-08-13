@@ -17,9 +17,7 @@ supervisor_llm = LLMGateway(tools=supervisor_tools)
 analytics_router_llm = LLMGateway()
 risk_manager_llm = LLMGateway()
 policy_extractor_auditor_llm = LLMGateway()
-'''
-Note from 30/7/2026 : we still need to make the IPS work and populate it is specific folder and any other request when initiated could read from the folder and use it directly without doing the same workflow again. 
-'''
+
 def _extract_ai_message(message):
     additional_kwargs = {}
     reasoning = message.additional_kwargs.get("reasoning_content")
