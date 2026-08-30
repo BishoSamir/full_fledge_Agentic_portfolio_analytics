@@ -1,8 +1,7 @@
-"""FastAPI integration and source adapters for the isolated pre-trade simulator."""
+"""FastAPI endpoints and file loaders for the pre-trade simulator."""
 
 from __future__ import annotations
 
-import asyncio
 import json
 from pathlib import Path
 from typing import Any
@@ -11,7 +10,6 @@ import pandas as pd
 from fastapi import APIRouter, HTTPException
 
 from pretrade_simulator import (
-    DEFAULT_MANDATE,
     PreTradeRequest,
     PreTradeSimulationError,
     normalize_snapshot,
@@ -21,237 +19,248 @@ from pretrade_simulator import (
 
 
 BASE_DIR = Path(__file__).resolve().parent
-ADVANCED_ANALYTICS_DIR = BASE_DIR / "advanced_analytics"
-PORTFOLIO_ROOT = ADVANCED_ANALYTICS_DIR
-BENCHMARK_WEIGHTS_PATH = ADVANCED_ANALYTICS_DIR / "EGX_Index" / "EGX30.csv"
-BENCHMARK_HISTORY_PATH = ADVANCED_ANALYTICS_DIR / "EGX_Index" / "EGX 30 Historical Data_sample.csv"
-OHLCV_DIR = ADVANCED_ANALYTICS_DIR / "EGX_Historical_Data"
-MANDATES_PATH = BASE_DIR / "data" / "pretrade_mandates.json"
-SECURITY_METADATA_PATH = BASE_DIR / "data" / "security_master.json"
+ANALYTICS_DIR = BASE_DIR / "advanced_analytics"
+HISTORICAL_DATA_DIR = ANALYTICS_DIR / "EGX_Historical_Data"
+SECURITY_MASTER_PATH = HISTORICAL_DATA_DIR / "egx100_security_master.json"
+BENCHMARK_WEIGHTS_PATH = ANALYTICS_DIR / "EGX_Index" / "EGX30.csv"
 WALLET_IDS = ("MASR41", "MASR54", "MASR73", "MISR50")
 
 router = APIRouter(tags=["pre-trade"])
 
 
+def _text(value: Any) -> str:
+    """Return a trimmed string, treating pandas missing values as empty text."""
+    if pd.isna(value):
+        return ""
+    return str(value).strip()
+
+
+def _portfolio_path(wallet_id: str) -> Path:
+    """Build the expected portfolio CSV path for a wallet identifier."""
+    return ANALYTICS_DIR / wallet_id / "portfolio_data.csv"
+
+
 def _read_portfolio(wallet_id: str) -> pd.DataFrame:
-    path = PORTFOLIO_ROOT / wallet_id / "portfolio_data.csv"
+    """Load one wallet's portfolio CSV or fail with a simulation-friendly error."""
+    path = _portfolio_path(wallet_id)
     if not path.is_file():
         raise PreTradeSimulationError(f"Portfolio input is unavailable for {wallet_id}.")
     return pd.read_csv(path)
 
 
-def _metadata_overrides() -> dict[str, dict[str, str]]:
-    if not SECURITY_METADATA_PATH.is_file():
-        return {}
-    with SECURITY_METADATA_PATH.open("r", encoding="utf-8") as source:
-        payload = json.load(source)
-    records = payload.get("securities", payload) if isinstance(payload, dict) else payload
-    if not isinstance(records, list):
-        return {}
-    return {
-        str(record.get("ISIN_code", "")).upper(): {
-            "reuters_code": str(record.get("reuters_code", "")),
-            "security_name": str(record.get("security_name", "")),
-            "sector": str(record.get("sector", "Unclassified")),
-            "issuer": str(record.get("issuer", record.get("ISIN_code", ""))),
-        }
-        for record in records
-        if isinstance(record, dict) and record.get("ISIN_code")
-    }
+def _read_egx30_reference() -> pd.DataFrame:
+    """Load the EGX30 ISIN, ticker, name, and optional weight reference table."""
+    if not BENCHMARK_WEIGHTS_PATH.is_file():
+        raise PreTradeSimulationError("The EGX30 security reference is unavailable.")
+
+    reference = pd.read_csv(BENCHMARK_WEIGHTS_PATH)
+    if len(reference.columns) < 3:
+        raise PreTradeSimulationError("The EGX30 security reference has an unexpected schema.")
+    return reference
+
+
+def _historical_files() -> list[Path]:
+    """Return the historical CSV files that define which securities are tradeable."""
+    if not HISTORICAL_DATA_DIR.is_dir():
+        raise PreTradeSimulationError("The EGX historical data directory is unavailable.")
+
+    files = sorted(HISTORICAL_DATA_DIR.glob("*.csv"))
+    if not files:
+        raise PreTradeSimulationError("The EGX historical data directory contains no CSV files.")
+    return files
+
+
+def _read_security_master() -> pd.DataFrame:
+    """Load and validate the versioned EGX100 security source of truth."""
+    if not SECURITY_MASTER_PATH.is_file():
+        raise PreTradeSimulationError("The EGX100 security master is unavailable.")
+
+    try:
+        with SECURITY_MASTER_PATH.open(encoding="utf-8") as source:
+            payload = json.load(source)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise PreTradeSimulationError("The EGX100 security master is invalid.") from exc
+
+    securities = payload.get("securities") if isinstance(payload, dict) else None
+    if not isinstance(securities, list) or not securities:
+        raise PreTradeSimulationError("The EGX100 security master contains no securities.")
+
+    master = pd.DataFrame(securities)
+    required = {"isin", "reuters_code", "security_name", "sector"}
+    missing = sorted(required - set(master.columns))
+    if missing:
+        raise PreTradeSimulationError(
+            f"The EGX100 security master is missing fields: {', '.join(missing)}."
+        )
+
+    for column in required:
+        master[column] = master[column].map(_text)
+    master["isin"] = master["isin"].str.upper()
+    master["reuters_code"] = master["reuters_code"].str.upper()
+    if (master["isin"] == "").any() or (master["reuters_code"] == "").any():
+        raise PreTradeSimulationError("The EGX100 security master contains blank ISIN or Reuters codes.")
+    if master["isin"].duplicated().any() or master["reuters_code"].duplicated().any():
+        raise PreTradeSimulationError("The EGX100 security master contains duplicate ISIN or Reuters codes.")
+    return master
 
 
 def _load_security_master() -> pd.DataFrame:
-    if not BENCHMARK_WEIGHTS_PATH.is_file():
-        raise PreTradeSimulationError("The EGX30 security reference is unavailable.")
-    source = pd.read_csv(BENCHMARK_WEIGHTS_PATH)
-    if len(source.columns) < 3:
-        raise PreTradeSimulationError("The EGX30 security reference has an unexpected schema.")
-    isin_column, reuters_column, name_column = source.columns[:3]
-    overrides = _metadata_overrides()
-    records = []
-    for row in source.to_dict(orient="records"):
-        isin = str(row.get(isin_column, "")).strip().upper()
-        if not isin:
-            continue
-        override = overrides.get(isin, {})
-        records.append(
-            {
-                "ISIN_code": isin,
-                "reuters_code": override.get("reuters_code") or str(row.get(reuters_column, "")).strip(),
-                "security_name": override.get("security_name") or str(row.get(name_column, "")).strip(),
-                "sector": override.get("sector") or "Unclassified",
-                "issuer": override.get("issuer") or isin,
-            }
-        )
-    return pd.DataFrame(records)
+    """Return the official EGX100 master and flag securities with local prices.
+
+    The JSON supplies every identifier and label. Historical price files only
+    decide whether a constituent can be traded in the local simulator.
+    """
+    source = _read_security_master()
+    historical_tickers = {path.stem.strip().upper() for path in _historical_files()}
+    master = source.rename(columns={"isin": "ISIN_code"}).copy()
+    master["code"] = master["reuters_code"].str.removesuffix(".CA")
+    master["issuer"] = master["security_name"]
+    master["has_historical_price"] = master["reuters_code"].isin(historical_tickers)
+    return master[
+        [
+            "ISIN_code",
+            "code",
+            "reuters_code",
+            "security_name",
+            "sector",
+            "issuer",
+            "has_historical_price",
+        ]
+    ]
 
 
 def _load_benchmark_weights() -> dict[str, float]:
-    source = pd.read_csv(BENCHMARK_WEIGHTS_PATH)
-    if len(source.columns) < 4:
-        return {}
-    isin_column = source.columns[0]
-    weight_column = source.columns[3]
+    """Map EGX30 ISINs to validated decimal benchmark weights."""
+    reference = _read_egx30_reference()
+    if len(reference.columns) < 4:
+        raise PreTradeSimulationError("The EGX30 security reference does not contain weights.")
+
+    isin_column = reference.columns[0]
+    weight_column = reference.columns[3]
     weights = {}
-    for row in source.to_dict(orient="records"):
-        try:
-            weights[str(row[isin_column]).strip().upper()] = float(row[weight_column]) / 100
-        except (TypeError, ValueError):
-            continue
-    return weights
+    for row in reference.to_dict(orient="records"):
+        isin = _text(row[isin_column]).upper()
+        weight = pd.to_numeric(row[weight_column], errors="coerce")
+        if not isin or pd.isna(weight) or not 0 <= float(weight) <= 100:
+            raise PreTradeSimulationError("The EGX30 security reference contains an invalid weight.")
+        if isin in weights:
+            raise PreTradeSimulationError("The EGX30 security reference contains a duplicate ISIN.")
+        weights[isin] = float(weight) / 100
+
+    total_weight = sum(weights.values())
+    if not weights or not 0.99 <= total_weight <= 1.01:
+        raise PreTradeSimulationError(
+            f"The EGX30 benchmark weights sum to {total_weight:.2%}, not approximately 100%."
+        )
+    return {isin: weight / total_weight for isin, weight in weights.items()}
 
 
-def _load_security_ohlcv(master: pd.DataFrame, portfolio: pd.DataFrame) -> pd.DataFrame:
-    ticker_to_isin = {
-        str(row.reuters_code).strip().upper(): str(row.ISIN_code).strip().upper()
-        for row in master.itertuples(index=False)
-        if str(row.reuters_code).strip()
-    }
-    series_by_isin: dict[str, pd.Series] = {}
-    for path in OHLCV_DIR.glob("*.csv"):
-        ticker = path.stem.upper()
-        isin = ticker_to_isin.get(ticker)
+def _read_price_history(path: Path) -> pd.DataFrame | None:
+    """Read one historical CSV and return its raw table."""
+    try:
+        return pd.read_csv(path)
+    except (OSError, pd.errors.ParserError):
+        return None
+
+
+def _load_security_prices(master: pd.DataFrame) -> pd.DataFrame:
+    """Create a dated close-price table for the tradeable securities."""
+    ticker_to_isin = dict(zip(master["reuters_code"].str.upper(), master["ISIN_code"].str.upper()))
+    histories: dict[str, pd.Series] = {}
+
+    for path in _historical_files():
+        isin = ticker_to_isin.get(path.stem.upper())
         if not isin:
             continue
-        try:
-            source = pd.read_csv(path)
-            if len(source) and not str(source.iloc[0, 0]).strip():
-                source = pd.read_csv(path, skiprows=[1])
-            date_column = next((column for column in source.columns if str(column).strip().lower() == "date"), None)
-            close_column = next((column for column in source.columns if str(column).strip().lower() == "close"), None)
-            if not date_column or not close_column:
-                continue
-            dates = pd.to_datetime(source[date_column], errors="coerce")
-            closes = pd.to_numeric(source[close_column], errors="coerce")
-            history = pd.Series(closes.to_numpy(), index=dates, name=isin).dropna()
-            history = history[~history.index.duplicated(keep="last")]
-            if not history.empty:
-                series_by_isin[isin] = history
-        except (OSError, pd.errors.ParserError):
+        source = _read_price_history(path)
+        if source is None:
             continue
-    # Portfolio snapshots provide a valid fallback history for an existing
-    # holding whose Reuters OHLCV file has not yet been delivered.
-    history = portfolio.copy()
-    if {"ISIN_code", "date", "market_price"}.issubset(history.columns):
-        history["ISIN_code"] = history["ISIN_code"].astype(str).str.strip().str.upper()
-        history["date"] = pd.to_datetime(history["date"], errors="coerce")
-        history["market_price"] = pd.to_numeric(history["market_price"], errors="coerce")
-        for isin, group in history.dropna(subset=["date", "market_price"]).groupby("ISIN_code"):
-            fallback = pd.Series(group["market_price"].to_numpy(), index=group["date"], name=isin)
-            existing = series_by_isin.get(isin)
-            series_by_isin[isin] = fallback if existing is None else existing.combine_first(fallback)
-    if not series_by_isin:
-        raise PreTradeSimulationError("No security OHLCV or portfolio price history is available.")
-    market = pd.concat(series_by_isin.values(), axis=1).sort_index()
-    return market.loc[:, ~market.columns.duplicated()]
 
+        columns = {str(column).strip().lower(): column for column in source.columns}
+        if "date" not in columns or "close" not in columns:
+            continue
 
-def _load_benchmark_history() -> pd.Series:
-    if not BENCHMARK_HISTORY_PATH.is_file():
-        raise PreTradeSimulationError("The EGX30 benchmark history is unavailable.")
-    source = pd.read_csv(BENCHMARK_HISTORY_PATH)
-    if len(source.columns) < 2:
-        raise PreTradeSimulationError("The EGX30 benchmark history has an unexpected schema.")
-    date_column = source.columns[0]
-    price_column = source.columns[1]
-    dates = pd.to_datetime(source[date_column], format="%m/%d/%Y", errors="coerce")
-    prices = pd.to_numeric(source[price_column].astype(str).str.replace(",", "", regex=False), errors="coerce")
-    result = pd.Series(prices.to_numpy(), index=dates, name="benchmark").dropna().sort_index()
-    return result[~result.index.duplicated(keep="last")]
+        dates = pd.to_datetime(source[columns["date"]], errors="coerce")
+        close_text = source[columns["close"]].astype(str).str.replace(",", "", regex=False)
+        closes = pd.to_numeric(close_text, errors="coerce")
+        valid = dates.notna() & closes.notna() & (closes > 0)
+        history = pd.Series(
+            closes.loc[valid].to_numpy(),
+            index=dates.loc[valid],
+            name=isin,
+        ).sort_index()
+        history = history[~history.index.duplicated(keep="last")]
+        if not history.empty:
+            histories[isin] = history
 
+    if not histories:
+        raise PreTradeSimulationError("No security price history is available.")
 
-def _load_mandate(wallet_id: str) -> dict[str, Any]:
-    if not MANDATES_PATH.is_file():
-        return {**DEFAULT_MANDATE, "id": f"{wallet_id}-default-pretrade-mandate"}
-    with MANDATES_PATH.open("r", encoding="utf-8") as source:
-        payload = json.load(source)
-    if not isinstance(payload, dict):
-        raise PreTradeSimulationError("Pre-trade mandate configuration must be a JSON object.")
-    by_wallet = payload.get("wallets", payload)
-    mandate = by_wallet.get(wallet_id) or by_wallet.get("default")
-    if not isinstance(mandate, dict):
-        raise PreTradeSimulationError(f"No pre-trade mandate is configured for {wallet_id}.")
-    return {**DEFAULT_MANDATE, **mandate}
+    prices = pd.concat(histories.values(), axis=1).sort_index()
+    return prices.loc[:, ~prices.columns.duplicated()]
 
 
 def run_simulation(wallet_id: str, request: PreTradeRequest) -> dict[str, Any]:
+    """Load every input for a wallet, run the simulator, and attach the wallet ID."""
     portfolio = _read_portfolio(wallet_id)
     master = _load_security_master()
-    market_prices = _load_security_ohlcv(master, portfolio)
     result = simulate_pretrade(
         request=request,
         portfolio=portfolio,
-        market_prices=market_prices,
-        benchmark_prices=_load_benchmark_history(),
+        market_prices=_load_security_prices(master),
         security_master=master,
         benchmark_weights=_load_benchmark_weights(),
-        mandate=_load_mandate(wallet_id),
     )
     result["wallet_id"] = wallet_id
     return result
 
 
-def _list_tradeable_securities(wallet_id: str) -> dict[str, Any]:
-    master = _load_security_master()
-    current_by_isin: dict[str, dict[str, Any]] = {}
-    as_of_date = None
-    portfolio_snapshot = None
-    portfolio_path = PORTFOLIO_ROOT / wallet_id / "portfolio_data.csv"
-    if portfolio_path.is_file():
-        snapshot, as_of = normalize_snapshot(pd.read_csv(portfolio_path), None)
-        as_of_date = as_of.date().isoformat()
-        portfolio_snapshot = summarize_current_snapshot(snapshot)
-        current_by_isin = {
-            str(row["ISIN_code"]): {
-                "quantity": float(row["quantity/faceValue"]),
-                "market_value": float(row["market_value"]),
-                "weight_pct": float(row["percentage_to_net_asset"]) * 100,
-                "security_name": str(row["name_of_the_instrument"]),
-            }
-            for row in snapshot.to_dict(orient="records")
-        }
-        master_isins = set(master["ISIN_code"])
-        missing_current_securities = [
-            {
-                "ISIN_code": isin,
-                "reuters_code": isin,
-                "security_name": current["security_name"],
-                "sector": "Unclassified",
-                "issuer": isin,
-            }
-            for isin, current in current_by_isin.items()
-            if isin not in master_isins
-        ]
-        if missing_current_securities:
-            master = pd.concat(
-                [master, pd.DataFrame(missing_current_securities)],
-                ignore_index=True,
-            )
+def _current_portfolio(wallet_id: str) -> tuple[dict[str, dict[str, Any]], str | None, dict[str, Any] | None]:
+    """Return current holdings, snapshot date, and totals for the picker endpoint.
 
+    A missing portfolio produces empty values because the picker can still show
+    the market universe; malformed existing data is allowed to fail normally.
+    """
+    path = _portfolio_path(wallet_id)
+    if not path.is_file():
+        return {}, None, None
+
+    snapshot, as_of = normalize_snapshot(pd.read_csv(path), None)
+    holdings = {}
+    for row in snapshot.to_dict(orient="records"):
+        holdings[row["ISIN_code"]] = {
+            "quantity": float(row["quantity/faceValue"]),
+            "market_value": float(row["market_value"]),
+            "weight_pct": float(row["percentage_to_net_asset"]) * 100,
+        }
+    return holdings, as_of.date().isoformat(), summarize_current_snapshot(snapshot)
+
+
+def _list_tradeable_securities(wallet_id: str) -> dict[str, Any]:
+    """Build the security-picker payload and annotate securities already held."""
+    holdings, as_of_date, portfolio_snapshot = _current_portfolio(wallet_id)
     securities = []
-    for row in master.to_dict(orient="records"):
-        isin = str(row["ISIN_code"])
-        current = current_by_isin.get(isin)
+
+    master = _load_security_master()
+    tradeable = master.loc[master["has_historical_price"]]
+    for row in tradeable.to_dict(orient="records"):
+        current = holdings.get(row["ISIN_code"], {})
         securities.append(
             {
-                "isin": isin,
-                "reuters_code": str(row["reuters_code"]),
-                "security_name": str(row["security_name"]),
-                "sector": str(row["sector"]),
-                "issuer": str(row["issuer"]),
-                "currently_held": current is not None and current["quantity"] > 0,
-                "current_quantity": current["quantity"] if current else 0.0,
-                "current_market_value": current["market_value"] if current else 0.0,
-                "current_weight_pct": current["weight_pct"] if current else 0.0,
+                "isin": row["ISIN_code"],
+                "code": row["code"],
+                "reuters_code": row["reuters_code"],
+                "security_name": row["security_name"],
+                "sector": row["sector"],
+                "issuer": row["issuer"],
+                "currently_held": current.get("quantity", 0) > 0,
+                "current_quantity": current.get("quantity", 0.0),
+                "current_market_value": current.get("market_value", 0.0),
+                "current_weight_pct": current.get("weight_pct", 0.0),
             }
         )
-    securities.sort(
-        key=lambda item: (
-            not item["currently_held"],
-            item["security_name"].casefold(),
-            item["isin"],
-        )
-    )
+
+    securities.sort(key=lambda security: (not security["currently_held"], security["code"]))
     return {
         "wallet_id": wallet_id,
         "as_of_date": as_of_date,
@@ -260,13 +269,20 @@ def _list_tradeable_securities(wallet_id: str) -> dict[str, Any]:
     }
 
 
+def _validate_wallet(wallet_id: str) -> str:
+    """Normalize a wallet ID to uppercase or raise an HTTP 404 for unknown IDs."""
+    wallet_id = wallet_id.upper()
+    if wallet_id not in WALLET_IDS:
+        raise HTTPException(status_code=404, detail=f"Unknown wallet: {wallet_id}")
+    return wallet_id
+
+
 @router.get("/wallets/{wallet_id}/pre-trade/securities")
-async def list_pretrade_securities(wallet_id: str) -> dict[str, Any]:
-    resolved_wallet = wallet_id.upper()
-    if resolved_wallet not in WALLET_IDS:
-        raise HTTPException(status_code=404, detail=f"Unknown wallet: {resolved_wallet}")
+def list_pretrade_securities(wallet_id: str) -> dict[str, Any]:
+    """Serve the tradeable-security picker and map local-data failures to HTTP errors."""
+    wallet_id = _validate_wallet(wallet_id)
     try:
-        return await asyncio.to_thread(_list_tradeable_securities, resolved_wallet)
+        return _list_tradeable_securities(wallet_id)
     except PreTradeSimulationError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except (OSError, ValueError, pd.errors.ParserError) as exc:
@@ -274,12 +290,11 @@ async def list_pretrade_securities(wallet_id: str) -> dict[str, Any]:
 
 
 @router.post("/wallets/{wallet_id}/pre-trade/simulations")
-async def create_pretrade_simulation(wallet_id: str, request: PreTradeRequest) -> dict[str, Any]:
-    resolved_wallet = wallet_id.upper()
-    if resolved_wallet not in WALLET_IDS:
-        raise HTTPException(status_code=404, detail=f"Unknown wallet: {resolved_wallet}")
+def create_pretrade_simulation(wallet_id: str, request: PreTradeRequest) -> dict[str, Any]:
+    """Simulate a validated trade basket without placing or persisting any order."""
+    wallet_id = _validate_wallet(wallet_id)
     try:
-        return await asyncio.to_thread(run_simulation, resolved_wallet, request)
+        return run_simulation(wallet_id, request)
     except PreTradeSimulationError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except (OSError, ValueError, pd.errors.ParserError) as exc:

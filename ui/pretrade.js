@@ -6,23 +6,31 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
   formatPercent,
   readResponsePayload,
 }) {
-  const state = {
-    walletId: "MASR41",
-    legs: [{ security: "", side: "BUY", quantity: "", estimated_execution_price: "" }],
-    result: null,
-    error: "",
-    busy: false,
-    showAllHoldings: false,
-    securityOptions: [],
-    optionsWalletId: "",
-    optionsLoading: true,
-    optionsError: "",
-    currentPortfolio: null,
-    currentAsOfDate: "",
-  };
+  const state = initialState("MASR41");
+
+  function box(tag, className, ...children) {
+    const element = document.createElement(tag);
+    element.className = className;
+    element.append(...children);
+    return element;
+  }
 
   function newLeg() {
     return { security: "", side: "BUY", quantity: "", estimated_execution_price: "" };
+  }
+
+  function initialState(walletId) {
+    return {
+      walletId, legs: [newLeg()], result: null, error: "", busy: false,
+      showAllHoldings: false, securityOptions: [], optionsWalletId: "",
+      optionsLoading: true, optionsError: "", currentPortfolio: null, currentAsOfDate: "",
+    };
+  }
+
+  function securityCode(security) {
+    const known = state.securityOptions.find((option) => option.isin === security?.isin);
+    const identifier = security?.code || known?.code || security?.reuters_code || security?.isin || security;
+    return String(identifier || "").toUpperCase().replace(/\.CA$/, "");
   }
 
   function invalidateSimulation() {
@@ -43,11 +51,6 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     return formatNumber(Number(value));
   }
 
-  function statusCell(status) {
-    const normalized = status || "INFORMATION";
-    return { text: normalized.replace(/_/g, " "), className: `pretrade-status ${normalized.toLowerCase()}` };
-  }
-
   function deltaCell(value, direction = "neutral", unit = "number") {
     if (value === null || value === undefined || !Number.isFinite(Number(value))) {
       return { text: "Not available", className: "pretrade-delta neutral" };
@@ -63,13 +66,12 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
   }
 
   function heading(title, description) {
-    const section = document.createElement("section");
-    section.className = "pretrade-section";
-    const header = document.createElement("div");
-    header.className = "section-heading";
-    header.append(createElement("h4", "", title), createElement("p", "", description));
-    section.appendChild(header);
-    return section;
+    return box("section", "pretrade-section", box(
+      "div",
+      "section-heading",
+      createElement("h4", "", title),
+      createElement("p", "", description),
+    ));
   }
 
   function inputForLeg(index, field, type, placeholder, options = {}) {
@@ -79,11 +81,7 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     input.dataset.field = field;
     if (type === "select") {
       ["BUY", "SELL"].forEach((side) => {
-        const option = document.createElement("option");
-        option.value = side;
-        option.textContent = side;
-        option.selected = state.legs[index][field] === side;
-        input.appendChild(option);
+        input.add(new Option(side, side, false, state.legs[index][field] === side));
       });
     } else {
       input.type = type;
@@ -110,15 +108,12 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     select.dataset.field = "security";
     select.setAttribute("aria-label", "Security");
 
-    const placeholder = document.createElement("option");
-    placeholder.value = "";
-    placeholder.textContent = state.optionsLoading
+    const placeholderText = state.optionsLoading
       ? "Loading available securities..."
       : state.optionsError
         ? "Security list unavailable"
         : "Choose a held or new security";
-    placeholder.selected = !state.legs[index].security;
-    select.appendChild(placeholder);
+    select.add(new Option(placeholderText, "", false, !state.legs[index].security));
 
     [
       ["Current holdings", state.securityOptions.filter((option) => option.currentlyHeld)],
@@ -128,11 +123,12 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
       const group = document.createElement("optgroup");
       group.label = label;
       options.forEach((security) => {
-        const option = document.createElement("option");
-        option.value = security.value;
-        option.textContent = security.label;
-        option.selected = state.legs[index].security === security.value;
-        group.appendChild(option);
+        group.appendChild(new Option(
+          security.code,
+          security.code,
+          false,
+          state.legs[index].security === security.code,
+        ));
       });
       select.appendChild(group);
     });
@@ -154,37 +150,26 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     section.classList.add("pretrade-builder");
     const heldCount = state.securityOptions.filter((option) => option.currentlyHeld).length;
     const availableCount = state.securityOptions.length - heldCount;
-    const universeStatus = createElement(
+    section.appendChild(createElement(
       "div",
       `pretrade-universe-status${state.optionsError ? " error" : ""}`,
       state.optionsLoading
         ? "Loading the current portfolio and security universe..."
         : state.optionsError
           ? state.optionsError
-          : `${heldCount} current holdings / ${availableCount} securities available to add`,
-    );
-    section.appendChild(universeStatus);
-    const form = document.createElement("form");
-    form.className = "pretrade-form";
-    const grid = document.createElement("div");
-    grid.className = "pretrade-leg-grid";
-    const columnLabels = document.createElement("div");
-    columnLabels.className = "pretrade-field-labels";
-    ["Security", "Side", "Quantity", "Execution price", ""].forEach((label) => {
-      columnLabels.appendChild(createElement("span", "", label));
-    });
-    grid.appendChild(columnLabels);
+          : `${state.securityOptions.length} EGX codes from historical data / ${heldCount} currently held / ${availableCount} available to add`,
+    ));
+    const columnLabels = ["Security", "Side", "Quantity", "Execution price", ""]
+      .map((label) => createElement("span", "", label));
+    const grid = box("div", "pretrade-leg-grid", box("div", "pretrade-field-labels", ...columnLabels));
     state.legs.forEach((leg, index) => {
-      const row = document.createElement("div");
-      row.className = "pretrade-leg";
       const security = securitySelectForLeg(index);
       const side = inputForLeg(index, "side", "select", "");
-      side.setAttribute("aria-label", "Side");
       const quantity = inputForLeg(index, "quantity", "number", "Quantity", { min: 0, step: 1 });
-      quantity.setAttribute("aria-label", "Quantity");
       const price = inputForLeg(index, "estimated_execution_price", "number", "Estimated price (optional)", { min: 0, step: "any" });
-      price.setAttribute("aria-label", "Estimated execution price");
-      row.append(security, side, quantity, price);
+      side.ariaLabel = "Side";
+      quantity.ariaLabel = "Quantity";
+      price.ariaLabel = "Estimated execution price";
       const remove = createElement("button", "pretrade-remove", "Remove");
       remove.type = "button";
       remove.disabled = state.legs.length === 1;
@@ -193,12 +178,8 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
         invalidateSimulation();
         render();
       });
-      row.appendChild(remove);
-      grid.appendChild(row);
+      grid.appendChild(box("div", "pretrade-leg", security, side, quantity, price, remove));
     });
-    form.appendChild(grid);
-    const actions = document.createElement("div");
-    actions.className = "pretrade-actions";
     const add = createElement("button", "secondary-button pretrade-add", "Add trade leg");
     add.type = "button";
     add.disabled = state.busy;
@@ -210,55 +191,28 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     const submit = createElement("button", "pretrade-submit", state.busy ? "Simulating..." : "Run simulation");
     submit.type = "submit";
     submit.disabled = state.busy;
-    actions.append(add, submit);
-    form.appendChild(actions);
+    const form = box("form", "pretrade-form", grid, box("div", "pretrade-actions", add, submit));
     form.addEventListener("submit", runSimulation);
     section.appendChild(form);
     return section;
   }
 
-  function renderDecision(result) {
-    const banner = document.createElement("section");
-    banner.className = `pretrade-decision ${result.overall_status.toLowerCase()}`;
-    const main = document.createElement("div");
-    main.append(
-      createElement("span", "pretrade-eyebrow", "Simulation decision"),
-      createElement("h3", "", result.overall_status.replace(/_/g, " ")),
-      createElement("p", "", `Calculated from ${result.risk_observations} aligned daily market observations using mandate ${result.mandate?.version || "default"}.`),
-    );
-    const counts = document.createElement("div");
-    counts.className = "pretrade-counts";
-    counts.append(
-      createElement("span", "", `${result.status_counts?.blocked || 0} blocked`),
-      createElement("span", "", `${result.status_counts?.warnings || 0} warnings`),
-      createElement("span", "", `${result.status_counts?.passed || 0} passed`),
-    );
-    banner.append(main, counts);
-    return banner;
-  }
-
   function impactMetric(label, value, unit, options = {}) {
-    const row = document.createElement("div");
-    row.className = "pretrade-impact-metric";
     const formatted = options.signed
       ? deltaCell(value, options.direction || "neutral", unit)
       : { text: formatValue(value, unit), className: "" };
-    row.append(
+    return box("div", "pretrade-impact-metric",
       createElement("span", "pretrade-impact-label", label),
       createElement("strong", formatted.className, formatted.text),
     );
-    return row;
   }
 
   function impactCard(title, subtitle, metrics, className = "") {
-    const card = document.createElement("div");
-    card.className = `pretrade-impact-card ${className}`.trim();
-    card.append(
+    return box("div", `pretrade-impact-card ${className}`.trim(),
       createElement("span", "pretrade-impact-kicker", subtitle),
       createElement("h5", "", title),
+      ...metrics.map((metric) => impactMetric(...metric)),
     );
-    metrics.forEach((metric) => card.appendChild(impactMetric(...metric)));
-    return card;
   }
 
   function orderText(row) {
@@ -279,8 +233,7 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     const simulated = impact.simulated || {};
     const change = impact.change || {};
     const cash = result.cash_impact || {};
-    const grid = document.createElement("div");
-    grid.className = "pretrade-impact-grid";
+    const grid = box("div", "pretrade-impact-grid");
     grid.append(
       impactCard("Current portfolio", "BEFORE ORDERS", [
         ["NAV", current.nav_amount, "currency"],
@@ -306,8 +259,7 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     );
     section.appendChild(grid);
 
-    const changeStrip = document.createElement("div");
-    changeStrip.className = "pretrade-change-strip";
+    const changeStrip = box("div", "pretrade-change-strip");
     changeStrip.append(
       createElement("span", "pretrade-impact-kicker", "NET PORTFOLIO MOVEMENT"),
       impactMetric("Invested value change", change.invested_value_amount, "currency", { signed: true }),
@@ -321,7 +273,7 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     section.appendChild(makeTable(
       ["Security", "Action", "Current qty", "Proposed order", "Simulated qty", "Est. price", "Cash impact", "Value before", "Value after", "Weight before", "Weight after"],
       (result.trade_impacts || []).map((row) => [
-        `${row.reuters_code || row.isin}\n${row.security_name || row.isin}`,
+        securityCode(row),
         { text: row.action, className: `pretrade-holding-status ${row.action.toLowerCase()}` },
         formatValue(row.quantity_before, "quantity"),
         orderText(row),
@@ -356,7 +308,7 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     section.appendChild(makeTable(
       ["Security", "Current qty", "Order qty", "Simulated qty", "Current value", "Simulated value", "Current weight", "Simulated weight", "Weight change", "Action"],
       rows.map((row) => [
-        `${row.reuters_code || row.isin}\n${row.security_name || row.isin}`,
+        securityCode(row),
         formatValue(row.quantity_before, "quantity"),
         deltaCell(row.trade_quantity, "neutral", "quantity"),
         formatValue(row.quantity_after, "quantity"),
@@ -374,13 +326,12 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
   function renderInitialComparison() {
     const section = heading(
       "Current position / simulated position",
-      "The current wallet is loaded below. Build the order basket above and run the simulation to populate the proposed position, cash bridge, allocation, mandate, and risk changes.",
+      "The current wallet is loaded below. Build the order basket above and run the simulation to populate the proposed position, cash bridge, and allocation changes.",
     );
     section.classList.add("pretrade-initial-comparison");
     const current = state.currentPortfolio || {};
     const selectedSecurities = state.legs.filter((leg) => leg.security).length;
-    const grid = document.createElement("div");
-    grid.className = "pretrade-impact-grid";
+    const grid = box("div", "pretrade-impact-grid");
     grid.append(
       impactCard("Current portfolio", state.currentAsOfDate ? `AS OF ${state.currentAsOfDate}` : "CURRENT WALLET", [
         ["NAV", current.nav_amount, "currency"],
@@ -394,7 +345,7 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
         ["Buy cost", null, "currency"],
         ["Sale proceeds", null, "currency"],
         ["Net cash change", null, "currency"],
-        ["Decision", null, "number"],
+        ["NAV change", null, "currency"],
       ], "pending"),
       impactCard("Simulated portfolio", "AVAILABLE AFTER SIMULATION", [
         ["NAV", null, "currency"],
@@ -414,7 +365,7 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
   }
 
   function renderExposure(result) {
-    const section = heading("Exposure and allocation", "All allocation measures use post-trade weights and the selected portfolio snapshot.");
+    const section = heading("Exposure and allocation", "Allocation rows are ranked by the largest absolute before/after weight change.");
     section.appendChild(makeTable(
       ["Measure", "Before", "After", "Change"],
       (result.exposure_comparison || []).map((row) => [
@@ -424,166 +375,104 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
         deltaCell(row.change, "neutral", row.unit),
       ]),
     ));
-    const grid = document.createElement("div");
-    grid.className = "pretrade-allocation-grid";
-    [
-      ["Sector allocation", result.sector_allocations || [], "sector"],
-      ["Issuer allocation", result.issuer_allocations || [], "issuer"],
-    ].forEach(([title, rows, key]) => {
-      const card = document.createElement("div");
-      card.className = "pretrade-mini-table";
-      card.appendChild(createElement("h5", "", title));
-      card.appendChild(makeTable(
-        [title.replace(" allocation", ""), "Before", "After", "Change"],
-        rows.map((row) => [
-          row[key],
-          formatValue(row.weight_before_pct, "percent"),
-          formatValue(row.weight_after_pct, "percent"),
-          deltaCell(row.weight_change_pct, "neutral", "percent"),
-        ]),
-      ));
-      grid.appendChild(card);
+    const sortByAbsoluteWeightChange = (rows) => [...rows].sort((left, right) => {
+      const difference = Math.abs(Number(right.weight_change_pct)) - Math.abs(Number(left.weight_change_pct));
+      if (difference !== 0) return difference;
+      const afterDifference = Number(right.weight_after_pct) - Number(left.weight_after_pct);
+      if (afterDifference !== 0) return afterDifference;
+      return String(left.sector || left.reuters_code || left.isin || "").localeCompare(
+        String(right.sector || right.reuters_code || right.isin || ""),
+      );
     });
-    section.appendChild(grid);
-    return section;
-  }
-
-  function worstStatus(checks, metric) {
-    const candidates = checks.filter((check) => check.metric === metric).map((check) => check.status);
-    if (candidates.includes("BLOCKED")) return "BLOCKED";
-    if (candidates.includes("REQUIRES_REVIEW")) return "REQUIRES_REVIEW";
-    if (candidates.includes("PASS")) return "PASS";
-    return "INFORMATION";
-  }
-
-  function renderRisk(result) {
-    const section = heading("Risk comparison", "Every risk measure is recalculated before and after using the same return history and post-trade allocation methodology.");
-    const checks = result.mandate_checks || [];
-    section.appendChild(makeTable(
-      ["Category", "Metric", "Before", "After", "Change", "Limit", "Result"],
-      (result.risk_comparison || []).map((row) => {
-        const matchingCheck = checks.find((check) => check.metric === row.key);
-        const status = worstStatus(checks, row.key);
-        const limit = matchingCheck?.comparison && matchingCheck?.hard_limit !== null && matchingCheck?.hard_limit !== undefined
-          ? `${matchingCheck.comparison} ${formatValue(matchingCheck.hard_limit, row.unit)}`
-          : "Informational";
-        return [
-          row.category,
-          row.label,
-          formatValue(row.before, row.unit),
-          formatValue(row.after, row.unit),
-          deltaCell(row.change, row.direction, row.unit),
-          limit,
-          statusCell(status),
-        ];
-      }),
-    ));
-    return section;
-  }
-
-  function renderMandates(result) {
-    const section = heading("Mandate checks", "Hard limits block the basket. Warning thresholds require human review before a PM submission.");
-    const checks = result.mandate_checks || [];
-    if (!checks.length) {
-      section.appendChild(createElement("p", "pretrade-empty", "No numeric mandate limits are configured for this wallet yet."));
-      return section;
-    }
-    section.appendChild(makeTable(
-      ["Group", "Rule", "Before", "After", "Change", "Limit", "Result"],
-      checks.map((check) => {
-        let limit = "Not configured";
-        if (check.comparison === "between") {
-          limit = `${check.hard_limit} to ${check.hard_upper_limit}`;
-        } else if (check.comparison && check.hard_limit !== null && check.hard_limit !== undefined) {
-          limit = `${check.comparison} ${formatValue(check.hard_limit, check.unit)}`;
-        } else if (check.comparison === "not_allowed") {
-          limit = "Not allowed";
-        } else if (String(check.comparison || "").startsWith("missing ")) {
-          limit = check.comparison;
-        }
-        return [
-          check.group,
-          check.label,
-          formatValue(check.before, check.unit),
-          formatValue(check.after, check.unit),
-          deltaCell(check.change, "neutral", check.unit),
-          limit,
-          statusCell(check.status),
-        ];
-      }),
+    const sectors = sortByAbsoluteWeightChange(result.sector_allocations || []);
+    const stocks = sortByAbsoluteWeightChange(result.stock_allocations || []);
+    section.appendChild(box(
+      "div",
+      "pretrade-allocation-grid",
+      box(
+        "div",
+        "pretrade-mini-table",
+        createElement("h5", "", "Sector allocation"),
+        makeTable(
+          ["Sector", "Before", "After", "Change ↓ (abs.)"],
+          sectors.map((row) => [
+            row.sector || "Unclassified",
+            formatValue(row.weight_before_pct, "percent"),
+            formatValue(row.weight_after_pct, "percent"),
+            deltaCell(row.weight_change_pct, "neutral", "percent"),
+          ]),
+        ),
+      ),
+      box(
+        "div",
+        "pretrade-mini-table",
+        createElement("h5", "", "Stock allocation"),
+        makeTable(
+          ["Security", "Before", "After", "Change ↓ (abs.)"],
+          stocks.map((row) => [
+            securityCode(row),
+            formatValue(row.weight_before_pct, "percent"),
+            formatValue(row.weight_after_pct, "percent"),
+            deltaCell(row.weight_change_pct, "neutral", "percent"),
+          ]),
+        ),
+      ),
     ));
     return section;
   }
 
   function renderResult() {
     if (state.error) {
-      const error = document.createElement("div");
-      error.className = "pretrade-error";
-      error.textContent = state.error;
-      content.appendChild(error);
+      content.appendChild(createElement("div", "pretrade-error", state.error));
       return;
     }
     if (!state.result) {
       content.appendChild(renderInitialComparison());
-      const start = document.createElement("section");
-      start.className = "pretrade-start-card";
-      const copy = document.createElement("div");
-      copy.append(
-        createElement("span", "pretrade-eyebrow", "Decision workflow"),
-        createElement("h3", "", "Turn an order idea into a portfolio decision."),
-        createElement("p", "", "The simulation never routes an order. It shows what changes in allocation, mandate posture, and risk before the PM acts."),
+      const copy = box("div", "",
+        createElement("span", "pretrade-eyebrow", "Before / after workflow"),
+        createElement("h3", "", "See how proposed trades change the portfolio."),
+        createElement("p", "", "The simulation never routes an order. It only compares the current portfolio with the proposed portfolio."),
       );
-      const steps = document.createElement("div");
-      steps.className = "pretrade-workflow";
-      [
+      const steps = box("div", "pretrade-workflow", ...[
         ["01", "Build", "Add one order or a complete basket."],
-        ["02", "Model", "Recalculate before/after risk."],
-        ["03", "Decide", "Review limits before submitting."],
-      ].forEach(([number, title, description]) => {
-        const step = document.createElement("div");
-        step.className = "pretrade-workflow-step";
-        step.append(
-          createElement("span", "pretrade-step-number", number),
-          createElement("strong", "", title),
-          createElement("span", "", description),
-        );
-        steps.appendChild(step);
-      });
-      start.append(copy, steps);
-      content.appendChild(start);
+        ["02", "Simulate", "Recalculate the portfolio after the basket."],
+        ["03", "Compare", "Review before and after values side by side."],
+      ].map(([number, title, description]) => box("div", "pretrade-workflow-step",
+        createElement("span", "pretrade-step-number", number),
+        createElement("strong", "", title),
+        createElement("span", "", description),
+      )));
+      content.appendChild(box("section", "pretrade-start-card", copy, steps));
       return;
     }
     content.append(
-      renderDecision(state.result),
       renderPortfolioImpact(state.result),
       renderHoldings(state.result),
       renderExposure(state.result),
-      renderRisk(state.result),
-      renderMandates(state.result),
     );
   }
 
   function render() {
     content.innerHTML = "";
-    const hero = document.createElement("section");
-    hero.className = "pretrade-hero";
-    const heroCopy = document.createElement("div");
-    heroCopy.className = "pretrade-hero-copy";
-    heroCopy.append(
-      createElement("p", "pretrade-eyebrow", "Portfolio decision studio"),
+    const heroCopy = box("div", "pretrade-hero-copy",
+      createElement("p", "pretrade-eyebrow", "Portfolio comparison studio"),
       createElement("h1", "", `${state.walletId} Pre-Trade`),
       createElement("p", "", "Model the complete portfolio impact before capital moves."),
     );
-    const heroMeta = document.createElement("div");
-    heroMeta.className = "pretrade-hero-meta";
-    heroMeta.append(
+    const heroMeta = box("div", "pretrade-hero-meta",
       createElement("span", "pretrade-meta-label", "READ-ONLY SIMULATION"),
       createElement("strong", "", "Before / After"),
-      createElement("span", "", "Allocation / mandate / risk"),
+      createElement("span", "", "Portfolio / cash / allocation"),
     );
-    hero.append(heroCopy, heroMeta);
-    content.append(hero, renderBasketEditor());
+    content.append(box("section", "pretrade-hero", heroCopy, heroMeta), renderBasketEditor());
     renderResult();
+  }
+
+  async function api(path, errorMessage, options) {
+    const response = await fetch(path, options);
+    const payload = await readResponsePayload(response);
+    if (!response.ok) throw new Error(payload.detail || errorMessage);
+    return payload;
   }
 
   async function loadSecurityOptions() {
@@ -592,12 +481,13 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     state.optionsError = "";
     render();
     try {
-      const response = await fetch(`/wallets/${encodeURIComponent(state.walletId)}/pre-trade/securities`);
-      const payload = await readResponsePayload(response);
-      if (!response.ok) throw new Error(payload.detail || "The security universe could not be loaded.");
+      const payload = await api(
+        `/wallets/${encodeURIComponent(state.walletId)}/pre-trade/securities`,
+        "The security universe could not be loaded.",
+      );
       state.securityOptions = (payload.securities || []).map((security) => ({
-        value: security.reuters_code || security.isin,
-        label: `${security.reuters_code || security.isin} - ${security.security_name || security.isin}${security.currently_held ? ` (held: ${formatValue(security.current_quantity, "quantity")})` : ""}`,
+        code: security.code,
+        isin: security.isin,
         currentlyHeld: Boolean(security.currently_held),
       }));
       state.currentPortfolio = payload.portfolio_snapshot || null;
@@ -631,13 +521,11 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     state.error = "";
     render();
     try {
-      const response = await fetch(`/wallets/${encodeURIComponent(state.walletId)}/pre-trade/simulations`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ trades }),
-      });
-      const payload = await readResponsePayload(response);
-      if (!response.ok) throw new Error(payload.detail || "The simulation could not be completed.");
+      const payload = await api(
+        `/wallets/${encodeURIComponent(state.walletId)}/pre-trade/simulations`,
+        "The simulation could not be completed.",
+        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ trades }) },
+      );
       state.result = payload;
     } catch (error) {
       state.result = null;
@@ -648,35 +536,19 @@ window.createPreTradeWorkspace = function createPreTradeWorkspace({
     }
   }
 
+  function resetWallet(walletId) {
+    Object.assign(state, initialState(walletId));
+  }
+
   return {
     activate(walletId) {
-      if (state.walletId !== walletId) {
-        state.walletId = walletId;
-        state.legs = [newLeg()];
-        state.result = null;
-        state.error = "";
-        state.optionsWalletId = "";
-        state.optionsLoading = true;
-        state.optionsError = "";
-        state.currentPortfolio = null;
-        state.currentAsOfDate = "";
-        state.showAllHoldings = false;
-      }
+      if (state.walletId !== walletId) resetWallet(walletId);
       render();
       loadSecurityOptions();
     },
     setWallet(walletId) {
       if (state.walletId === walletId) return;
-      state.walletId = walletId;
-      state.legs = [newLeg()];
-      state.result = null;
-      state.error = "";
-      state.optionsWalletId = "";
-      state.optionsLoading = true;
-      state.optionsError = "";
-      state.currentPortfolio = null;
-      state.currentAsOfDate = "";
-      state.showAllHoldings = false;
+      resetWallet(walletId);
       if (content.isConnected) {
         render();
         loadSecurityOptions();

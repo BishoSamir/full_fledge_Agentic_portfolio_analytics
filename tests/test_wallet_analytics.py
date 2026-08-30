@@ -85,7 +85,7 @@ class WalletAnalyticsApiTests(unittest.TestCase):
         )
         self.assertTrue(all(entry["label"] for entry in payload["models"]))
 
-    def test_pretrade_endpoint_returns_before_after_risk_comparison(self):
+    def test_pretrade_endpoint_returns_before_after_portfolio_comparison(self):
         response = self.client.post(
             "/wallets/MASR41/pre-trade/simulations",
             json={
@@ -98,12 +98,21 @@ class WalletAnalyticsApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         payload = response.json()
         self.assertEqual(payload["wallet_id"], "MASR41")
-        self.assertIn(payload["overall_status"], {"PASS", "REQUIRES_REVIEW", "BLOCKED"})
-        risk_keys = {row["key"] for row in payload["risk_comparison"]}
-        self.assertTrue({"sharpe_ratio", "beta", "historical_var_99_pct", "parametric_cvar_95_pct"}.issubset(risk_keys))
         self.assertIn("portfolio_impact", payload)
         self.assertIn("cash_impact", payload)
         self.assertEqual(len(payload["trade_impacts"]), 1)
+        for removed_field in (
+            "risk_observations", "risk_comparison", "mandate", "mandate_checks",
+            "overall_status", "status_counts", "issuer_allocations",
+        ):
+            self.assertNotIn(removed_field, payload)
+        for allocation_name in ("sector_allocations", "stock_allocations"):
+            allocations = payload[allocation_name]
+            self.assertEqual(
+                [abs(row["weight_change_pct"]) for row in allocations],
+                sorted((abs(row["weight_change_pct"]) for row in allocations), reverse=True),
+            )
+        self.assertNotIn("top_holdings_concentration", payload)
 
     def test_pretrade_security_picker_includes_held_and_new_candidates(self):
         response = self.client.get("/wallets/MASR41/pre-trade/securities")

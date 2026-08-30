@@ -6,7 +6,9 @@ import pandas as pd
 from pretrade_simulator import (
     PreTradeRequest,
     PreTradeSimulationError,
+    normalize_snapshot,
     simulate_pretrade,
+    summarize_current_snapshot,
 )
 
 
@@ -20,10 +22,6 @@ class PreTradeSimulatorTests(unittest.TestCase):
                 "BBB": 80 * np.cumprod(1 + 0.0004 + 0.006 * np.cos(sequence)),
                 "CCC": 60 * np.cumprod(1 + 0.0006 + 0.010 * np.sin(sequence + 0.7)),
             },
-            index=dates,
-        )
-        self.benchmark_prices = pd.Series(
-            1000 * np.cumprod(1 + 0.0005 + 0.005 * np.sin(sequence + 0.3)),
             index=dates,
         )
         latest = self.market_prices.iloc[-1]
@@ -57,28 +55,17 @@ class PreTradeSimulatorTests(unittest.TestCase):
             ]
         )
         self.weights = {"AAA": 0.50, "BBB": 0.25, "CCC": 0.25}
-        self.mandate = {
-            "id": "test-mandate",
-            "version": "1",
-            "risk_parameters": {"lookback_days": 252, "annual_risk_free_rate": 0.02, "annual_mar": 0.01},
-            "rules": [
-                {"id": "cash", "label": "Minimum cash", "group": "Exposure", "metric": "cash_weight_pct", "unit": "percent", "comparison": ">=", "hard_limit": 5.0, "warning_limit": 7.0},
-                {"id": "volatility", "label": "Volatility cap", "group": "Risk", "metric": "annualized_volatility_pct", "unit": "percent", "comparison": "<=", "hard_limit": 100.0, "warning_limit": 90.0},
-            ],
-        }
 
-    def simulate(self, request, mandate=None):
+    def simulate(self, request):
         return simulate_pretrade(
             request=request,
             portfolio=self.portfolio,
             market_prices=self.market_prices,
-            benchmark_prices=self.benchmark_prices,
             security_master=self.master,
             benchmark_weights=self.weights,
-            mandate=mandate or self.mandate,
         )
 
-    def test_buying_an_unheld_security_recalculates_full_risk_comparison(self):
+    def test_buying_an_unheld_security_returns_complete_before_after_comparison(self):
         result = self.simulate(PreTradeRequest(trades=[{"security": "CCC.CA", "side": "BUY", "quantity": 0.1}]))
 
         added = next(row for row in result["holdings"] if row["isin"] == "CCC")
@@ -93,14 +80,22 @@ class PreTradeSimulatorTests(unittest.TestCase):
             result["cash_impact"]["net_cash_change_amount"],
             result["portfolio_impact"]["change"]["cash_amount"],
         )
-        self.assertEqual(result["risk_observations"], 252)
-        risk_keys = {row["key"] for row in result["risk_comparison"]}
-        self.assertIn("sharpe_ratio", risk_keys)
-        self.assertIn("beta", risk_keys)
-        self.assertIn("historical_var_99_pct", risk_keys)
-        self.assertIn("parametric_cvar_95_amount", risk_keys)
-        self.assertTrue(all(row["before"] is not None for row in result["risk_comparison"]))
-        self.assertEqual(result["overall_status"], "PASS")
+        for removed_field in (
+            "risk_observations", "risk_comparison", "mandate", "mandate_checks",
+            "overall_status", "status_counts", "issuer_allocations",
+        ):
+            self.assertNotIn(removed_field, result)
+        self.assertIn("sector_allocations", result)
+        self.assertIn("stock_allocations", result)
+        for allocation_name in ("sector_allocations", "stock_allocations"):
+            allocations = result[allocation_name]
+            self.assertEqual(
+                [abs(row["weight_change_pct"]) for row in allocations],
+                sorted((abs(row["weight_change_pct"]) for row in allocations), reverse=True),
+            )
+            self.assertTrue(all("weight_before_pct" in row for row in allocations))
+            self.assertTrue(all("weight_change_pct" in row for row in allocations))
+        self.assertNotIn("top_holdings_concentration", result)
 
     def test_buying_more_and_selling_existing_positions_show_opposite_cash_impacts(self):
         buy_result = self.simulate(
@@ -176,46 +171,139 @@ class PreTradeSimulatorTests(unittest.TestCase):
             result["cash_impact"]["cash_after"] - result["cash_impact"]["cash_before"],
             expected_cash_change,
         )
+        current = result["portfolio_impact"]["current"]
+        simulated = result["portfolio_impact"]["simulated"]
+        self.assertAlmostEqual(
+            current["nav_amount"], current["invested_value_amount"] + current["cash_amount"]
+        )
+        self.assertAlmostEqual(
+            simulated["nav_amount"], simulated["invested_value_amount"] + simulated["cash_amount"]
+        )
+        self.assertAlmostEqual(
+            sum(row["weight_before_pct"] for row in result["holdings"])
+            + current["cash_weight_pct"],
+            100.0,
+        )
+        self.assertAlmostEqual(
+            sum(row["weight_after_pct"] for row in result["holdings"])
+            + simulated["cash_weight_pct"],
+            100.0,
+        )
 
-    def test_oversell_is_blocked_before_risk_calculation(self):
+    def test_duplicate_security_lots_are_aggregated_before_valuation(self):
+        aaa = self.portfolio.iloc[0].copy()
+        first_lot = aaa.copy()
+        second_lot = aaa.copy()
+        for lot, fraction in ((first_lot, 0.4), (second_lot, 0.6)):
+            lot["quantity/faceValue"] *= fraction
+            lot["market_value"] *= fraction
+            lot["percentage_to_net_asset"] *= fraction
+        portfolio = pd.concat(
+            [pd.DataFrame([first_lot, second_lot]), self.portfolio.iloc[[1]]],
+            ignore_index=True,
+        )
+
+        result = simulate_pretrade(
+            request=PreTradeRequest(
+                trades=[{"security": "CCC", "side": "BUY", "quantity": 0.01}]
+            ),
+            portfolio=portfolio,
+            market_prices=self.market_prices,
+            security_master=self.master,
+            benchmark_weights=self.weights,
+        )
+
+        aaa_holding = next(row for row in result["holdings"] if row["isin"] == "AAA")
+        self.assertAlmostEqual(aaa_holding["quantity_before"], aaa["quantity/faceValue"])
+        self.assertAlmostEqual(result["portfolio_impact"]["current"]["invested_value_amount"], 80.0)
+        self.assertAlmostEqual(
+            result["portfolio_impact"]["current"]["nav_amount"],
+            result["portfolio_impact"]["current"]["invested_value_amount"]
+            + result["portfolio_impact"]["current"]["cash_amount"],
+        )
+
+    def test_aggregate_weights_do_not_create_cash_in_a_fully_invested_portfolio(self):
+        portfolio = self.portfolio.copy()
+        portfolio.loc[0, "market_value"] = 60.04
+        portfolio.loc[0, "quantity/faceValue"] = 60.04 / portfolio.loc[0, "market_price"]
+        portfolio.loc[0, "percentage_to_net_asset"] = 0.60
+        portfolio.loc[1, "market_value"] = 39.96
+        portfolio.loc[1, "quantity/faceValue"] = 39.96 / portfolio.loc[1, "market_price"]
+        portfolio.loc[1, "percentage_to_net_asset"] = 0.40
+
+        snapshot, _ = normalize_snapshot(portfolio, None)
+        summary = summarize_current_snapshot(snapshot)
+
+        self.assertAlmostEqual(summary["nav_amount"], 100.0)
+        self.assertAlmostEqual(summary["invested_value_amount"], 100.0)
+        self.assertAlmostEqual(summary["cash_amount"], 0.0)
+
+    def test_active_share_includes_cash_as_an_off_benchmark_holding(self):
+        cash_portfolio = self.portfolio.iloc[[0]].copy()
+        cash_portfolio.loc[:, "market_value"] = 80.0
+        cash_portfolio.loc[:, "quantity/faceValue"] = 80.0 / cash_portfolio.iloc[0]["market_price"]
+        cash_portfolio.loc[:, "percentage_to_net_asset"] = 0.80
+
+        result = simulate_pretrade(
+            request=PreTradeRequest(
+                trades=[{"security": "CCC", "side": "BUY", "quantity": 0.01}]
+            ),
+            portfolio=cash_portfolio,
+            market_prices=self.market_prices,
+            security_master=self.master,
+            benchmark_weights={"AAA": 1.0},
+        )
+        active_share = next(
+            row for row in result["exposure_comparison"] if row["metric"] == "active_share_pct"
+        )
+
+        self.assertAlmostEqual(active_share["before"], 20.0)
+
+    def test_latest_price_skips_a_non_positive_terminal_observation(self):
+        prices = self.market_prices.copy()
+        expected_price = float(prices.iloc[-2]["CCC"])
+        prices.loc[prices.index[-1], "CCC"] = 0.0
+
+        result = simulate_pretrade(
+            request=PreTradeRequest(
+                trades=[{"security": "CCC", "side": "BUY", "quantity": 0.01}]
+            ),
+            portfolio=self.portfolio,
+            market_prices=prices,
+            security_master=self.master,
+            benchmark_weights=self.weights,
+        )
+
+        self.assertAlmostEqual(result["resolved_trades"][0]["reference_price"], expected_price)
+
+    def test_trade_inputs_reject_non_finite_numbers(self):
+        for field, value in (("quantity", float("inf")), ("estimated_execution_price", float("nan"))):
+            trade = {"security": "AAA", "side": "BUY", "quantity": 1.0, field: value}
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                PreTradeRequest(trades=[trade])
+
+    def test_snapshot_quantity_price_and_market_value_must_reconcile(self):
+        portfolio = self.portfolio.copy()
+        portfolio.loc[0, "market_value"] *= 2
+
+        with self.assertRaisesRegex(PreTradeSimulationError, "do not reconcile"):
+            simulate_pretrade(
+                request=PreTradeRequest(
+                    trades=[{"security": "CCC", "side": "BUY", "quantity": 0.01}]
+                ),
+                portfolio=portfolio,
+                market_prices=self.market_prices,
+                security_master=self.master,
+                benchmark_weights=self.weights,
+            )
+
+    def test_oversell_is_rejected_before_the_basket_is_applied(self):
         with self.assertRaisesRegex(PreTradeSimulationError, "exceeds the current long position"):
             self.simulate(PreTradeRequest(trades=[{"security": "AAA", "side": "SELL", "quantity": 1000.0}]))
 
-    def test_configured_risk_limit_blocks_the_basket(self):
-        mandate = {
-            **self.mandate,
-            "rules": [
-                {"id": "tight-volatility", "label": "Tight volatility cap", "group": "Risk", "metric": "annualized_volatility_pct", "unit": "percent", "comparison": "<=", "hard_limit": 0.01, "warning_limit": 0.005},
-            ],
-        }
-        result = self.simulate(PreTradeRequest(trades=[{"security": "AAA", "side": "SELL", "quantity": 0.01}]), mandate)
-
-        self.assertEqual(result["overall_status"], "BLOCKED")
-        self.assertEqual(result["mandate_checks"][0]["status"], "BLOCKED")
-
-    def test_sector_rule_blocks_an_unclassified_security(self):
-        master = self.master.copy()
-        master.loc[master["ISIN_code"] == "AAA", "sector"] = "Unclassified"
-        mandate = {
-            **self.mandate,
-            "rules": [
-                {"id": "sector", "label": "Sector cap", "group": "Exposure", "metric": "max_sector_weight_pct", "unit": "percent", "comparison": "<=", "hard_limit": 100.0},
-            ],
-        }
-
-        result = simulate_pretrade(
-            request=PreTradeRequest(trades=[{"security": "AAA", "side": "SELL", "quantity": 0.01}]),
-            portfolio=self.portfolio,
-            market_prices=self.market_prices,
-            benchmark_prices=self.benchmark_prices,
-            security_master=master,
-            benchmark_weights=self.weights,
-            mandate=mandate,
-        )
-
-        self.assertEqual(result["overall_status"], "BLOCKED")
-        self.assertTrue(any(check["id"] == "classification:AAA" for check in result["mandate_checks"]))
-
+    def test_buy_that_exceeds_available_cash_is_rejected(self):
+        with self.assertRaisesRegex(PreTradeSimulationError, "requires more cash than is available"):
+            self.simulate(PreTradeRequest(trades=[{"security": "CCC", "side": "BUY", "quantity": 1000.0}]))
 
 if __name__ == "__main__":
     unittest.main()
